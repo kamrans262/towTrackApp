@@ -91,9 +91,9 @@
 
 	<!-- Notifications -->
 	<key>NSUserTrackingUsageDescription</key>
-	<string>This app uses tracking permission to deliver personalized notifications.</string>
+	<string>TowTrackWhiz uses tracking permission to deliver personalized notifications.</string>
 	<key>UNUserNotificationCenter</key>
-	<string>This app needs notifications permission to alert you of important updates.</string>
+	<string>TowTrackWhiz needs notifications permission to alert you of important updates.</string>
 
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
