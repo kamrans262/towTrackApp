@@ -93,7 +93,9 @@ class LookupScreen extends StatelessWidget {
 
                         DropdownButtonFormField<LookupResModel>(
                           dropdownColor: AppColors.white,
-                          initialValue: controller.selectedCity.value,
+                          hint: Text('${controller.selectedCity.value}', textAlign: TextAlign.center,
+                            style: Get.textTheme.titleMedium,),
+
                           items:
                               controller.lookupList.map((city) {
                                 return DropdownMenuItem(
