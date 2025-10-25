@@ -35,24 +35,34 @@
       </dict>
 
 	<!-- Camera -->
-	<key>NSCameraUsageDescription</key>
-	<string>This app requires camera access to take photos.</string>
+    <key>NSCameraUsageDescription</key>
+    <string>TowTrackWhiz uses the camera to capture photos of tow trucks and roadside incidents when reporting or submitting alerts.</string>
 
-	<!-- Photos -->
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>This app requires photo library access to select or upload images.</string>
+	<!-- Photo Library (read / pick) -->
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>TowTrackWhiz needs access to your photo library so you can upload a profile image, tow truck photos, or attach pictures when reporting alerts.</string>
 
+
+    <!-- Photo Library (save / write) -->
     <key>NSPhotoLibraryAddUsageDescription</key>
-    <string>This app needs photo library access to save images.</string>
+    <string>TowTrackWhiz may save images—such as captured reports or downloaded confirmations—to your photo library when you choose to save them.</string>
 
 
-	<!-- Location -->
-	<key>NSLocationAlwaysUsageDescription</key>
-	<string>This app requires location access at all times to track your trips in the background.</string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>This app requires background location access to track your location even when the app is closed.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>This app requires location access to provide location-based services.</string>
+	<!-- Location: Always -->
+    <key>NSLocationAlwaysUsageDescription</key>
+    <string>TowTrackWhiz uses your location in the background to track trips and send alerts about nearby tow trucks, services, and road safety updates, even when the app is closed.</string>
+
+    <!-- Location: Always and When In Use -->
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>TowTrackWhiz uses your location to show hot regions, provide relevant information, and generate location-based notifications both while using the app and when running in the background.</string>
+
+    <!-- Location: When In Use -->
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>TowTrackWhiz uses your location while the app is open to display nearby tow services, current regions, and location-based alerts.</string>
+
+    <!-- App Tracking Transparency (optional – keep only if you actually do cross-app tracking or ad attribution) -->
+    <key>NSUserTrackingUsageDescription</key>
+    <string>TowTrackWhiz requests tracking permission to deliver relevant content and measure engagement. You can change this anytime in Settings.</string>
 
 	<key>GIDClientID</key>
     <!-- TODO Replace this value: -->
