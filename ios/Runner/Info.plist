@@ -58,8 +58,6 @@
 	<string>TowTrackWhiz may save images—such as captured reports or downloaded confirmations—to your photo library when you choose to save them.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>TowTrackWhiz needs access to your photo library so you can upload a profile image, tow truck photos, or attach pictures when reporting alerts.</string>
-	<key>NSUserTrackingUsageDescription</key>
-	<string>TowTrackWhiz uses tracking permission to deliver personalized notifications.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UIBackgroundModes</key>
@@ -83,7 +81,5 @@
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 	</array>
-	<key>UNUserNotificationCenter</key>
-	<string>TowTrackWhiz needs notifications permission to alert you of important updates.</string>
 </dict>
 </plist>

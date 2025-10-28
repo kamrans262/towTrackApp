@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>TowTrackWhiz</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>TowTrackWhiz</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(FLUTTER_BUILD_NAME)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.421783246913-73a3abh2feju20l0bdf64kkoa2ucs0bk</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>GIDClientID</key>
+	<string>421783246913-73a3abh2feju20l0bdf64kkoa2ucs0bk.apps.googleusercontent.com</string>
+	<key>GMSServicesAPIKey</key>
+	<string>AIzaSyACK8pAU_lTs9qnMVD7UgH2xVNeS7A2AZs</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>TowTrackWhiz uses the camera to capture photos of tow trucks and roadside incidents when reporting or submitting alerts.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>TowTrackWhiz uses your location to show hot regions, provide relevant information, and generate location-based notifications both while using the app and when running in the background.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>TowTrackWhiz uses your location in the background to track trips and send alerts about nearby tow trucks, services, and road safety updates, even when the app is closed.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>TowTrackWhiz uses your location while the app is open to display nearby tow services, current regions, and location-based alerts.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>TowTrackWhiz may save images—such as captured reports or downloaded confirmations—to your photo library when you choose to save them.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>TowTrackWhiz needs access to your photo library so you can upload a profile image, tow truck photos, or attach pictures when reporting alerts.</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>TowTrackWhiz uses tracking permission to deliver personalized notifications.</string>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+		<string>location</string>
+		<string>remote-notification</string>
+	</array>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+	</array>
+	<key>UNUserNotificationCenter</key>
+	<string>TowTrackWhiz needs notifications permission to alert you of important updates.</string>
+</dict>
+</plist>
