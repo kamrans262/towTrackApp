@@ -36,7 +36,7 @@ class DashboardController extends GetxController {
   }
 
   final pages = [
-    const HomeScreen(),
+    HomeScreen(),
     const AlertScreen(),
     const LookupScreen(),
     const ProfileScreen(),

@@ -732,9 +732,11 @@
 // }
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -755,6 +757,13 @@ import '../../Model/Alerts/community_alert_res_model.dart';
 import '../../Model/Alerts/map_picker_screen.dart';
 import '../../Model/Alerts/report_tow_req_model.dart';
 import '../../Model/Vehicle/vehicle_list_model.dart';
+import '../../Model/observed_zone_model.dart';
+
+enum TowingIntensity {
+  high,
+  medium,
+  low,
+}
 
 class HomeController extends GetxController {
   final TextEditingController commentController = TextEditingController();
@@ -1284,6 +1293,74 @@ class HomeController extends GetxController {
       ),
     );
   }
+
+  ///<<<<<<<<<<<<<::::::::::::::::::::::::::::::::Observed MAP WIDGET::::::::::::::::::::::::::::::::::::::::>>>>>>>>>>>>>>>///
+
+  Map<String, List<LatLng>> zipPolygons = {
+    "77036": [
+      LatLng(29.695, -95.535),
+      LatLng(29.700, -95.520),
+      LatLng(29.685, -95.515),
+      LatLng(29.680, -95.530),
+    ],
+  };
+
+  final RxSet<Polygon> observedPolygons = <Polygon>{}.obs;
+  Future<void> loadObservedZones() async {
+    final jsonString = await rootBundle.loadString('assets/mock/observed_patterns.json');
+
+    final List data = json.decode(jsonString);
+
+    final zones = data.map((e) => ObservedZoneModel.fromJson(e)).toList();
+
+    _buildPolygons(zones);
+  }
+
+  void _buildPolygons(List<ObservedZoneModel> zones) {
+    final Set<Polygon> polygons = {};
+
+    for (final zone in zones) {
+      final coordinates = zipPolygons[zone.zip];
+      if (coordinates == null) continue;
+
+      polygons.add(
+        Polygon(
+          polygonId: PolygonId(zone.zip),
+          points: coordinates,
+          fillColor: getColor(zone.intensity),
+          strokeColor: getBorderColor(zone.intensity),
+          strokeWidth: 2,
+        ),
+      );
+    }
+
+    observedPolygons.value = polygons;
+  }
+
+
+
+  Color getColor(TowingIntensity intensity) {
+    switch (intensity) {
+      case TowingIntensity.high:
+        return Colors.red.withOpacity(0.5);
+      case TowingIntensity.medium:
+        return Colors.orange.withOpacity(0.5);
+      case TowingIntensity.low:
+        return Colors.green.withOpacity(0.5);
+    }
+  }
+
+  Color getBorderColor(TowingIntensity intensity) {
+    switch (intensity) {
+      case TowingIntensity.high:
+        return Colors.red;
+      case TowingIntensity.medium:
+        return Colors.orange;
+      case TowingIntensity.low:
+        return Colors.green;
+    }
+  }
+
 
   /// ---------------- LOCATION WATCH ----------------
   Future<void> _startLocationWatch() async {

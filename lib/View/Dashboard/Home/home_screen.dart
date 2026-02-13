@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:towtrackwhiz/Controller/Dashboard/home_controller.dart';
+import 'package:towtrackwhiz/Controller/Dashboard/home_tab_controller.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
+import 'package:towtrackwhiz/View/Common/observed_map_widget.dart';
 
 import '../../../Core/Common/Widgets/app_button.dart';
 import '../../../Core/Common/permission_manager.dart';
@@ -10,7 +12,8 @@ import '../../../Core/Utils/app_colors.dart';
 import '../../Common/heat_zone_class.dart';
 
 class HomeScreen extends GetView<HomeController> {
-  const HomeScreen({super.key});
+  HomeScreen({super.key});
+  final HomeTabController homeTabController = Get.put(HomeTabController());
 
   @override
   Widget build(BuildContext context) {
@@ -64,20 +67,113 @@ class HomeScreen extends GetView<HomeController> {
                 ),
               );
             }
-            return Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12.r),
-                color: Colors.grey.shade300,
-                // image: DecorationImage(
-                //   image: AssetImage(ImgPath.mapImg),
-                //   fit: BoxFit.cover,
-                // ),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(12.r),
-                child: HeatmapWidget(),
-              ),
+            return Column(
+              children: [
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 7,vertical: 7),
+                  decoration: BoxDecoration(
+                    color: AppColors.scaffoldBgColor,
+                    borderRadius: BorderRadius.circular(16.r),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black12,
+                        blurRadius: 6,
+                        offset: Offset(0, 3),
+                      ),
+                    ],
+                  ),
+                  child: TabBar(
+                    indicator: BoxDecoration(
+                      color: Colors.cyan,
+                      borderRadius: BorderRadius.circular(16.r),
+                    ),
+                    indicatorAnimation: TabIndicatorAnimation.elastic,
+                    labelColor: Colors.white,
+                    unselectedLabelColor: Colors.black,
+                    indicatorPadding: EdgeInsets.zero,
+                    labelPadding: EdgeInsets.zero,
+                    padding: EdgeInsets.zero,
+                    controller: homeTabController.tabController,
+                    indicatorSize: TabBarIndicatorSize.tab,
+                    dividerColor: Colors.transparent,
+                    indicatorColor: Colors.transparent,
+                    // onTap: (tab) {
+                    //   if (tab == 0) {
+                    //   } else {
+                    //   }
+                    // },
+                    tabs: [
+                      Tab(
+                        child: Text(
+                          Strings.liveCommunityAlerts,
+                          style: Get.textTheme.labelMedium,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                      Tab(
+                        child: Text(
+                          Strings.observedTowingPatterns,
+                          style: Get.textTheme.labelMedium,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                5.verticalSpace,
+                Expanded(
+                  child: TabBarView(
+                    physics: NeverScrollableScrollPhysics(),
+                    controller: homeTabController.tabController,
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12.r),
+                          color: Colors.grey.shade300,
+                          // image: DecorationImage(
+                          //   image: AssetImage(ImgPath.mapImg),
+                          //   fit: BoxFit.cover,
+                          // ),
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(12.r),
+                          child: HeatmapWidget(),
+                        ),
+                      ),
+                      Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12.r),
+                          color: Colors.grey.shade300,
+                          // image: DecorationImage(
+                          //   image: AssetImage(ImgPath.mapImg),
+                          //   fit: BoxFit.cover,
+                          // ),
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(12.r),
+                          child: ObservedMapWidget(),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             );
+
+            // return Container(
+            //   decoration: BoxDecoration(
+            //     borderRadius: BorderRadius.circular(12.r),
+            //     color: Colors.grey.shade300,
+            //     // image: DecorationImage(
+            //     //   image: AssetImage(ImgPath.mapImg),
+            //     //   fit: BoxFit.cover,
+            //     // ),
+            //   ),
+            //   child: ClipRRect(
+            //     borderRadius: BorderRadius.circular(12.r),
+            //     child: HeatmapWidget(),
+            //   ),
+            // );
           }),
         ),
         // 30.verticalSpace,

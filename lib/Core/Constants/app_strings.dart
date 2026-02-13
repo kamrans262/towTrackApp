@@ -155,6 +155,9 @@ class Strings {
       "Availability of notification";
   static const String memberSince = "Member Since";
   static const String chooseYourCity = "Choose Your City";
+
+  static const String liveCommunityAlerts = "Live community alerts";
+  static const String observedTowingPatterns = "Observed towing patterns";
 }
 
 class ActionText {
