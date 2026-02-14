@@ -18,31 +18,22 @@ class ObservedMapWidget extends GetView<HomeController> {
         Obx(() => GoogleMap(
           polygons: controller.observedPolygons.value,
           markers: {}, // NO markers in observed view
-          // polygons: controller.polygons.value,
+          // initialCameraPosition: CameraPosition(
+          //   target: LatLng(
+          //     controller.initialLat.value,
+          //     controller.initialLong.value,
+          //   ),
+          //   zoom: 12,
+          // ),
           initialCameraPosition: CameraPosition(
-            target: LatLng(
-              controller.initialLat.value,
-              controller.initialLong.value,
-            ),
-            zoom: 12,
+            target: LatLng(29.7604, -95.3698), // Houston
+            zoom: controller.zoom.value,
           ),
           onMapCreated: (c) {
-            if (!controller.heatMapControllerCompleter.isCompleted) {
-              controller.heatMapControllerCompleter.complete(c);
+            if (!controller.observedMapControllerCompleter.isCompleted) {
+              controller.observedMapControllerCompleter.complete(c);
             }
           },
-          // markers: {
-          //   if (controller.currentMarker.value != null)
-          //     Marker(
-          //       markerId: const MarkerId("me"),
-          //       position: controller.currentMarker.value!,
-          //       infoWindow: const InfoWindow(title: "You"),
-          //       icon: BitmapDescriptor.defaultMarkerWithHue(
-          //         BitmapDescriptor.hueAzure,
-          //       ),
-          //     ),
-          // },
-          // markers: controller.getMarkers(),
           compassEnabled: false,
           zoomControlsEnabled: false,
           myLocationEnabled: true,
@@ -71,6 +62,26 @@ class ObservedMapWidget extends GetView<HomeController> {
                 backgroundColor: AppColors.primary,
                 onPressed: _showLegend,
                 child: const Icon(Icons.legend_toggle, color: AppColors.white),
+              ),
+              SizedBox(height: 3.w),
+              FloatingActionButton.small(
+                heroTag: 'zoomInObserved',
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+                backgroundColor: AppColors.primary,
+                onPressed: controller.zoomInObserved,
+                child: const Icon(Icons.add, color: AppColors.white),
+              ),
+              SizedBox(height: 3.w),
+              FloatingActionButton.small(
+                heroTag: 'zoomOutObserved',
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+                backgroundColor: AppColors.primary,
+                onPressed: controller.zoomOutObserved,
+                child: const Icon(Icons.remove, color: AppColors.white),
               ),
             ],
           ),

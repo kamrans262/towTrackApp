@@ -757,7 +757,6 @@ import '../../Model/Alerts/community_alert_res_model.dart';
 import '../../Model/Alerts/map_picker_screen.dart';
 import '../../Model/Alerts/report_tow_req_model.dart';
 import '../../Model/Vehicle/vehicle_list_model.dart';
-import '../../Model/observed_zone_model.dart';
 
 enum TowingIntensity {
   high,
@@ -829,6 +828,7 @@ class HomeController extends GetxController {
   @override
   void onInit() {
     dashboardRepo = DashboardRepo();
+    loadObservedZones();
     super.onInit();
   }
 
@@ -1296,68 +1296,83 @@ class HomeController extends GetxController {
 
   ///<<<<<<<<<<<<<::::::::::::::::::::::::::::::::Observed MAP WIDGET::::::::::::::::::::::::::::::::::::::::>>>>>>>>>>>>>>>///
 
-  Map<String, List<LatLng>> zipPolygons = {
-    "77036": [
-      LatLng(29.695, -95.535),
-      LatLng(29.700, -95.520),
-      LatLng(29.685, -95.515),
-      LatLng(29.680, -95.530),
-    ],
-  };
-
+  final observedMapControllerCompleter = Completer<GoogleMapController>();
   final RxSet<Polygon> observedPolygons = <Polygon>{}.obs;
+  final RxDouble zoom = 12.0.obs;
+
   Future<void> loadObservedZones() async {
-    final jsonString = await rootBundle.loadString('assets/mock/observed_patterns.json');
+    final String geoJsonString =
+    await rootBundle.loadString('assets/mock/houston_zips.geojson');
 
-    final List data = json.decode(jsonString);
+    final Map<String, dynamic> geoJson = jsonDecode(geoJsonString);
 
-    final zones = data.map((e) => ObservedZoneModel.fromJson(e)).toList();
-
-    _buildPolygons(zones);
-  }
-
-  void _buildPolygons(List<ObservedZoneModel> zones) {
     final Set<Polygon> polygons = {};
 
-    for (final zone in zones) {
-      final coordinates = zipPolygons[zone.zip];
-      if (coordinates == null) continue;
+    for (var feature in geoJson['features']) {
+      final properties = feature['properties'];
 
-      polygons.add(
-        Polygon(
-          polygonId: PolygonId(zone.zip),
-          points: coordinates,
-          fillColor: getColor(zone.intensity),
-          strokeColor: getBorderColor(zone.intensity),
-          strokeWidth: 2,
-        ),
-      );
+      // ✅ Correct field
+      final zipCode = properties['zcta5_code']?[0]?.toString() ?? '';
+
+      final geometry = feature['geometry'];
+
+      if (geometry['type'] == 'Polygon') {
+        final coordinates = geometry['coordinates'][0];
+
+        final List<LatLng> points = coordinates.map<LatLng>((coord) {
+          return LatLng(coord[1], coord[0]); // reverse (lng, lat)
+        }).toList();
+
+        print("ZIP from JSON: ${zipCode}");
+        print("Zones count: ${zones.length}");
+        print("Created polygons: ${polygons.length}");
+
+        if (zipCode.isNotEmpty) {
+          polygons.add(
+            Polygon(
+              polygonId: PolygonId(zipCode),
+              points: points,
+              fillColor: getRiskColor(zipCode),
+              strokeColor: Colors.black,
+              strokeWidth: 1,
+            ),
+          );
+        }
+      }
     }
+
 
     observedPolygons.value = polygons;
   }
 
-
-
-  Color getColor(TowingIntensity intensity) {
-    switch (intensity) {
-      case TowingIntensity.high:
-        return Colors.red.withOpacity(0.5);
-      case TowingIntensity.medium:
-        return Colors.orange.withOpacity(0.5);
-      case TowingIntensity.low:
-        return Colors.green.withOpacity(0.5);
-    }
+  Future<GoogleMapController?> getObservedMapController() async {
+    if (!observedMapControllerCompleter.isCompleted) return null;
+    return await observedMapControllerCompleter.future;
   }
 
-  Color getBorderColor(TowingIntensity intensity) {
-    switch (intensity) {
-      case TowingIntensity.high:
-        return Colors.red;
-      case TowingIntensity.medium:
-        return Colors.orange;
-      case TowingIntensity.low:
-        return Colors.green;
+  Future<void> zoomInObserved() async {
+    zoom.value += 1;
+    final controller = await getObservedMapController();
+    controller?.animateCamera(CameraUpdate.zoomTo(zoom.value));
+  }
+
+  Future<void> zoomOutObserved() async {
+    zoom.value -= 1;
+    final controller = await getObservedMapController();
+    controller?.animateCamera(CameraUpdate.zoomTo(zoom.value));
+  }
+
+
+  Color getRiskColor(String risk) {
+    switch (risk.toLowerCase()) {
+      case "high":
+        return Colors.red.withOpacity(0.5);
+      case "medium":
+        return Colors.orange.withOpacity(0.5);
+      case "low":
+        return Colors.green.withOpacity(0.5);
+      default:
+        return Colors.grey.withOpacity(0.4);
     }
   }
 
