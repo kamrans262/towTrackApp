@@ -32,6 +32,8 @@ class ImgPath {
   static const String filledLookupIcon = "${png}filledLookupIcon.png";
   static const String filledHomeIcon = "${png}filledHomeIcon.png";
   static const String filledProfileIcon = "${png}filledProfileIcon.png";
+  static const String filledAiIcon = "${png}filledAiIcon.png";
+  static const String aiIcon = "${png}aiIcon.png";
   static const String profileIcon = "${png}profileOutlinedIcon.png";
   static const String homeIcon = "${png}homeIcon.png";
   static const String locationIcon = "${png}locationIcon.png";
@@ -53,6 +55,7 @@ class ImgPath {
   static const String circleTick = "${png}circle_tick.png";
   static const String googleIcon = "${png}google_icon.png";
   static const String appleIcon = "${png}apple_icon.png";
+  static const String sendIcon = "${png}sendIcon.png";
 
   /////////////////<<<<<-- SVG IMAGES -->>>>///////////////////////
   static const String appLogoSvg = "${svg}towTrackLogo.svg";
@@ -68,6 +71,7 @@ class AppHeadings {
   static const confirmPassword = "Confirm Password";
   static const home = "Home";
   static const alert = "Alert";
+  static const aiExplain = "AI Exp.";
   static const lookUp = "Look Up";
   static const profile = "Profile";
   static const updateVehicle = "Update Vehicle";
@@ -117,6 +121,8 @@ class AppHeadings {
       "Protect your account with a secure password. Try to use different";
   static const beforeStart =
       "To find your towed Vehicle,You’ll Need the following information";
+
+  static const aiSignExplainer = "AI Sign Explainer";
 }
 
 class Strings {

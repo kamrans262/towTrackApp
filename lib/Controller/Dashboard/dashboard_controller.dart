@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart' as path_provider;
 import 'package:towtrackwhiz/Controller/Dashboard/home_controller.dart';
 import 'package:towtrackwhiz/View/Common/report_tow_activity_dialog.dart';
+import 'package:towtrackwhiz/View/Dashboard/AIExplainer/ai_screen.dart';
 
 import '../../../View/Dashboard/Alert/alert_screen.dart';
 import '../../../View/Dashboard/Home/home_screen.dart';
@@ -37,9 +38,10 @@ class DashboardController extends GetxController {
 
   final pages = [
     HomeScreen(),
-    const AlertScreen(),
-    const LookupScreen(),
-    const ProfileScreen(),
+    AlertScreen(),
+    AiScreen(),
+    LookupScreen(),
+    ProfileScreen(),
   ];
 
   void changeTab(int index) {

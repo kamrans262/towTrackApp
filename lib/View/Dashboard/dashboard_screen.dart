@@ -105,6 +105,23 @@ class DashboardScreen extends GetView<DashboardController> {
                         icon:
                             (controller.currentIndex.value == 2)
                                 ? Image.asset(
+                                  ImgPath.filledAiIcon,
+                                  height: 24.w,
+                                  width: 24.w,
+                                  color: AppColors.primary,
+                                )
+                                : Image.asset(
+                                  ImgPath.aiIcon,
+                                  height: 24.w,
+                                  width: 24.w,
+                                  color: AppColors.greyColor,
+                                ),
+                        label: AppHeadings.aiExplain,
+                      ),
+                      BottomNavigationBarItem(
+                        icon:
+                            (controller.currentIndex.value == 3)
+                                ? Image.asset(
                                   ImgPath.filledLookupIcon,
                                   height: 24.w,
                                   width: 24.w,
@@ -118,7 +135,7 @@ class DashboardScreen extends GetView<DashboardController> {
                       ),
                       BottomNavigationBarItem(
                         icon:
-                            (controller.currentIndex.value == 3)
+                            (controller.currentIndex.value == 4)
                                 ? Image.asset(
                                   ImgPath.filledProfileIcon,
                                   height: 24.w,

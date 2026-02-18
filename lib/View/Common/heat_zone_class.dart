@@ -30,6 +30,9 @@ class HeatmapWidget extends GetView<HomeController> {
                 controller.heatMapControllerCompleter.complete(c);
               }
             },
+            onTap: (position) {
+              controller.showParkingBottomSheet(position: position);
+            },
             // markers: {
             //   if (controller.currentMarker.value != null)
             //     Marker(
