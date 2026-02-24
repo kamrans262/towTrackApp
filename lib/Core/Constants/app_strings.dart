@@ -71,7 +71,7 @@ class AppHeadings {
   static const confirmPassword = "Confirm Password";
   static const home = "Home";
   static const alert = "Alert";
-  static const aiExplain = "AI Exp.";
+  static const explain = "Explain";
   static const lookUp = "Look Up";
   static const profile = "Profile";
   static const updateVehicle = "Update Vehicle";
@@ -122,7 +122,7 @@ class AppHeadings {
   static const beforeStart =
       "To find your towed Vehicle,You’ll Need the following information";
 
-  static const aiSignExplainer = "AI Sign Explainer";
+  static const signExplanation = "Sign Explanation";
 }
 
 class Strings {
@@ -208,6 +208,9 @@ class ToastMsg {
   static const String deleteVehicle = "Delete Vehicle";
   static const String areYouSureToDelVehicle =
       "Are you sure you want to delete this vehicle?";
+  static const String deleteExplanation = "Delete Explanation";
+  static const String areYouSureToDelExplanation =
+      "Are you sure you want to delete this explanation?";
 
   static const String unknownError =
       "The application has encountered an unknown error. Please check that your device is connected to the internet";

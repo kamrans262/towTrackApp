@@ -14,6 +14,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 import 'package:towtrackwhiz/Model/Alerts/location_model.dart';
+import 'package:towtrackwhiz/Model/phase2/towing_patterns_model.dart';
 import 'package:towtrackwhiz/Repository/dashboard_repo.dart';
 
 import '../../Core/Common/Widgets/toasts.dart';
@@ -45,6 +46,7 @@ class HomeController extends GetxController {
 
   RxList<VehiclesListModel> vehiclesList = <VehiclesListModel>[].obs;
   RxList<CommunityAlertsModel> allAlertsList = <CommunityAlertsModel>[].obs;
+  RxList<Patterns> towingPatternsList = <Patterns>[].obs;
 
   ////////////Map Items////////////////
   final Completer<GoogleMapController> mapController =
@@ -587,51 +589,76 @@ class HomeController extends GetxController {
 
   final observedMapControllerCompleter = Completer<GoogleMapController>();
   final RxSet<Polygon> observedPolygons = <Polygon>{}.obs;
+  final RxMap<String, String> zipRiskMap = <String, String>{}.obs;
   final RxDouble zoom = 12.0.obs;
+  final Map<String, List<LatLng>> zipBoundaries = {
+    "77002": [
+      LatLng(29.757, -95.363),
+      LatLng(29.759, -95.360),
+      LatLng(29.761, -95.362),
+      LatLng(29.760, -95.365),
+    ],
+    "77036": [
+      LatLng(29.800, -95.370),
+      LatLng(29.802, -95.368),
+      LatLng(29.805, -95.372),
+      LatLng(29.803, -95.374),
+    ],
+    // Add more zip codes here
+  };
 
   Future<void> loadObservedZones() async {
-    final String geoJsonString =
-    await rootBundle.loadString('assets/mock/houston_zips.geojson');
+    try {
+      final result = await dashboardRepo?.getAllTowingPatterns();
+      if (result == null) return;
+      towingPatternsList.value = result.patterns ?? [];
 
-    final Map<String, dynamic> geoJson = jsonDecode(geoJsonString);
+      final Set<Polygon> polygons = {};
 
-    final Set<Polygon> polygons = {};
+      // for (final pattern in fetched) {
+      //   if (pattern.boundary == null || pattern.boundary!.isEmpty) continue;
+      //
+      //   final List<LatLng> points = pattern.boundary!
+      //       .map<LatLng>((coord) =>
+      //       LatLng(coord[0], coord[1])) // lat, lng
+      //       .toList();
 
-    for (var feature in geoJson['features']) {
-      final properties = feature['properties'];
+        for (final pattern in towingPatternsList) {
+          final zip = pattern.zipCode;
+          if (zip == null || !zipBoundaries.containsKey(zip)) continue;
 
-      // ✅ Correct field
-      final zipCode = properties['zcta5_code']?[0]?.toString() ?? '';
+          final points = zipBoundaries[zip]!;
 
-      final geometry = feature['geometry'];
-
-      if (geometry['type'] == 'Polygon') {
-        final coordinates = geometry['coordinates'][0];
-
-        final List<LatLng> points = coordinates.map<LatLng>((coord) {
-          return LatLng(coord[1], coord[0]); // reverse (lng, lat)
-        }).toList();
-
-        print("ZIP from JSON: ${zipCode}");
-        print("Zones count: ${zones.length}");
-        print("Created polygons: ${polygons.length}");
-
-        if (zipCode.isNotEmpty) {
-          polygons.add(
-            Polygon(
-              polygonId: PolygonId(zipCode),
-              points: points,
-              fillColor: getRiskColor(zipCode),
-              strokeColor: Colors.black,
-              strokeWidth: 1,
-            ),
-          );
-        }
+        polygons.add(
+          Polygon(
+            polygonId: PolygonId(zip),
+            // polygonId: PolygonId(pattern.zipCode ?? ''),
+            points: points,
+            fillColor: getRiskColor(pattern.intensity),
+            strokeColor: Colors.black,
+            strokeWidth: 1,
+            consumeTapEvents: true,
+          ),
+        );
       }
+
+      observedPolygons.value = polygons;
+    } catch (e) {
+      Log.d("loadObservedZones", e.toString());
     }
+  }
 
-
-    observedPolygons.value = polygons;
+  Color getRiskColor(String? intensity) {
+    switch (intensity?.toLowerCase()) {
+      case "high":
+        return Colors.red.withOpacity(0.5);
+      case "medium":
+        return Colors.orange.withOpacity(0.5);
+      case "low":
+        return Colors.green.withOpacity(0.5);
+      default:
+        return Colors.grey.withOpacity(0.3);
+    }
   }
 
   Future<GoogleMapController?> getObservedMapController() async {
@@ -650,21 +677,6 @@ class HomeController extends GetxController {
     final controller = await getObservedMapController();
     controller?.animateCamera(CameraUpdate.zoomTo(zoom.value));
   }
-
-
-  Color getRiskColor(String risk) {
-    switch (risk.toLowerCase()) {
-      case "high":
-        return Colors.red.withOpacity(0.5);
-      case "medium":
-        return Colors.orange.withOpacity(0.5);
-      case "low":
-        return Colors.green.withOpacity(0.5);
-      default:
-        return Colors.grey.withOpacity(0.4);
-    }
-  }
-
 
   /// ---------------- LOCATION WATCH ----------------
   Future<void> _startLocationWatch() async {

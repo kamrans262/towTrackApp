@@ -106,14 +106,14 @@ class HomeScreen extends GetView<HomeController> {
                       Tab(
                         child: Text(
                           Strings.liveCommunityAlerts,
-                          style: Get.textTheme.labelMedium,
+                          style: TextStyle(fontSize: 12.sp),
                           textAlign: TextAlign.center,
                         ),
                       ),
                       Tab(
                         child: Text(
                           Strings.observedTowingPatterns,
-                          style: Get.textTheme.labelMedium,
+                          style: TextStyle(fontSize: 12.sp),
                           textAlign: TextAlign.center,
                         ),
                       ),
@@ -144,10 +144,6 @@ class HomeScreen extends GetView<HomeController> {
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(12.r),
                           color: Colors.grey.shade300,
-                          // image: DecorationImage(
-                          //   image: AssetImage(ImgPath.mapImg),
-                          //   fit: BoxFit.cover,
-                          // ),
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(12.r),

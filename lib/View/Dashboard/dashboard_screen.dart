@@ -116,7 +116,7 @@ class DashboardScreen extends GetView<DashboardController> {
                                   width: 24.w,
                                   color: AppColors.greyColor,
                                 ),
-                        label: AppHeadings.aiExplain,
+                        label: AppHeadings.explain,
                       ),
                       BottomNavigationBarItem(
                         icon:

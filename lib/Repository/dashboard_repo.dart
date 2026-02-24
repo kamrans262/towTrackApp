@@ -13,6 +13,10 @@ import 'package:towtrackwhiz/Model/Vehicle/vehicle_list_res_model.dart';
 import 'package:towtrackwhiz/Model/analytics_res_model.dart';
 import 'package:towtrackwhiz/Model/earning_res_model.dart';
 import 'package:towtrackwhiz/Model/lookup_res_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ExplainSign/explain_sign_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ExplainSign/explanation_history_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ExplainSign/req_explain_sign_model.dart';
+import 'package:towtrackwhiz/Model/phase2/towing_patterns_model.dart';
 
 import '../Core/Utils/log_util.dart';
 import '../Model/Alerts/community_alert_res_model.dart';
@@ -329,6 +333,82 @@ class DashboardRepo extends ApiClient {
       return resModel;
     } catch (e) {
       Log.e("submitPayoutRequest: DashboardRepo- ", e.toString());
+
+      rethrow;
+    }
+  }
+
+  Future<TowingPatternsModel?> getAllTowingPatterns() async {
+    try {
+      var response = await get("towing-patterns");
+
+      TowingPatternsModel? towingPatternsModel;
+      if (response.data != null) {
+        towingPatternsModel = TowingPatternsModel.fromJson(response.data);
+      } else {
+        throw http.ClientException(response.message!);
+      }
+      return towingPatternsModel;
+    } catch (e, s) {
+      Log.e("getAllTowingPatterns: DashboardRepo- ", '$e, $s');
+
+      rethrow;
+    }
+  }
+
+  Future<ExplainSignModel?> explainSignApi({ReqExplainSignModel? model}) async {
+    try {
+      var response = await multipartPost(
+        endpoint: "parking-signs/explain",
+        imageKeyValue: "image",
+        fields: model!.toJson(),
+      );
+
+      ExplainSignModel explainSignModel;
+      if (response.data != null) {
+        explainSignModel = ExplainSignModel.fromJson(response.data);
+      } else {
+        throw http.ClientException(response.message!);
+      }
+      return explainSignModel;
+    } catch (e, s) {
+      Log.e("explainSignApi: DashboardRepo- ", '$e & $s');
+
+      rethrow;
+    }
+  }
+
+  Future<ExplanationHistoryModel?> getExplanationHistory() async {
+    try {
+      var response = await get("parking-signs/history");
+
+      ExplanationHistoryModel? explanationHistoryModel;
+      if (response.data != null) {
+        explanationHistoryModel = ExplanationHistoryModel.fromJson(response.data);
+      } else {
+        throw http.ClientException(response.message!);
+      }
+      return explanationHistoryModel;
+    } catch (e, s) {
+      Log.e("getExplanationHistory: DashboardRepo- ", '$e, $s');
+
+      rethrow;
+    }
+  }
+
+  Future<String?> deleteExplanationHistory({required int id}) async {
+    try {
+      var response = await delete("parking-signs/history/$id");
+
+      String? message;
+      if (response.statusCode == 200) {
+        message = response.data["message"];
+      } else {
+        throw http.ClientException(response.message!);
+      }
+      return message;
+    } catch (e, s) {
+      Log.e("deleteExplanationHistory: DashboardRepo- ", '$e, $s');
 
       rethrow;
     }
