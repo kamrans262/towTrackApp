@@ -72,8 +72,6 @@ class ExplainSignController extends GetxController {
 
     } catch (e, s) {
       Log.d("getExplanationHistory - ExplainSignController", '$e & $s');
-    } finally {
-      isLoading.value = false;
     }
   }
 
@@ -139,7 +137,7 @@ class ExplainSignController extends GetxController {
   void goToExplanationScreen() async {
     if (promptController.text.trim().isEmpty &&
         imagePath.value == Strings.attachFile) {
-      ToastAndDialog.errorDialog("Please enter prompt or select image");
+      ToastAndDialog.errorDialog(ToastMsg.enterPromptOrSelectImage);
       return;
     }
     await explainSign();
@@ -153,8 +151,11 @@ class ExplainSignController extends GetxController {
     if (explainSignModel.value.data != null) {
       startTypingEffect();
       Get.to(() => SignExplanationScreen());
+      promptController.clear();
+      imagePath.value = Strings.attachFile;
+      await getExplanationHistory();
     } else {
-      ToastAndDialog.errorDialog("Failed to get explanation");
+      ToastAndDialog.errorDialog(ToastMsg.failedToGetExplanation);
     }
   }
 

@@ -164,6 +164,11 @@ class Strings {
 
   static const String liveCommunityAlerts = "Live community alerts";
   static const String observedTowingPatterns = "Observed towing patterns";
+  static const String explanationHistory = "Explanation History";
+  static const String noHistoryFound = "No History Found";
+  static const String aiSignExplanation = "AI Sign Explanation";
+  static const String noExplanation = "No Explanation";
+  static const String question = "Question";
 }
 
 class ActionText {
@@ -233,6 +238,11 @@ class ToastMsg {
       "Are you sure you would like to close the app?";
   static const String allowLocationAccess =
       "Please allow access to the location";
+
+  static const String enterPromptOrSelectImage =
+      "Please enter prompt or select image";
+  static const String failedToGetExplanation =
+      "Failed to get explanation";
 }
 
 class ErrorCode {

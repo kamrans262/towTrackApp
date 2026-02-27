@@ -3,14 +3,12 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:towtrackwhiz/Controller/Dashboard/explain_sign_controller.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/toasts.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
-import 'package:towtrackwhiz/View/Dashboard/ExplainSign/sign_explanation_screen.dart';
 
-import '../../../Core/utils/app_colors.dart';
+import '../../../Core/Utils/app_colors.dart';
 
 class ExplainSignScreen extends StatelessWidget {
   ExplainSignScreen({super.key});
@@ -27,68 +25,104 @@ class ExplainSignScreen extends StatelessWidget {
           AppHeadings.signExplanation,
           style: context.textTheme.displaySmall,
         ),
-        // Expanded(
-        //   child: Center(
-        //     child: Container(
-        //       padding: EdgeInsets.symmetric(horizontal: 10),
-        //       margin: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-        //       decoration: BoxDecoration(
-        //         color: Colors.white,
-        //         borderRadius: BorderRadius.circular(12),
-        //         boxShadow: [
-        //           BoxShadow(
-        //             color: Colors.black12,
-        //             blurRadius: 5,
-        //           )
-        //         ],
-        //       ),
-        //       child: Row(
-        //         children: [
-        //           GestureDetector(
-        //             onTap: () => controller.showAvatarPicker(context),
-        //             child: Icon(Icons.add),
-        //           ),
-        //           SizedBox(width: 8),
-        //           Expanded(
-        //             child: TextField(
-        //               controller: controller.promptController,
-        //               onTapOutside: (event) => FocusManager.instance.primaryFocus?.unfocus(),
-        //               cursorColor: Colors.black,
-        //               textInputAction: TextInputAction.done,
-        //               minLines: 1,
-        //               maxLines: 5,
-        //               decoration: InputDecoration(
-        //                 hintText: "Type here...",
-        //                 border: InputBorder.none,
-        //               ),
-        //             ),
-        //           ),
-        //           Obx(() => GestureDetector(
-        //             onTap: controller.isLoading.value
-        //                 ? null
-        //                 : () {
-        //               controller.goToExplanationScreen();
-        //             },
-        //             child: controller.isLoading.value
-        //                 ? SizedBox(
-        //               height: 28,
-        //               width: 28,
-        //               child: CircularProgressIndicator(
-        //                 strokeWidth: 2,
-        //                 color: Colors.black,
-        //               ),
-        //             )
-        //                 : Image.asset(
-        //               ImgPath.sendIcon,
-        //               width: 34,
-        //               height: 34,
-        //             ),
-        //           )),
-        //         ],
-        //       ),
-        //     ),
-        //   ),
-        // ),
+        Obx(() {
+          final history = controller.explanationHistoryModel.value.data;
+
+          if (history == null) {
+            return SizedBox.shrink();
+          }
+
+          return Expanded(
+            child: history.isEmpty
+                ? Center(
+              child: Text(
+                Strings.noHistoryFound,
+                style: context.textTheme.titleLarge,
+              ),
+            ) : RefreshIndicator(
+              backgroundColor: AppColors.white,
+              color: AppColors.primary,
+              onRefresh: () => controller.getExplanationHistory(),
+              child: ListView.builder(
+                physics: AlwaysScrollableScrollPhysics(),
+                padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                itemCount: history.length,
+                itemBuilder: (context, index) {
+                  final item = history[index];
+
+                  return GestureDetector(
+                    onTap: () => controller.openHistoryItem(item),
+                    child: Container(
+                      margin: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(14),
+                        boxShadow: const [
+                          BoxShadow(
+                            color: Colors.black12,
+                            blurRadius: 6,
+                          )
+                        ],
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment:
+                              CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  item.question.toString(),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  DateFormat('MMM dd, yyyy • hh:mm a')
+                                      .format(DateTime.parse(
+                                      item.createdAt.toString())
+                                      .toLocal()),
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.grey,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: () async {
+                              var response =
+                              await ToastAndDialog.confirmation(
+                                title: ToastMsg.deleteExplanation,
+                                message:
+                                ToastMsg.areYouSureToDelExplanation,
+                              );
+                              if (response) {
+                                controller.deleteExplanationById(
+                                    id: item.id!.toInt());
+                              }
+                            },
+                            child: Image.asset(
+                              ImgPath.deleteIcon,
+                              color: AppColors.redColor,
+                              height: 20.w,
+                              width: 20.w,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          );
+        }),
         Center(
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: 10),
@@ -105,9 +139,10 @@ class ExplainSignScreen extends StatelessWidget {
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Obx(() {
-                  if (controller.imagePath.value.isEmpty) {
+                  if (controller.imagePath.value.isEmpty || controller.imagePath.value == Strings.attachFile) {
                     return SizedBox.shrink();
                   }
 
@@ -142,7 +177,7 @@ class ExplainSignScreen extends StatelessWidget {
                             onTap: () => controller.clearImage(),
                             child: Container(
                               decoration: BoxDecoration(
-                                color: Colors.black.withOpacity(0.7),
+                                color: Colors.black.withAlpha(180),
                                 shape: BoxShape.circle,
                               ),
                               padding: EdgeInsets.all(4),
@@ -205,93 +240,6 @@ class ExplainSignScreen extends StatelessWidget {
               ],
             ),
           ),
-        ),
-        Expanded(
-          child: Obx(() {
-            final history = controller.explanationHistoryModel.value.data;
-
-            if (history == null || history.isEmpty) {
-              return Center(
-                child: Text("No History Found"),
-              );
-            }
-
-            return RefreshIndicator(
-              backgroundColor: AppColors.white,
-              color: AppColors.primary,
-              onRefresh: () => controller.getExplanationHistory(),
-              child: ListView.builder(
-                physics: AlwaysScrollableScrollPhysics(),
-                padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-                itemCount: history.length,
-                itemBuilder: (context, index) {
-                  final item = history[index];
-
-                  return GestureDetector(
-                    onTap: ()=>controller.openHistoryItem(item),
-                    child: Container(
-                      margin: const EdgeInsets.only(bottom: 12),
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(14),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: Colors.black12,
-                            blurRadius: 6,
-                          )
-                        ],
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  item.question ?? "",
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                                SizedBox(height: 4),
-                                Text(
-                                  DateFormat('MMM dd, yyyy • hh:mm a').format(DateTime.parse(item.createdAt.toString()).toLocal()),
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: Colors.grey,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          GestureDetector(
-                            onTap: () async {
-                              var response = await ToastAndDialog.confirmation(
-                                title: ToastMsg.deleteExplanation,
-                                message: ToastMsg.areYouSureToDelExplanation,
-                              );
-                              if (response) {
-                                controller.deleteExplanationById(id: item.id!.toInt());
-                              }
-                            },
-                            child: Image.asset(
-                              ImgPath.deleteIcon,
-                              color: AppColors.redColor,
-                              height: 20.w,
-                              width: 20.w,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-            );
-          }),
         ),
       ],
     );

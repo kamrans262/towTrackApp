@@ -14,7 +14,13 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 import 'package:towtrackwhiz/Model/Alerts/location_model.dart';
-import 'package:towtrackwhiz/Model/phase2/towing_patterns_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ObservedTowingPatterns/towing_pattern_stat_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ObservedTowingPatterns/towing_patterns_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ParkingSpots/favorites_spots_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ParkingSpots/public_spots_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ParkingSpots/req_save_parking_spot_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ParkingSpots/req_update_parking_spot_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ParkingSpots/spot_detail_model.dart';
 import 'package:towtrackwhiz/Repository/dashboard_repo.dart';
 
 import '../../Core/Common/Widgets/toasts.dart';
@@ -50,9 +56,9 @@ class HomeController extends GetxController {
 
   ////////////Map Items////////////////
   final Completer<GoogleMapController> mapController =
-      Completer<GoogleMapController>();
+  Completer<GoogleMapController>();
   final Completer<GoogleMapController> mapController1 =
-      Completer<GoogleMapController>();
+  Completer<GoogleMapController>();
 
   Rxn<LatLng> pickedLocation = Rxn<LatLng>(); // confirmed location
   Rxn<LatLng> tempLocation = Rxn<LatLng>(); // temporary preview marker
@@ -77,7 +83,8 @@ class HomeController extends GetxController {
       if (placemarks.isNotEmpty) {
         final p = placemarks.first;
         showPickedAddressOnMap.value =
-            "${p.street ?? ''}, ${p.locality ?? ''}, ${p.administrativeArea ?? ''}, ${p.country ?? ''}";
+        "${p.street ?? ''}, ${p.locality ?? ''}, ${p.administrativeArea ??
+            ''}, ${p.country ?? ''}";
       } else {
         showPickedAddressOnMap.value = "No address found";
       }
@@ -92,6 +99,7 @@ class HomeController extends GetxController {
   void onInit() {
     dashboardRepo = DashboardRepo();
     loadObservedZones();
+    getAllParkingSpots();
     super.onInit();
   }
 
@@ -198,10 +206,10 @@ class HomeController extends GetxController {
 
     final double a =
         sin(dLat / 2) * sin(dLat / 2) +
-        cos(point1.latitude * pi / 180) *
-            cos(point2.latitude * pi / 180) *
-            sin(dLng / 2) *
-            sin(dLng / 2);
+            cos(point1.latitude * pi / 180) *
+                cos(point2.latitude * pi / 180) *
+                sin(dLng / 2) *
+                sin(dLng / 2);
 
     final double c = 2 * atan2(sqrt(a), sqrt(1 - a));
     return earthRadius * c;
@@ -237,20 +245,26 @@ class HomeController extends GetxController {
   Set<Marker> getMarkers() {
     final Set<Marker> markers = {};
 
-    for (final note in parkingNotes) {
+    for (final spot in displayedSpots) {
       markers.add(
         Marker(
-          markerId: MarkerId(note.id),
-          position: note.location,
+          markerId: MarkerId(spot.id.toString()),
+          position: LatLng(spot.latitude, spot.longitude),
           icon: BitmapDescriptor.defaultMarkerWithHue(
-            note.isFavorite
+            spot.isFavorite
                 ? BitmapDescriptor.hueYellow
                 : BitmapDescriptor.hueViolet,
           ),
-          onTap: () {
+          onTap: () async {
+            await getParkingSpotDetail(id: spot.id.toString());
+
+            final detail = spotDetailModel.value;
+            noteController.text = detail.data?.note ?? "";
+            isPublicSpot.value = detail.data?.visibility == "private";
+
             showParkingBottomSheet(
-              position: note.location,
-              existingNote: note,
+              position: LatLng(spot.latitude, spot.longitude),
+              spotId: spot.id.toString(),
             );
           },
         ),
@@ -259,8 +273,6 @@ class HomeController extends GetxController {
 
     return markers;
   }
-
-
 
   // Set<Marker> getMarkers() {
   //   final Set<Marker> markers = {};
@@ -399,12 +411,13 @@ class HomeController extends GetxController {
     }
 
     Get.to(
-      () => MapPickerScreen(
-        initialCameraPos: CameraPosition(
-          target: LatLng(pos!.latitude!, pos.longitude!),
-          zoom: 12,
-        ),
-      ),
+          () =>
+          MapPickerScreen(
+            initialCameraPos: CameraPosition(
+              target: LatLng(pos!.latitude!, pos.longitude!),
+              zoom: 12,
+            ),
+          ),
     );
 
     isGetLocLoading.value = false;
@@ -591,48 +604,26 @@ class HomeController extends GetxController {
   final RxSet<Polygon> observedPolygons = <Polygon>{}.obs;
   final RxMap<String, String> zipRiskMap = <String, String>{}.obs;
   final RxDouble zoom = 12.0.obs;
-  final Map<String, List<LatLng>> zipBoundaries = {
-    "77002": [
-      LatLng(29.757, -95.363),
-      LatLng(29.759, -95.360),
-      LatLng(29.761, -95.362),
-      LatLng(29.760, -95.365),
-    ],
-    "77036": [
-      LatLng(29.800, -95.370),
-      LatLng(29.802, -95.368),
-      LatLng(29.805, -95.372),
-      LatLng(29.803, -95.374),
-    ],
-    // Add more zip codes here
-  };
+  Rx<TowingPatternStatModel> towingPatternStatModel = TowingPatternStatModel()
+      .obs;
 
   Future<void> loadObservedZones() async {
     try {
       final result = await dashboardRepo?.getAllTowingPatterns();
       if (result == null) return;
       towingPatternsList.value = result.patterns ?? [];
-
       final Set<Polygon> polygons = {};
 
-      // for (final pattern in fetched) {
-      //   if (pattern.boundary == null || pattern.boundary!.isEmpty) continue;
-      //
-      //   final List<LatLng> points = pattern.boundary!
-      //       .map<LatLng>((coord) =>
-      //       LatLng(coord[0], coord[1])) // lat, lng
-      //       .toList();
+      for (final pattern in towingPatternsList) {
+        if (pattern.boundary == null || pattern.boundary!.isEmpty) continue;
 
-        for (final pattern in towingPatternsList) {
-          final zip = pattern.zipCode;
-          if (zip == null || !zipBoundaries.containsKey(zip)) continue;
-
-          final points = zipBoundaries[zip]!;
+        final List<LatLng> points = pattern.boundary!.map<LatLng>((coord) =>
+            LatLng(coord[0], coord[1])).toList();
 
         polygons.add(
           Polygon(
-            polygonId: PolygonId(zip),
-            // polygonId: PolygonId(pattern.zipCode ?? ''),
+            // polygonId: PolygonId(zip),
+            polygonId: PolygonId(pattern.zipCode ?? ''),
             points: points,
             fillColor: getRiskColor(pattern.intensity),
             strokeColor: Colors.black,
@@ -651,13 +642,13 @@ class HomeController extends GetxController {
   Color getRiskColor(String? intensity) {
     switch (intensity?.toLowerCase()) {
       case "high":
-        return Colors.red.withOpacity(0.5);
+        return Colors.red.withAlpha(128);
       case "medium":
-        return Colors.orange.withOpacity(0.5);
+        return Colors.orange.withAlpha(128);
       case "low":
-        return Colors.green.withOpacity(0.5);
+        return Colors.green.withAlpha(128);
       default:
-        return Colors.grey.withOpacity(0.3);
+        return Colors.grey.withAlpha(128);
     }
   }
 
@@ -676,6 +667,21 @@ class HomeController extends GetxController {
     zoom.value -= 1;
     final controller = await getObservedMapController();
     controller?.animateCamera(CameraUpdate.zoomTo(zoom.value));
+  }
+
+  Future<void> getTowingPatternStats() async {
+    try {
+      ToastAndDialog.progressIndicator();
+      final result = await dashboardRepo?.getTowingPatternsStats();
+      towingPatternStatModel.value = result!;
+    } catch (e, s) {
+      Log.d("getTowingPatternStats - HomeController", '$e & $s');
+    }
+    finally {
+      if (Get.isDialogOpen ?? false) {
+        Get.back();
+      }
+    }
   }
 
   /// ---------------- LOCATION WATCH ----------------
@@ -785,7 +791,7 @@ class HomeController extends GetxController {
 
       // ✅ reset when user leaves all red zones
       final insideAnyZone = zones.any(
-        (z) => z.score >= 15 && z.containsPoint(point),
+            (z) => z.score >= 15 && z.containsPoint(point),
       );
       if (!insideAnyZone) {
         _lastAlertedZone = null;
@@ -793,7 +799,7 @@ class HomeController extends GetxController {
     } finally {
       Future.delayed(
         const Duration(seconds: 3),
-        () => isCheckingLocation.value = false,
+            () => isCheckingLocation.value = false,
       );
     }
   }
@@ -824,7 +830,7 @@ class HomeController extends GetxController {
       LocationPermission locPermission = await Geolocator.checkPermission();
       isLocPermissionGranted.value =
           locPermission == LocationPermission.always ||
-          locPermission == LocationPermission.whileInUse;
+              locPermission == LocationPermission.whileInUse;
 
       // cancel and restart timer if requested
       _refreshTimer?.cancel();
@@ -832,6 +838,8 @@ class HomeController extends GetxController {
 
       // Always fetch new alerts from API (make sure location is available)
       await getMapAlertList();
+      await loadObservedZones();
+      await getAllParkingSpots();
 
       // Build clusters & polygons defensively
       zones.assignAll(clusterAlerts(allAlertsList));
@@ -905,35 +913,148 @@ class HomeController extends GetxController {
   }
 
   /// ---------------- PARKING NOTES ----------------
+  Rx<PublicSpotsModel> publicSpotsModel = PublicSpotsModel().obs;
+  Rx<FavoritesSpotsModel> favoritesSpotsModel = FavoritesSpotsModel().obs;
+  Rx<SpotDetailModel> spotDetailModel = SpotDetailModel().obs;
+  RxBool isShowingFavorites = false.obs;
+  RxList<MapSpot> displayedSpots = <MapSpot>[].obs;
+  final TextEditingController noteController = TextEditingController();
+  RxBool isPublicSpot = false.obs;
 
-  final RxList<ParkingNote> parkingNotes = <ParkingNote>[].obs;
+  Future<void> getAllParkingSpots() async {
+    try {
+      isHeatMapLoading.value = true;
 
-  void addParkingNote(ParkingNote note) {
-    parkingNotes.add(note);
+      final result = await dashboardRepo?.getAllPublicSpots();
+      if (result != null) {
+        publicSpotsModel.value = result;
+        displayedSpots.value =
+            convertPublicToMapSpots(result.data);
+        isShowingFavorites.value = false;
+      }
+    } catch (e, s) {
+      Log.d("getAllParkingSpots - HomeController", '$e & $s');
+    } finally {
+      isHeatMapLoading.value = false;
+    }
   }
 
-  void updateParkingNote(ParkingNote updated) {
-    final index =
-    parkingNotes.indexWhere((e) => e.id == updated.id);
+  Future<void> getMyFavouritesSpots() async {
+    try {
+      ToastAndDialog.progressIndicator();
+      isHeatMapLoading.value = true;
 
-    if (index != -1) {
-      parkingNotes[index] = updated;
-      parkingNotes.refresh();
+      final result = await dashboardRepo?.getMyFavouritesSpots();
+      if (result != null) {
+        favoritesSpotsModel.value = result;
+        displayedSpots.value =
+            convertFavoritesToMapSpots(result.data);
+        isShowingFavorites.value = true;
+      }
+    } catch (e, s) {
+      Log.d("getMyFavouritesSpots - HomeController", '$e & $s');
+    } finally {
+      isHeatMapLoading.value = false;
+      if (Get.isDialogOpen ?? false) {
+        Get.back();
+      }
+    }
+  }
+
+  Future<void> getParkingSpotDetail({required String id}) async {
+    try {
+      ToastAndDialog.progressIndicator();
+      final result = await dashboardRepo?.getParkingSpotDetail(id: id);
+      spotDetailModel.value = result!;
+    } catch (e, s) {
+      Log.d("getParkingSpotDetail - HomeController", '$e & $s');
+    } finally {
+      if (Get.isDialogOpen ?? false) {
+        Get.back();
+      }
+    }
+  }
+
+  Future<void> saveParkingSpot({required LatLng position}) async {
+    try {
+      ToastAndDialog.progressIndicator();
+      ReqSaveParkingSpotModel reqSaveParkingSpotModel = ReqSaveParkingSpotModel();
+      reqSaveParkingSpotModel.latitude = position.latitude.toString();
+      reqSaveParkingSpotModel.longitude = position.longitude.toString();
+      reqSaveParkingSpotModel.note = noteController.text;
+      reqSaveParkingSpotModel.visibility =
+      isPublicSpot.value ? "private" : "public";
+      await dashboardRepo?.saveParkingSpot(model: reqSaveParkingSpotModel);
+      if (isShowingFavorites.value) {
+        await getMyFavouritesSpots();
+      } else {
+        await getAllParkingSpots();
+      }
+    } catch (e, s) {
+      Log.d("saveParkingSpot - HomeController", '$e & $s');
+    } finally {
+      if (Get.isDialogOpen ?? false) {
+        Get.back();
+      }
+    }
+  }
+
+  Future<void> updateParkingSpot({required String id}) async {
+    try {
+      ToastAndDialog.progressIndicator();
+      ReqUpdateParkingSpotModel reqUpdateParkingSpotModel = ReqUpdateParkingSpotModel();
+      reqUpdateParkingSpotModel.note = noteController.text;
+      reqUpdateParkingSpotModel.visibility =
+      isPublicSpot.value ? "private" : "public";
+      await dashboardRepo?.updateParkingSpot(
+        id: id,
+        model: reqUpdateParkingSpotModel,
+      );
+      if (isShowingFavorites.value) {
+        await getMyFavouritesSpots();
+      } else {
+        await getAllParkingSpots();
+      }
+    } catch (e, s) {
+      Log.d("updateParkingSpot - HomeController", '$e & $s');
+    } finally {
+      if (Get.isDialogOpen ?? false) {
+        Get.back();
+      }
+    }
+  }
+
+  Future<void> deleteParkingSpot({required String id}) async {
+    try {
+      ToastAndDialog.progressIndicator();
+      final result = await dashboardRepo?.deleteParkingSpot(id: id);
+      if (result != null) {
+        displayedSpots.removeWhere((element) => element.id.toString() == id);
+        displayedSpots.refresh();
+        ToastAndDialog.showCustomSnackBar(result);
+      }
+    } catch (e, s) {
+      if (e is ClientException) {
+        ToastAndDialog.showCustomSnackBar(e.message);
+      } else {
+        ToastAndDialog.showCustomSnackBar(e.toString());
+      }
+      Log.d("deleteParkingSpot - ExplainSignController", '$e & $s');
+    } finally {
+      if (Get.isDialogOpen ?? false) {
+        Get.back();
+      }
     }
   }
 
   void showParkingBottomSheet({
     required LatLng position,
-    ParkingNote? existingNote,
+    String? spotId,
   }) {
-    final TextEditingController noteController =
-    TextEditingController(
-      text: existingNote?.note ?? '',
-    );
-
-    bool isPrivate = existingNote?.isPrivate ?? true;
-    bool isFavorite = existingNote?.isFavorite ?? false;
-
+    if (spotId == null) {
+      noteController.clear();
+      isPublicSpot.value = false;
+    }
     Get.bottomSheet(
       StatefulBuilder(
         builder: (context, setStateSheet) {
@@ -941,8 +1062,7 @@ class HomeController extends GetxController {
             padding: EdgeInsets.all(20),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius:
-              BorderRadius.vertical(top: Radius.circular(24)),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -989,22 +1109,23 @@ class HomeController extends GetxController {
                     ),
                   ],
                 ),
-                SizedBox(height: 20),
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: Icon(
-                    Icons.star,
-                    color: isFavorite
-                        ? Colors.amber
-                        : Colors.grey.shade400,
-                  ),
-                  title: Text("Save as Favorite"),
-                  onTap: () {
-                    setStateSheet(() {
-                      isFavorite = !isFavorite;
-                    });
-                  },
-                ),
+                Obx(() {
+                  return ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(
+                      Icons.star,
+                      color: isPublicSpot.value
+                          ? Colors.amber
+                          : Colors.grey.shade400,
+                    ),
+                    title: Text("Save as Favorite"),
+                    // onTap: () {
+                    //   setStateSheet(() {
+                    //     isPublicSpot.value = !isPublicSpot.value;
+                    //   });
+                    // },
+                  );
+                }),
                 TextField(
                   controller: noteController,
                   decoration: InputDecoration(
@@ -1018,85 +1139,77 @@ class HomeController extends GetxController {
                   ),
                 ),
                 SizedBox(height: 16),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  value: isPrivate,
-                  activeTrackColor: Colors.cyan,
-                  onChanged: (val) {
-                    setStateSheet(() {
-                      isPrivate = val;
-                    });
-                  },
-                  title: Text("Private (default)"),
-                  subtitle: Text("Only you can view this spot"),
-                ),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  value: !isPrivate,
-                  activeTrackColor: Colors.yellow,
-                  onChanged: (val) {
-                    setStateSheet(() {
-                      isPrivate = !val;
-                    });
-                  },
-                  title: Text("Share with community"),
-                  subtitle: Text("Other users can view your note (anonymous)"),
-                ),
+                Obx(() {
+                  return SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    value: isPublicSpot.value,
+                    activeTrackColor: Colors.cyan,
+                    onChanged: (value) {
+                      isPublicSpot.value = value;
+                    },
+                    title: Text("Private (default)"),
+                    subtitle: Text("Only you can view this spot"),
+                  );
+                }),
                 SizedBox(height: 20),
-                SizedBox(
-                  width: double.infinity,
-                  height: 50,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue,
-                      shape: RoundedRectangleBorder(
-                        borderRadius:
-                        BorderRadius.circular(30),
+                if (spotId != null) ...[
+                  Row(
+                    children: [
+                      Expanded(
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.blue,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(30),
+                            ),
+                          ),
+                          onPressed: () async {
+                            await updateParkingSpot(id: spotId);
+                            Get.back();
+                            await refreshZones();
+                          },
+                          child: Text("Update"),
+                        ),
                       ),
-                    ),
-                    onPressed: () {
-                      if (existingNote != null) {
-                        updateParkingNote(
-                          ParkingNote(
-                            id: existingNote.id,
-                            location: position,
-                            note: noteController.text,
-                            isPrivate: isPrivate,
-                            isFavorite: isFavorite,
+                      SizedBox(width: 12),
+                      Expanded(
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.red,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(30),
+                            ),
                           ),
-                        );
-                      } else {
-                        addParkingNote(
-                          ParkingNote(
-                            id: DateTime.now().millisecondsSinceEpoch.toString(),
-                            location: position,
-                            note: noteController.text,
-                            isPrivate: isPrivate,
-                            isFavorite: isFavorite,
-                          ),
-                        );
-                      }
-
-                      Get.back();
-                    },
-                    child: Text(
-                      "Save",
-                      style: TextStyle(fontSize: 16),
+                          onPressed: () async {
+                            await deleteParkingSpot(id: spotId);
+                            Get.back();
+                            await refreshZones();
+                          },
+                          child: Text("Delete"),
+                        ),
+                      ),
+                    ],
+                  ),
+                ] else ...[
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.blue,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                      ),
+                      onPressed: () async {
+                        await saveParkingSpot(position: position);
+                        Get.back();
+                        await refreshZones();
+                      },
+                      child: Text("Save Spot"),
                     ),
                   ),
-                ),
-
-                if (existingNote != null)
-                  TextButton(
-                    onPressed: () {
-                      parkingNotes.remove(existingNote);
-                      Get.back();
-                    },
-                    child: Text(
-                      "Delete",
-                      style: TextStyle(color: Colors.red),
-                    ),
-                  ),
+                ],
               ],
             ),
           );
@@ -1106,26 +1219,62 @@ class HomeController extends GetxController {
     );
   }
 
+  List<MapSpot> convertPublicToMapSpots(List<PublicSpotData>? list) {
+    if (list == null) return [];
 
+    return list.map((spot) {
+      return MapSpot(
+        id: spot.id!.toInt(),
+        latitude: spot.latitude!.toDouble(),
+        longitude: spot.longitude!.toDouble(),
+        locationName: spot.locationName,
+        streetName: spot.streetName,
+        note: spot.note,
+        visibility: "public",
+        isFavorite: false,
+      );
+    }).toList();
+  }
+
+  List<MapSpot> convertFavoritesToMapSpots(List<FavoriteSpotData>? list) {
+    if (list == null) return [];
+
+    return list.map((spot) {
+      return MapSpot(
+        id: spot.id!.toInt(),
+        latitude: spot.latitude!.toDouble(),
+        longitude: spot.longitude!.toDouble(),
+        locationName: spot.locationName,
+        streetName: spot.streetName,
+        note: spot.note,
+        visibility: spot.visibility ?? "private",
+        isFavorite: true,
+      );
+    }).toList();
+  }
 }
 
-class ParkingNote {
-  final String id;
-  LatLng location;
-  String note;
-  bool isPrivate;
-  bool isFavorite;
+class MapSpot {
+  final int id;
+  final double latitude;
+  final double longitude;
+  final String? locationName;
+  final String? streetName;
+  final String? note;
+  final String visibility;
+  final bool isFavorite;
 
-  ParkingNote({
+  MapSpot({
     required this.id,
-    required this.location,
-    required this.note,
-    required this.isPrivate,
+    required this.latitude,
+    required this.longitude,
+    this.locationName,
+    this.streetName,
+    this.note,
+    required this.visibility,
     required this.isFavorite,
   });
 }
-
-
 
 class HeatZone {
   final String id;
@@ -1174,18 +1323,19 @@ class HeatZone {
   /// Improved point-in-polygon check using ray casting algorithm
   bool containsPoint(LatLng point) {
     final List<LatLng> poly = polygon;
-    int i, j = poly.length - 1;
+    int i,
+        j = poly.length - 1;
     bool inside = false;
 
     for (i = 0; i < poly.length; i++) {
       if ((poly[i].longitude < point.longitude &&
-              poly[j].longitude >= point.longitude) ||
+          poly[j].longitude >= point.longitude) ||
           (poly[j].longitude < point.longitude &&
               poly[i].longitude >= point.longitude)) {
         if (poly[i].latitude +
-                (point.longitude - poly[i].longitude) /
-                    (poly[j].longitude - poly[i].longitude) *
-                    (poly[j].latitude - poly[i].latitude) <
+            (point.longitude - poly[i].longitude) /
+                (poly[j].longitude - poly[i].longitude) *
+                (poly[j].latitude - poly[i].latitude) <
             point.latitude) {
           inside = !inside;
         }
@@ -1205,10 +1355,10 @@ class HeatZone {
 
     final double a =
         sin(dLat / 2) * sin(dLat / 2) +
-        cos(center.latitude * pi / 180) *
-            cos(point.latitude * pi / 180) *
-            sin(dLng / 2) *
-            sin(dLng / 2);
+            cos(center.latitude * pi / 180) *
+                cos(point.latitude * pi / 180) *
+                sin(dLng / 2) *
+                sin(dLng / 2);
 
     final double c = 2 * atan2(sqrt(a), sqrt(1 - a));
     return earthRadius * c;

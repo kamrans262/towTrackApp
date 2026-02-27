@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:towtrackwhiz/Controller/Dashboard/explain_sign_controller.dart';
+import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 
 class SignExplanationScreen extends StatelessWidget {
   SignExplanationScreen({super.key});
@@ -14,14 +15,19 @@ class SignExplanationScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.grey[100],
       appBar: AppBar(
-        title: Text("AI Sign Explanation"),
+        title: Text(Strings.aiSignExplanation),
         elevation: 0,
       ),
       body: Obx(() {
         final data = controller.currentExplanation.value;
 
         if (data == null) {
-          return Center(child: Text("No Data"));
+          return Center(
+            child: Text(
+              Strings.noExplanation,
+              style: context.textTheme.titleLarge,
+            ),
+          );
         }
         return SingleChildScrollView(
           padding: EdgeInsets.all(16),
@@ -42,7 +48,7 @@ class SignExplanationScreen extends StatelessWidget {
                 ),
               SizedBox(height: 20.w),
               Text(
-                "Your Prompt:",
+                "${Strings.question}:",
                 style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 6.w),

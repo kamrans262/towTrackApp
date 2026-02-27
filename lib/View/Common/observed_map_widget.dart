@@ -45,7 +45,7 @@ class ObservedMapWidget extends GetView<HomeController> {
           child: Column(
             children: [
               FloatingActionButton.small(
-                heroTag: 'refreshHeatmap',
+                heroTag: 'refreshMap',
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10.r),
                 ),
@@ -60,10 +60,20 @@ class ObservedMapWidget extends GetView<HomeController> {
                   borderRadius: BorderRadius.circular(10.r),
                 ),
                 backgroundColor: AppColors.primary,
-                onPressed: _showLegend,
+                onPressed: () async {
+                  await controller.getTowingPatternStats();
+                  _showLegend();
+                },
                 child: const Icon(Icons.legend_toggle, color: AppColors.white),
               ),
-              SizedBox(height: 3.w),
+            ],
+          ),
+        ),
+        Positioned(
+          top: 10.w,
+          left: 10.w,
+          child: Column(
+            children: [
               FloatingActionButton.small(
                 heroTag: 'zoomInObserved',
                 shape: RoundedRectangleBorder(
@@ -86,23 +96,6 @@ class ObservedMapWidget extends GetView<HomeController> {
             ],
           ),
         ),
-        Positioned(
-          bottom: 15,
-          left: 15,
-          right: 15,
-          child: Container(
-            padding: EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.9),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Text(
-              "Observed patterns based on recent activity. Not real-time.",
-              style: TextStyle(fontSize: 12),
-              textAlign: TextAlign.center,
-            ),
-          ),
-        ),
       ],
     );
   }
@@ -110,17 +103,17 @@ class ObservedMapWidget extends GetView<HomeController> {
   void _showLegend() {
     Get.bottomSheet(
       Container(
-        padding: const EdgeInsets.all(16),
-        decoration: const BoxDecoration(
+        padding: EdgeInsets.all(16),
+        decoration: BoxDecoration(
           borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
           color: Colors.white,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Heatmap legend',
+              'Observed Map Legend',
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 8),
@@ -128,7 +121,7 @@ class ObservedMapWidget extends GetView<HomeController> {
               children: [
                 Icon(Icons.square, color: Colors.green),
                 SizedBox(width: 8),
-                Text('Low – Lower activity'),
+                Text('Low (Lower activity): ${controller.towingPatternStatModel.value.stats!.low.toString()}'),
               ],
             ),
             SizedBox(height: 8),
@@ -136,7 +129,7 @@ class ObservedMapWidget extends GetView<HomeController> {
               children: [
                 Icon(Icons.square, color: Colors.orange),
                 SizedBox(width: 8),
-                Text('Medium – Moderate activity'),
+                Text('Medium (Moderate activity): ${controller.towingPatternStatModel.value.stats!.medium.toString()}'),
               ],
             ),
             SizedBox(height: 8),
@@ -144,7 +137,7 @@ class ObservedMapWidget extends GetView<HomeController> {
               children: [
                 Icon(Icons.square, color: Colors.red),
                 SizedBox(width: 8),
-                Text('High – Elevated towing activity'),
+                Text('High (Elevated towing activity): ${controller.towingPatternStatModel.value.stats!.high.toString()}'),
               ],
             ),
           ],

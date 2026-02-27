@@ -23,7 +23,7 @@ class HeatmapWidget extends GetView<HomeController> {
                 controller.initialLat.value,
                 controller.initialLong.value,
               ),
-              zoom: 12,
+              zoom: 13,
             ),
             onMapCreated: (c) {
               if (!controller.heatMapControllerCompleter.isCompleted) {
@@ -74,6 +74,22 @@ class HeatmapWidget extends GetView<HomeController> {
                 backgroundColor: AppColors.primary,
                 onPressed: _showLegend,
                 child: const Icon(Icons.legend_toggle, color: AppColors.white),
+              ),
+              SizedBox(height: 3.w),
+              FloatingActionButton.small(
+                heroTag: 'favorites',
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+                backgroundColor: AppColors.primary,
+                onPressed: () {
+                  if (controller.isShowingFavorites.value) {
+                    controller.getAllParkingSpots();
+                  } else {
+                    controller.getMyFavouritesSpots();
+                  }
+                },
+                child: const Icon(Icons.star, color: AppColors.white),
               ),
             ],
           ),

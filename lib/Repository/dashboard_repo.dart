@@ -16,7 +16,15 @@ import 'package:towtrackwhiz/Model/lookup_res_model.dart';
 import 'package:towtrackwhiz/Model/phase2/ExplainSign/explain_sign_model.dart';
 import 'package:towtrackwhiz/Model/phase2/ExplainSign/explanation_history_model.dart';
 import 'package:towtrackwhiz/Model/phase2/ExplainSign/req_explain_sign_model.dart';
-import 'package:towtrackwhiz/Model/phase2/towing_patterns_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ObservedTowingPatterns/towing_pattern_stat_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ParkingSpots/favorites_spots_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ParkingSpots/parking_spot_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ParkingSpots/public_spots_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ParkingSpots/req_save_parking_spot_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ObservedTowingPatterns/towing_patterns_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ParkingSpots/req_update_parking_spot_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ParkingSpots/spot_detail_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ParkingSpots/update_spot_model.dart';
 
 import '../Core/Utils/log_util.dart';
 import '../Model/Alerts/community_alert_res_model.dart';
@@ -356,6 +364,24 @@ class DashboardRepo extends ApiClient {
     }
   }
 
+  Future<TowingPatternStatModel?> getTowingPatternsStats() async {
+    try {
+      var response = await get("towing-patterns/stats");
+
+      TowingPatternStatModel? towingPatternStatModel;
+      if (response.data != null) {
+        towingPatternStatModel = TowingPatternStatModel.fromJson(response.data);
+      } else {
+        throw http.ClientException(response.message!);
+      }
+      return towingPatternStatModel;
+    } catch (e, s) {
+      Log.e("getTowingPatternsStats: DashboardRepo- ", '$e, $s');
+
+      rethrow;
+    }
+  }
+
   Future<ExplainSignModel?> explainSignApi({ReqExplainSignModel? model}) async {
     try {
       var response = await multipartPost(
@@ -409,7 +435,115 @@ class DashboardRepo extends ApiClient {
       return message;
     } catch (e, s) {
       Log.e("deleteExplanationHistory: DashboardRepo- ", '$e, $s');
+      rethrow;
+    }
+  }
 
+  Future<PublicSpotsModel?> getAllPublicSpots() async {
+    try {
+      var response = await get('parking-spots/public');
+
+      PublicSpotsModel? publicSpotsModel;
+      if (response.data != null) {
+        publicSpotsModel = PublicSpotsModel.fromJson(response.data);
+      } else {
+        throw http.ClientException(response.message!);
+      }
+      return publicSpotsModel;
+    } catch (e, s) {
+      Log.e("getAllPublicSpots: DashboardRepo- ", '$e, $s');
+      rethrow;
+    }
+  }
+
+  Future<FavoritesSpotsModel?> getMyFavouritesSpots() async {
+    try {
+      var response = await get('parking-spots/my-favorites');
+
+      FavoritesSpotsModel? favoritesSpotsModel;
+      if (response.data != null) {
+        favoritesSpotsModel = FavoritesSpotsModel.fromJson(response.data);
+      } else {
+        throw http.ClientException(response.message!);
+      }
+      return favoritesSpotsModel;
+    } catch (e, s) {
+      Log.e("getMyFavouritesSpots: DashboardRepo- ", '$e, $s');
+
+      rethrow;
+    }
+  }
+
+  Future<SpotDetailModel?> getParkingSpotDetail({required String id}) async {
+    try {
+      var response = await get('parking-spots/$id');
+
+      SpotDetailModel? spotDetailModel;
+      if (response.data != null) {
+        spotDetailModel = SpotDetailModel.fromJson(response.data);
+      } else {
+        throw http.ClientException(response.message!);
+      }
+      return spotDetailModel;
+    } catch (e, s) {
+      Log.e("getParkingSpotDetail: DashboardRepo- ", '$e, $s');
+
+      rethrow;
+    }
+  }
+
+  Future<ParkingSpotModel?> saveParkingSpot({
+    required ReqSaveParkingSpotModel model,
+  }) async {
+    try {
+      var response = await post("parking-spots/store", body: model);
+
+      ParkingSpotModel? resModel;
+      if (response.data != null) {
+        resModel = ParkingSpotModel.fromJson(response.data);
+      } else {
+        throw http.ClientException(response.message!);
+      }
+      return resModel;
+    } catch (e) {
+      Log.e("saveParkingSpot: DashboardRepo- ", e.toString());
+      rethrow;
+    }
+  }
+
+  Future<UpdateSpotModel?> updateParkingSpot({
+    required String id,
+    required ReqUpdateParkingSpotModel model,
+  }) async {
+    try {
+      var response = await post("parking-spots/$id/update", body: model);
+
+      UpdateSpotModel? resModel;
+      if (response.data != null) {
+        resModel = UpdateSpotModel.fromJson(response.data);
+      } else {
+        throw http.ClientException(response.message!);
+      }
+      return resModel;
+    } catch (e) {
+      Log.e("updateParkingSpot: DashboardRepo- ", e.toString());
+      rethrow;
+    }
+  }
+
+  Future<String?> deleteParkingSpot({required String id}) async {
+    try {
+      var response = await delete("parking-spots/$id");
+
+      String? message;
+      if (response.statusCode == 200) {
+        message = response.data["message"];
+      } else {
+        throw http.ClientException(response.message!);
+      }
+      return message;
+    } catch (e) {
+      Log.e("deleteParkingSpot: DashboardRepo- ", e.toString());
       rethrow;
     }
   }
