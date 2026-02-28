@@ -16,6 +16,7 @@ import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 import 'package:towtrackwhiz/Model/Alerts/location_model.dart';
 import 'package:towtrackwhiz/Model/phase2/ObservedTowingPatterns/towing_pattern_stat_model.dart';
 import 'package:towtrackwhiz/Model/phase2/ObservedTowingPatterns/towing_patterns_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ParkingSpots/favorite_spot_detail_model.dart';
 import 'package:towtrackwhiz/Model/phase2/ParkingSpots/favorites_spots_model.dart';
 import 'package:towtrackwhiz/Model/phase2/ParkingSpots/public_spots_model.dart';
 import 'package:towtrackwhiz/Model/phase2/ParkingSpots/req_save_parking_spot_model.dart';
@@ -251,20 +252,28 @@ class HomeController extends GetxController {
           markerId: MarkerId(spot.id.toString()),
           position: LatLng(spot.latitude, spot.longitude),
           icon: BitmapDescriptor.defaultMarkerWithHue(
-            spot.isFavorite
-                ? BitmapDescriptor.hueYellow
-                : BitmapDescriptor.hueViolet,
+            spot.visibility == 'private'
+                ? BitmapDescriptor.hueRose
+                : BitmapDescriptor.hueCyan,
           ),
           onTap: () async {
-            await getParkingSpotDetail(id: spot.id.toString());
+            spot.visibility == 'private'
+                ? await getFavoriteSpotDetail(id: spot.id.toString())
+                : await getParkingSpotDetail(id: spot.id.toString());
 
             final detail = spotDetailModel.value;
-            noteController.text = detail.data?.note ?? "";
-            isPublicSpot.value = detail.data?.visibility == "private";
+            final favoriteDetail = favoriteSpotDetailModel.value;
+            noteController.text = spot.visibility == 'private'
+                ? favoriteDetail.data!.note.toString()
+                : detail.data!.note.toString();
+            isPublicSpot.value = spot.visibility == 'private'
+                ? favoriteDetail.data?.visibility == "private"
+                : detail.data?.visibility == "private";
 
             showParkingBottomSheet(
               position: LatLng(spot.latitude, spot.longitude),
               spotId: spot.id.toString(),
+              spotLocation: spot.locationName.toString(),
             );
           },
         ),
@@ -916,6 +925,7 @@ class HomeController extends GetxController {
   Rx<PublicSpotsModel> publicSpotsModel = PublicSpotsModel().obs;
   Rx<FavoritesSpotsModel> favoritesSpotsModel = FavoritesSpotsModel().obs;
   Rx<SpotDetailModel> spotDetailModel = SpotDetailModel().obs;
+  Rx<FavoriteSpotDetailModel> favoriteSpotDetailModel = FavoriteSpotDetailModel().obs;
   RxBool isShowingFavorites = false.obs;
   RxList<MapSpot> displayedSpots = <MapSpot>[].obs;
   final TextEditingController noteController = TextEditingController();
@@ -968,6 +978,20 @@ class HomeController extends GetxController {
       spotDetailModel.value = result!;
     } catch (e, s) {
       Log.d("getParkingSpotDetail - HomeController", '$e & $s');
+    } finally {
+      if (Get.isDialogOpen ?? false) {
+        Get.back();
+      }
+    }
+  }
+
+  Future<void> getFavoriteSpotDetail({required String id}) async {
+    try {
+      ToastAndDialog.progressIndicator();
+      final result = await dashboardRepo?.getFavoriteSpotDetail(id: id);
+      favoriteSpotDetailModel.value = result!;
+    } catch (e, s) {
+      Log.d("getFavoriteSpotDetail - HomeController", '$e & $s');
     } finally {
       if (Get.isDialogOpen ?? false) {
         Get.back();
@@ -1050,6 +1074,7 @@ class HomeController extends GetxController {
   void showParkingBottomSheet({
     required LatLng position,
     String? spotId,
+    String? spotLocation,
   }) {
     if (spotId == null) {
       noteController.clear();
@@ -1082,11 +1107,20 @@ class HomeController extends GetxController {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      "Parking Spot",
+                    spotLocation == null
+                        ? Text(
+                      "Add Parking Spot",
                       style: TextStyle(
-                        fontSize: 20,
+                        fontSize: 16,
                         fontWeight: FontWeight.w600,
+                      ),
+                    ) : Expanded(
+                      child: Text(
+                        spotLocation,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                     InkWell(
@@ -1113,17 +1147,21 @@ class HomeController extends GetxController {
                   return ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: Icon(
-                      Icons.star,
+                      isPublicSpot.value
+                          ? Icons.star
+                          : Icons.star_outline,
                       color: isPublicSpot.value
                           ? Colors.amber
                           : Colors.grey.shade400,
                     ),
-                    title: Text("Save as Favorite"),
-                    // onTap: () {
-                    //   setStateSheet(() {
-                    //     isPublicSpot.value = !isPublicSpot.value;
-                    //   });
-                    // },
+                    title: Text(
+                      isPublicSpot.value
+                        ? "My favorite parking spot"
+                        : "Save as Favorite",
+                    ),
+                    onTap: () {
+                      isPublicSpot.value = !isPublicSpot.value;
+                    },
                   );
                 }),
                 TextField(
@@ -1147,7 +1185,7 @@ class HomeController extends GetxController {
                     onChanged: (value) {
                       isPublicSpot.value = value;
                     },
-                    title: Text("Private (default)"),
+                    title: Text("Private"),
                     subtitle: Text("Only you can view this spot"),
                   );
                 }),

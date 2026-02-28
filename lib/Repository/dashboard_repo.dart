@@ -17,6 +17,7 @@ import 'package:towtrackwhiz/Model/phase2/ExplainSign/explain_sign_model.dart';
 import 'package:towtrackwhiz/Model/phase2/ExplainSign/explanation_history_model.dart';
 import 'package:towtrackwhiz/Model/phase2/ExplainSign/req_explain_sign_model.dart';
 import 'package:towtrackwhiz/Model/phase2/ObservedTowingPatterns/towing_pattern_stat_model.dart';
+import 'package:towtrackwhiz/Model/phase2/ParkingSpots/favorite_spot_detail_model.dart';
 import 'package:towtrackwhiz/Model/phase2/ParkingSpots/favorites_spots_model.dart';
 import 'package:towtrackwhiz/Model/phase2/ParkingSpots/parking_spot_model.dart';
 import 'package:towtrackwhiz/Model/phase2/ParkingSpots/public_spots_model.dart';
@@ -487,6 +488,24 @@ class DashboardRepo extends ApiClient {
       return spotDetailModel;
     } catch (e, s) {
       Log.e("getParkingSpotDetail: DashboardRepo- ", '$e, $s');
+
+      rethrow;
+    }
+  }
+
+  Future<FavoriteSpotDetailModel?> getFavoriteSpotDetail({required String id}) async {
+    try {
+      var response = await get('parking-spots/$id/private');
+
+      FavoriteSpotDetailModel? spotDetailModel;
+      if (response.data != null) {
+        spotDetailModel = FavoriteSpotDetailModel.fromJson(response.data);
+      } else {
+        throw http.ClientException(response.message!);
+      }
+      return spotDetailModel;
+    } catch (e, s) {
+      Log.e("getFavoriteSpotDetail: DashboardRepo- ", '$e, $s');
 
       rethrow;
     }
