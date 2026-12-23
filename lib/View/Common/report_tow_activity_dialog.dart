@@ -63,6 +63,7 @@ class ReportTowActivityDialog extends GetView<HomeController> {
                 AppButton(
                   onPressed: controller.reportTow,
                   title: ActionText.submitReport,
+                  width: double.infinity,
                   height: 52.h,
                   cornerRadius: 16.r,
                   btnColor: AppColors.primary,
