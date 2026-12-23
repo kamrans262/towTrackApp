@@ -25,6 +25,7 @@ class ImgPath {
   static const String tow2Png = "${png}tow2.png";
   static const String tow3Png = "${png}tow3.png";
   static const String towTruckCarGif = "assets/gif/tow_truck_loads_car.gif";
+  static const String towTruckSprite = "assets/gif/tow_truck_frames.png";
   static const String alertIcon = "${png}alertIcon.png";
   static const String announcementIcon = "${png}announcementIcon.png";
   static const String carIcon = "${png}carIcon.png";
