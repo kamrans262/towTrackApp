@@ -54,7 +54,7 @@ class LoginScreen extends GetView<LoginController> {
             onPressed: () {
               Get.to(
                 () => AppWebView(
-                  fileUrl: 'https://towtrackwhiz.com/forgot-password',
+                  fileUrl: 'https://1.dynamicdev.tech/forgot-password',
                   barTitle: AppHeadings.forgetPassTitle,
                 ),
               );
