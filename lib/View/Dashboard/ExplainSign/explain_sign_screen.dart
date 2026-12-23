@@ -20,11 +20,6 @@ class ExplainSignScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 15.w,
       children: [
-        20.verticalSpace,
-        Text(
-          AppHeadings.signExplanation,
-          style: context.textTheme.displaySmall,
-        ),
         Obx(() {
           final history = controller.explanationHistoryModel.value.data;
 
