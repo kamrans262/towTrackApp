@@ -189,6 +189,55 @@ class TowTrackFieldLabel extends StatelessWidget {
   }
 }
 
+
+class TowTrackSectionCard extends StatelessWidget {
+  const TowTrackSectionCard({
+    super.key,
+    required this.title,
+    required this.icon,
+    required this.child,
+  });
+
+  final String title;
+  final IconData icon;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 12.h),
+      decoration: BoxDecoration(
+        color: const Color(0xFFE9FAF8),
+        borderRadius: BorderRadius.circular(20.r),
+        border: Border(
+          left: BorderSide(color: AppColors.primary, width: 4.w),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, color: AppColors.primary, size: 21.sp),
+              SizedBox(width: 9.w),
+              Text(
+                title,
+                style: TextStyle(
+                  color: const Color(0xFF102C3E),
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 12.h),
+          child,
+        ],
+      ),
+    );
+  }
+}
+
 class TowTrackActionTile extends StatelessWidget {
   const TowTrackActionTile({
     super.key,
