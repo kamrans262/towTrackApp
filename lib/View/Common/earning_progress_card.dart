@@ -11,55 +11,75 @@ class EarningProgressCard extends GetView<ProfileController> {
   Widget build(BuildContext context) {
     return Obx(() {
       final earningResModel = controller.earningResModel.value;
-      double progress = ((earningResModel.cycleEarning ?? 0) / 10).clamp(
-        0.0,
-        1.0,
-      );
       if (earningResModel.cycleEarning == null) {
-        return SizedBox.shrink();
+        return const SizedBox.shrink();
       }
+
+      final amount = '\$' + earningResModel.cycleEarning!.toStringAsFixed(2);
+
       return Container(
-        padding: EdgeInsets.all(12.w),
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 9.h),
         decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(10.w),
-          border: Border.all(color: AppColors.greyColor.withValues(alpha: 0.3)),
+          color: AppColors.primary,
+          borderRadius: BorderRadius.circular(15.r),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Row(
           children: [
-            // Title & Amount Row
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text("Payout Balance", style: context.textTheme.headlineSmall),
-                Text(
-                  "\$${earningResModel.cycleEarning?.toStringAsFixed(2)}",
-                  style: context.textTheme.titleLarge,
-                ),
-              ],
-            ),
-
-            10.verticalSpace,
-
-            // Progress bar
-            ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: LinearProgressIndicator(
-                value: progress,
-                minHeight: 10,
-                backgroundColor: Colors.grey.shade300,
-                valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
+            Container(
+              width: 36.w,
+              height: 36.w,
+              decoration: BoxDecoration(
+                color: AppColors.white.withValues(alpha: 0.18),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.account_balance_wallet_outlined,
+                color: AppColors.white,
+                size: 20.sp,
               ),
             ),
-
-            10.verticalSpace,
-
-            // Next payout text
-            Text(
-              "Next payout at \$10",
-              style: context.textTheme.bodyMedium?.copyWith(
-                color: AppColors.hintColor,
+            SizedBox(width: 9.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    "Payout Balance",
+                    style: TextStyle(
+                      color: AppColors.white,
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w800,
+                      height: 1.1,
+                    ),
+                  ),
+                  SizedBox(height: 3.h),
+                  Text(
+                    'Next payout at \$10',
+                    style: TextStyle(
+                      color: AppColors.white.withValues(alpha: 0.86),
+                      fontSize: 10.sp,
+                      fontWeight: FontWeight.w500,
+                      height: 1.1,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(18.r),
+              ),
+              child: Text(
+                amount,
+                style: TextStyle(
+                  color: const Color(0xFF102C3E),
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
             ),
           ],
