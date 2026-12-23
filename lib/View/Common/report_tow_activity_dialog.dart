@@ -16,57 +16,65 @@ class ReportTowActivityDialog extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      insetPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
+      insetPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 20.h),
       backgroundColor: AppColors.white,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(26.r),
+        borderRadius: BorderRadius.circular(28.r),
       ),
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxHeight: context.height * 0.86),
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(20.w, 18.h, 20.w, 18.h),
-          child: SingleChildScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                TowTrackPanelHeader(
-                  title: AppHeadings.reportTowActivity,
-                  subtitle: "Help your community stay informed",
-                  icon: Icons.campaign_rounded,
-                  onClose: () => Get.back(),
-                ),
-                SizedBox(height: 22.h),
-                Obx(_buildTypeSection),
-                SizedBox(height: 18.h),
-                Obx(_buildLocationSection),
-                SizedBox(height: 18.h),
-                TowTrackAuthField(
-                  heading: AppHeadings.comments,
-                  hintText: Strings.typeComment,
-                  controller: controller.commentController,
-                  textInputAction: TextInputAction.newline,
-                  maxLines: 4,
-                  inputFormatters: [
-                    LengthLimitingTextInputFormatter(100),
+        constraints: BoxConstraints(maxHeight: context.height * 0.9),
+        child: SingleChildScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: EdgeInsets.fromLTRB(16.w, 18.h, 16.w, 16.h),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TowTrackPanelHeader(
+                title: AppHeadings.reportTowActivity,
+                subtitle: "Help your community stay informed",
+                icon: Icons.campaign_rounded,
+                onClose: () => Get.back(),
+              ),
+              SizedBox(height: 18.h),
+              TowTrackSectionCard(
+                title: "Tow Details",
+                icon: Icons.local_shipping_outlined,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Obx(_buildTypeSection),
+                    SizedBox(height: 14.h),
+                    Obx(_buildLocationSection),
                   ],
                 ),
-                SizedBox(height: 18.h),
-                _buildUploadSection(context),
-                SizedBox(height: 22.h),
-                AppButton(
-                  onPressed: controller.reportTow,
-                  title: ActionText.submitReport,
-                  width: double.infinity,
-                  height: 52.h,
-                  cornerRadius: 16.r,
-                  btnColor: AppColors.primary,
-                  textColor: AppColors.white,
+              ),
+              SizedBox(height: 14.h),
+              TowTrackSectionCard(
+                title: "Additional Information",
+                icon: Icons.forum_outlined,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _buildCommentsSection(),
+                    SizedBox(height: 14.h),
+                    _buildUploadSection(context),
+                  ],
                 ),
-              ],
-            ),
+              ),
+              SizedBox(height: 18.h),
+              AppButton(
+                onPressed: controller.reportTow,
+                title: ActionText.submitReport,
+                width: double.infinity,
+                height: 50.h,
+                cornerRadius: 25.r,
+                btnColor: AppColors.primary,
+                textColor: AppColors.white,
+                fontSize: 16.sp,
+              ),
+            ],
           ),
         ),
       ),
@@ -81,15 +89,16 @@ class ReportTowActivityDialog extends GetView<HomeController> {
           label: AppHeadings.type,
           icon: Icons.local_shipping_outlined,
         ),
-        SizedBox(height: 9.h),
+        SizedBox(height: 7.h),
         Container(
-          padding: EdgeInsets.symmetric(horizontal: 14.w),
+          height: 48.h,
+          padding: EdgeInsets.symmetric(horizontal: 12.w),
           decoration: BoxDecoration(
-            color: AppColors.scaffoldBgColor,
+            color: AppColors.white,
             borderRadius: BorderRadius.circular(14.r),
             border: Border.all(
               color: controller.isTypeValid.value
-                  ? const Color(0xFFE4ECEB)
+                  ? const Color(0xFFD0D9DA)
                   : AppColors.redColor,
               width: controller.isTypeValid.value ? 1 : 1.4,
             ),
@@ -109,7 +118,7 @@ class ReportTowActivityDialog extends GetView<HomeController> {
               icon: Icon(
                 Icons.keyboard_arrow_down_rounded,
                 color: AppColors.primary,
-                size: 24.sp,
+                size: 25.sp,
               ),
               items: TowEvent.values.map((event) {
                 return DropdownMenuItem(
@@ -119,7 +128,7 @@ class ReportTowActivityDialog extends GetView<HomeController> {
                     style: TextStyle(
                       color: AppColors.black,
                       fontSize: 14.sp,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 );
@@ -145,9 +154,9 @@ class ReportTowActivityDialog extends GetView<HomeController> {
           label: AppHeadings.location,
           icon: Icons.location_on_outlined,
         ),
-        SizedBox(height: 9.h),
+        SizedBox(height: 7.h),
         Material(
-          color: AppColors.scaffoldBgColor,
+          color: AppColors.white,
           borderRadius: BorderRadius.circular(14.r),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
@@ -156,11 +165,12 @@ class ReportTowActivityDialog extends GetView<HomeController> {
               controller.isLocationPicked.value = true;
             },
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
+              height: 48.h,
+              padding: EdgeInsets.symmetric(horizontal: 12.w),
               decoration: BoxDecoration(
                 border: Border.all(
                   color: controller.isLocationPicked.value
-                      ? const Color(0xFFE4ECEB)
+                      ? const Color(0xFFD0D9DA)
                       : AppColors.redColor,
                   width: controller.isLocationPicked.value ? 1 : 1.4,
                 ),
@@ -197,6 +207,52 @@ class ReportTowActivityDialog extends GetView<HomeController> {
     );
   }
 
+  Widget _buildCommentsSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const TowTrackFieldLabel(
+          label: AppHeadings.comments,
+          icon: Icons.chat_bubble_outline_rounded,
+          optional: true,
+        ),
+        SizedBox(height: 7.h),
+        Container(
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(14.r),
+            border: Border.all(color: const Color(0xFFD0D9DA)),
+          ),
+          child: TextFormField(
+            controller: controller.commentController,
+            textInputAction: TextInputAction.newline,
+            maxLines: 3,
+            inputFormatters: [
+              LengthLimitingTextInputFormatter(100),
+            ],
+            cursorColor: AppColors.primary,
+            style: TextStyle(
+              color: TowTrackAuthStyle.ink,
+              fontSize: 14.sp,
+            ),
+            decoration: InputDecoration(
+              hintText: Strings.typeComment,
+              hintStyle: TextStyle(
+                color: AppColors.hintColor,
+                fontSize: 14.sp,
+              ),
+              border: InputBorder.none,
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: 12.w,
+                vertical: 11.h,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildUploadSection(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -206,17 +262,18 @@ class ReportTowActivityDialog extends GetView<HomeController> {
           icon: Icons.image_outlined,
           optional: true,
         ),
-        SizedBox(height: 9.h),
+        SizedBox(height: 7.h),
         Material(
-          color: AppColors.scaffoldBgColor,
+          color: AppColors.white,
           borderRadius: BorderRadius.circular(14.r),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: () => _showAvatarPicker(context),
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
+              height: 48.h,
+              padding: EdgeInsets.symmetric(horizontal: 12.w),
               decoration: BoxDecoration(
-                border: Border.all(color: const Color(0xFFE4ECEB)),
+                border: Border.all(color: const Color(0xFFD0D9DA)),
                 borderRadius: BorderRadius.circular(14.r),
               ),
               child: Row(
