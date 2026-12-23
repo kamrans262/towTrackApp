@@ -193,21 +193,67 @@ class ProfileScreen extends GetView<ProfileController> {
     Function()? onTap,
     Color color = AppColors.primary,
   }) {
+    final isDestructive = color == Colors.red;
+    final accentColor = isDestructive ? Colors.red : AppColors.primary;
+    final cardColor =
+        isDestructive ? const Color(0xFFFFF1F1) : const Color(0xFFE9FAF8);
+
     return Container(
-      margin: EdgeInsets.only(bottom: 8.w),
+      margin: EdgeInsets.only(bottom: 10.h),
       child: Material(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(10.r),
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(16.r),
         clipBehavior: Clip.antiAlias,
-        child: ListTile(
-          leading: Image.asset(icon, color: color, height: 20.w, width: 20.w),
-          title: Text(title, style: TextStyle(fontSize: 14.sp)),
-          trailing: Image.asset(
-            ImgPath.downArrow,
-            height: 18.w,
-            color: AppColors.primary,
-          ),
+        child: InkWell(
           onTap: onTap,
+          borderRadius: BorderRadius.circular(16.r),
+          child: Ink(
+            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+            decoration: BoxDecoration(
+              color: cardColor,
+              borderRadius: BorderRadius.circular(16.r),
+              border: Border(
+                left: BorderSide(color: accentColor, width: 4.w),
+              ),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 36.w,
+                  height: 36.w,
+                  decoration: BoxDecoration(
+                    color: AppColors.white.withValues(alpha: 0.78),
+                    shape: BoxShape.circle,
+                  ),
+                  alignment: Alignment.center,
+                  child: Image.asset(
+                    icon,
+                    color: accentColor,
+                    height: 20.w,
+                    width: 20.w,
+                  ),
+                ),
+                SizedBox(width: 11.w),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: TextStyle(
+                      color: isDestructive
+                          ? Colors.red
+                          : const Color(0xFF102C3E),
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  color: accentColor,
+                  size: 23.sp,
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
