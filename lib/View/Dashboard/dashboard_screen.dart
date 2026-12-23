@@ -40,7 +40,8 @@ class DashboardScreen extends GetView<DashboardController> {
                   ? Center(child: CircularProgressIndicator())
                   : controller.pages[controller.currentIndex.value],
           bodyPadding:
-              controller.currentIndex.value == 0
+              controller.currentIndex.value == 0 ||
+                      controller.currentIndex.value == 4
                   ? EdgeInsets.zero
                   : EdgeInsets.all(16.w),
           bottomNavigationBar:
