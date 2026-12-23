@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:towtrackwhiz/Controller/Dashboard/home_controller.dart';
 
+import '../../Core/Common/Widgets/towtrack_overlay_widgets.dart';
 import '../../Core/utils/app_colors.dart';
 
 class ObservedMapWidget extends GetView<HomeController> {
@@ -101,49 +102,31 @@ class ObservedMapWidget extends GetView<HomeController> {
   }
 
   void _showLegend() {
+    final stats = controller.towingPatternStatModel.value.stats;
+    if (stats == null) return;
+
     Get.bottomSheet(
-      Container(
-        padding: EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
-          color: Colors.white,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Observed Map Legend',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 8),
-            Row(
-              children: [
-                Icon(Icons.square, color: Colors.green),
-                SizedBox(width: 8),
-                Text('Low (Lower activity): ${controller.towingPatternStatModel.value.stats!.low.toString()}'),
-              ],
-            ),
-            SizedBox(height: 8),
-            Row(
-              children: [
-                Icon(Icons.square, color: Colors.orange),
-                SizedBox(width: 8),
-                Text('Medium (Moderate activity): ${controller.towingPatternStatModel.value.stats!.medium.toString()}'),
-              ],
-            ),
-            SizedBox(height: 8),
-            Row(
-              children: [
-                Icon(Icons.square, color: Colors.red),
-                SizedBox(width: 8),
-                Text('High (Elevated towing activity): ${controller.towingPatternStatModel.value.stats!.high.toString()}'),
-              ],
-            ),
-          ],
-        ),
+      TowTrackLegendSheet(
+        title: 'Observed Map Legend',
+        entries: [
+          TowTrackLegendEntry(
+            color: Colors.green,
+            label: 'Low · Lower activity',
+            value: stats.low.toString(),
+          ),
+          TowTrackLegendEntry(
+            color: Colors.orange,
+            label: 'Medium · Moderate activity',
+            value: stats.medium.toString(),
+          ),
+          TowTrackLegendEntry(
+            color: Colors.red,
+            label: 'High · Elevated activity',
+            value: stats.high.toString(),
+          ),
+        ],
       ),
+      isScrollControlled: true,
     );
   }
-
 }
