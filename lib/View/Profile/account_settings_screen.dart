@@ -8,7 +8,6 @@ import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 
 import '../../Controller/Dashboard/profile_controller.dart';
 import '../../Core/Common/Widgets/app_button.dart';
-import '../../Core/Common/Widgets/app_heading_text_field.dart';
 import '../../Core/Common/Widgets/base_scaffold.dart';
 import '../../Core/Common/Widgets/common_app_bar.dart';
 import '../../Core/Common/validation_helper.dart';
@@ -33,7 +32,6 @@ class AccountSettingsScreen extends GetView<ProfileController> {
               key: controller.profileFormKey,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
-                spacing: 10.w,
                 children: [
                   GestureDetector(
                     onTap: () => _showAvatarPicker(context),
@@ -65,67 +63,48 @@ class AccountSettingsScreen extends GetView<ProfileController> {
                               : null,
                     ),
                   ),
-                  AppHeadingTextField(
+                  20.verticalSpace,
+                  _AccountAuthField(
                     heading: AppHeadings.email,
                     initialValue: user.email ?? '',
                     enabled: false,
-                    prefix: Container(
-                      margin: EdgeInsets.all(15.w),
-                      child: Image.asset(
-                        ImgPath.msgIcon,
-                        height: 10.w,
-                        width: 10.w,
-                      ),
-                    ),
+                    textInputType: TextInputType.emailAddress,
                   ),
-                  AppHeadingTextField(
+                  14.verticalSpace,
+                  _AccountAuthField(
                     heading: AppHeadings.name,
                     initialValue: user.name ?? '',
+                    textInputType: TextInputType.name,
                     onChanged: (value) => controller.updateField(name: value),
-                    prefix: Icon(Icons.person, color: AppColors.primary),
-                    validator: (name) => ValidationHelper.validateName(name, AppHeadings.name),
+                    validator:
+                        (name) => ValidationHelper.validateName(
+                          name,
+                          AppHeadings.name,
+                        ),
                   ),
-                  AppHeadingTextField(
+                  14.verticalSpace,
+                  _AccountAuthField(
                     heading: AppHeadings.password,
                     controller: controller.passwordC,
                     textInputType: TextInputType.visiblePassword,
-                    onChanged: (value) => controller.checkChanges(),
-                    prefix: Container(
-                      margin: EdgeInsets.all(15.w),
-                      child: Image.asset(
-                        ImgPath.passIcon,
-                        height: 10.w,
-                        width: 10.w,
-                      ),
-                    ),
-                    // validator:
-                    //     (password) => ValidationHelper.validatePassword(password),
+                    onChanged: (_) => controller.checkChanges(),
                   ),
-                  AppHeadingTextField(
+                  14.verticalSpace,
+                  _AccountAuthField(
                     heading: AppHeadings.confirmPassword,
                     controller: controller.confirmPasswordC,
                     textInputType: TextInputType.visiblePassword,
-                    onChanged: (value) => controller.checkChanges(),
-                    prefix: Container(
-                      margin: EdgeInsets.all(15.w),
-                      child: Image.asset(
-                        ImgPath.passIcon,
-                        height: 10.w,
-                        width: 10.w,
-                      ),
-                    ),
-                    // validator:
-                    //     (confirmPassword) =>
-                    //         ValidationHelper.validateConfirmPassword(
-                    //           controller.passwordC.text,
-                    //           confirmPassword,
-                    //         ),
+                    onChanged: (_) => controller.checkChanges(),
                   ),
-                  SizedBox(height: 30.h),
-
+                  28.verticalSpace,
                   Obx(
                     () => AppButton(
                       title: ActionText.update,
+                      height: 52.h,
+                      cornerRadius: 16.r,
+                      btnColor: AppColors.primary,
+                      textColor: const Color(0xFF102C3E),
+                      fontSize: 15.sp,
                       onPressed:
                           !controller.isChanged.value
                               ? null
@@ -134,10 +113,14 @@ class AccountSettingsScreen extends GetView<ProfileController> {
                               },
                     ),
                   ),
-                  15.verticalSpace,
+                  14.verticalSpace,
                   AppButton(
                     title: ActionText.delete,
+                    height: 52.h,
+                    cornerRadius: 16.r,
                     btnColor: AppColors.redColor,
+                    textColor: AppColors.white,
+                    fontSize: 15.sp,
                     onPressed: controller.deleteUserProfile,
                   ),
                 ],
@@ -179,6 +162,95 @@ class AccountSettingsScreen extends GetView<ProfileController> {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _AccountAuthField extends StatelessWidget {
+  const _AccountAuthField({
+    required this.heading,
+    this.initialValue,
+    this.controller,
+    this.enabled = true,
+    this.textInputType,
+    this.onChanged,
+    this.validator,
+  });
+
+  final String heading;
+  final String? initialValue;
+  final TextEditingController? controller;
+  final bool enabled;
+  final TextInputType? textInputType;
+  final ValueChanged<String>? onChanged;
+  final FormFieldValidator<String>? validator;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: const Color(0xFFE4ECEB)),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x140C5157),
+            blurRadius: 14,
+            offset: Offset(0, 5),
+          ),
+        ],
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Container(
+            width: 3.w,
+            height: 36.h,
+            margin: EdgeInsets.only(left: 15.w, right: 15.w),
+            decoration: BoxDecoration(
+              color: AppColors.primary,
+              borderRadius: BorderRadius.circular(2.r),
+            ),
+          ),
+          Expanded(
+            child: TextFormField(
+              initialValue: initialValue,
+              controller: controller,
+              enabled: enabled,
+              onChanged: onChanged,
+              validator: validator,
+              keyboardType: textInputType,
+              cursorColor: AppColors.primary,
+              style: TextStyle(
+                fontSize: 15.sp,
+                color: const Color(0xFF102C3E),
+              ),
+              decoration: InputDecoration(
+                isDense: true,
+                contentPadding: EdgeInsets.symmetric(vertical: 10.h),
+                labelText: heading,
+                floatingLabelBehavior: FloatingLabelBehavior.always,
+                labelStyle: TextStyle(
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w700,
+                  color: const Color(0xFF102C3E),
+                ),
+                floatingLabelStyle: TextStyle(
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w700,
+                  color: const Color(0xFF102C3E),
+                ),
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                errorBorder: InputBorder.none,
+                focusedErrorBorder: InputBorder.none,
+              ),
+            ),
+          ),
+          SizedBox(width: 16.w),
+        ],
       ),
     );
   }
