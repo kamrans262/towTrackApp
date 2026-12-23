@@ -226,13 +226,17 @@ class _AuthSignalPainter extends CustomPainter {
       ..color = AppColors.primary.withValues(alpha: 0.18)
       ..strokeWidth = 1.2
       ..strokeCap = StrokeCap.round;
-    canvas.drawLine(0, centerY, size.width, centerY, trackPaint);
+    canvas.drawLine(
+      Offset(0, centerY),
+      Offset(size.width, centerY),
+      trackPaint,
+    );
 
     final endpointPaint = Paint()
       ..color = AppColors.primary.withValues(alpha: 0.6)
       ..style = PaintingStyle.fill;
-    canvas.drawCircle(2, centerY, 2.4, endpointPaint);
-    canvas.drawCircle(size.width - 2, centerY, 2.4, endpointPaint);
+    canvas.drawCircle(Offset(2, centerY), 2.4, endpointPaint);
+    canvas.drawCircle(Offset(size.width - 2, centerY), 2.4, endpointPaint);
 
     for (var index = 0; index < 2; index++) {
       final phase = (progress + index * 0.5) % 1.0;
@@ -242,7 +246,11 @@ class _AuthSignalPainter extends CustomPainter {
         ..color = AppColors.primary.withValues(alpha: 0.42 * glow)
         ..strokeWidth = 2.2
         ..strokeCap = StrokeCap.round;
-      canvas.drawLine(x - 15, centerY, x, centerY, trailPaint);
+      canvas.drawLine(
+        Offset(x - 15, centerY),
+        Offset(x, centerY),
+        trailPaint,
+      );
 
       final dotPaint = Paint()
         ..color = AppColors.primary.withValues(alpha: 0.35 + (0.65 * glow));
