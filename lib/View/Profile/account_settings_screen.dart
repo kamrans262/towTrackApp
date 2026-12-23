@@ -31,7 +31,16 @@ class AccountSettingsScreen extends GetView<ProfileController> {
 
             return Form(
               key: controller.profileFormKey,
-              child: Column(
+              child: Container(
+                padding: EdgeInsets.all(14.w),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE9FAF8),
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border(
+                    left: BorderSide(color: AppColors.primary, width: 4.w),
+                  ),
+                ),
+                child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 spacing: 10.w,
                 children: [
@@ -141,6 +150,7 @@ class AccountSettingsScreen extends GetView<ProfileController> {
                     onPressed: controller.deleteUserProfile,
                   ),
                 ],
+                ),
               ),
             );
           }),
