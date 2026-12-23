@@ -44,6 +44,11 @@ class DashboardScreen extends GetView<DashboardController> {
                   : ((controller.currentIndex.value == 0)
                       ? FloatingActionButton.extended(
                         backgroundColor: AppColors.primary,
+                        elevation: 8,
+                        extendedPadding: EdgeInsets.symmetric(horizontal: 20.w),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(18.r),
+                        ),
                         icon: Image.asset(
                           ImgPath.announcementIcon,
                           height: 24.w,
@@ -62,95 +67,124 @@ class DashboardScreen extends GetView<DashboardController> {
           bottomNavigationBar:
               controller.isDashboardLoading.value
                   ? null
-                  : BottomNavigationBar(
-                    currentIndex: controller.currentIndex.value,
-                    onTap: controller.changeTab,
-                    type: BottomNavigationBarType.fixed,
-                    selectedItemColor: AppColors.primary,
-                    unselectedItemColor: AppColors.greyColor,
-                    backgroundColor: AppColors.white,
-                    items: [
-                      BottomNavigationBarItem(
-                        icon:
-                            (controller.currentIndex.value == 0)
-                                ? Image.asset(
-                                  ImgPath.filledHomeIcon,
-                                  height: 24.w,
-                                  width: 24.w,
-                                )
-                                : Image.asset(
-                                  ImgPath.homeIcon,
-                                  height: 24.w,
-                                  width: 24.w,
-                                ),
-                        label: AppHeadings.home,
-                      ),
-                      BottomNavigationBarItem(
-                        icon:
-                            (controller.currentIndex.value == 1)
-                                ? Image.asset(
-                                  ImgPath.alertIcon,
-                                  height: 24.w,
-                                  width: 24.w,
-                                  color: AppColors.primary,
-                                )
-                                : Image.asset(
-                                  ImgPath.outlinedAlertIcon,
-                                  height: 24.w,
-                                  width: 24.w,
-                                ),
-                        label: AppHeadings.alert,
-                      ),
-                      BottomNavigationBarItem(
-                        icon:
-                            (controller.currentIndex.value == 2)
-                                ? Image.asset(
-                                  ImgPath.filledAiIcon,
-                                  height: 24.w,
-                                  width: 24.w,
-                                  color: AppColors.primary,
-                                )
-                                : Image.asset(
-                                  ImgPath.aiIcon,
-                                  height: 24.w,
-                                  width: 24.w,
-                                  color: AppColors.greyColor,
-                                ),
-                        label: AppHeadings.explain,
-                      ),
-                      BottomNavigationBarItem(
-                        icon:
-                            (controller.currentIndex.value == 3)
-                                ? Image.asset(
-                                  ImgPath.filledLookupIcon,
-                                  height: 24.w,
-                                  width: 24.w,
-                                )
-                                : Image.asset(
-                                  ImgPath.lookupIcon,
-                                  height: 24.w,
-                                  width: 24.w,
-                                ),
-                        label: AppHeadings.lookUp,
-                      ),
-                      BottomNavigationBarItem(
-                        icon:
-                            (controller.currentIndex.value == 4)
-                                ? Image.asset(
-                                  ImgPath.filledProfileIcon,
-                                  height: 24.w,
-                                  width: 24.w,
-                                )
-                                : Image.asset(
-                                  ImgPath.profileIcon,
-                                  height: 24.w,
-                                  width: 24.w,
-                                ),
-                        label: AppHeadings.profile,
-                      ),
-                    ],
-                  ),
+                  : _buildBottomNavigationBar(controller),
         ),
+      ),
+    );
+  }
+
+  Widget _buildBottomNavigationBar(DashboardController controller) {
+    final selectedIndex = controller.currentIndex.value;
+
+    return Container(
+      color: AppColors.white,
+      padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 6.h),
+      child: SafeArea(
+        top: false,
+        child: Container(
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(22.r),
+            border: Border.all(color: const Color(0xFFE8EEEE)),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x1A102C3E),
+                blurRadius: 18,
+                offset: Offset(0, -4),
+              ),
+            ],
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: BottomNavigationBar(
+            currentIndex: selectedIndex,
+            onTap: controller.changeTab,
+            type: BottomNavigationBarType.fixed,
+            elevation: 0,
+            selectedItemColor: AppColors.primary,
+            unselectedItemColor: AppColors.greyColor,
+            backgroundColor: Colors.transparent,
+            selectedFontSize: 11.sp,
+            unselectedFontSize: 11.sp,
+            selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w700),
+            unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500),
+            items: [
+              BottomNavigationBarItem(
+                icon: _navigationIcon(
+                  asset: selectedIndex == 0
+                      ? ImgPath.filledHomeIcon
+                      : ImgPath.homeIcon,
+                  selected: selectedIndex == 0,
+                ),
+                label: AppHeadings.home,
+              ),
+              BottomNavigationBarItem(
+                icon: _navigationIcon(
+                  asset: selectedIndex == 1
+                      ? ImgPath.alertIcon
+                      : ImgPath.outlinedAlertIcon,
+                  selected: selectedIndex == 1,
+                  color: selectedIndex == 1 ? AppColors.primary : null,
+                ),
+                label: AppHeadings.alert,
+              ),
+              BottomNavigationBarItem(
+                icon: _navigationIcon(
+                  asset: selectedIndex == 2
+                      ? ImgPath.filledAiIcon
+                      : ImgPath.aiIcon,
+                  selected: selectedIndex == 2,
+                  color: selectedIndex == 2
+                      ? AppColors.primary
+                      : AppColors.greyColor,
+                ),
+                label: AppHeadings.explain,
+              ),
+              BottomNavigationBarItem(
+                icon: _navigationIcon(
+                  asset: selectedIndex == 3
+                      ? ImgPath.filledLookupIcon
+                      : ImgPath.lookupIcon,
+                  selected: selectedIndex == 3,
+                ),
+                label: AppHeadings.lookUp,
+              ),
+              BottomNavigationBarItem(
+                icon: _navigationIcon(
+                  asset: selectedIndex == 4
+                      ? ImgPath.filledProfileIcon
+                      : ImgPath.profileIcon,
+                  selected: selectedIndex == 4,
+                ),
+                label: AppHeadings.profile,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _navigationIcon({
+    required String asset,
+    required bool selected,
+    Color? color,
+  }) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOut,
+      padding: EdgeInsets.symmetric(
+        horizontal: selected ? 13.w : 8.w,
+        vertical: 5.h,
+      ),
+      decoration: BoxDecoration(
+        color: selected ? AppColors.lightPrimary : Colors.transparent,
+        borderRadius: BorderRadius.circular(14.r),
+      ),
+      child: Image.asset(
+        asset,
+        height: 23.w,
+        width: 23.w,
+        color: color,
       ),
     );
   }
