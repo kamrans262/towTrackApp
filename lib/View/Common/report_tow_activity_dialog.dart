@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:towtrackwhiz/Controller/Dashboard/home_controller.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/app_button.dart';
-import 'package:towtrackwhiz/Core/Common/Widgets/app_heading_text_field.dart';
+import 'package:towtrackwhiz/Core/Common/Widgets/towtrack_auth_widgets.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/towtrack_overlay_widgets.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
@@ -43,15 +43,11 @@ class ReportTowActivityDialog extends GetView<HomeController> {
                 SizedBox(height: 18.h),
                 Obx(_buildLocationSection),
                 SizedBox(height: 18.h),
-                AppHeadingTextField(
-                  contentPadding: EdgeInsets.fromLTRB(14.w, 14.h, 14.w, 14.h),
-                  controller: controller.commentController,
+                TowTrackAuthField(
                   heading: AppHeadings.comments,
                   hintText: Strings.typeComment,
-                  fillColor: AppColors.scaffoldBgColor,
-                  filled: true,
+                  controller: controller.commentController,
                   textInputAction: TextInputAction.newline,
-                  textInputType: TextInputType.multiline,
                   maxLines: 4,
                   inputFormatters: [
                     LengthLimitingTextInputFormatter(100),
