@@ -3,6 +3,12 @@ import 'package:towtrackwhiz/Core/Routes/app_route.dart';
 import 'package:towtrackwhiz/View/Auth/bindings/login_binding.dart';
 import 'package:towtrackwhiz/View/Auth/bindings/sign_up_binding.dart';
 import 'package:towtrackwhiz/View/Auth/login_screen.dart';
+import 'package:towtrackwhiz/View/Auth/forgot_password_screen.dart';
+import 'package:towtrackwhiz/View/Auth/otp_screen.dart';
+import 'package:towtrackwhiz/View/Auth/reset_password_screen.dart';
+import 'package:towtrackwhiz/View/Auth/bindings/forgot_password_binding.dart';
+import 'package:towtrackwhiz/View/Auth/bindings/otp_binding.dart';
+import 'package:towtrackwhiz/View/Auth/bindings/reset_password_binding.dart';
 import 'package:towtrackwhiz/View/Auth/sign_up_screen.dart';
 import 'package:towtrackwhiz/View/Dashboard/bindings/dashboard_binding.dart';
 import 'package:towtrackwhiz/View/Dashboard/dashboard_screen.dart';
@@ -42,6 +48,21 @@ class AppPages {
       name: AppRoute.signUpScreen,
       page: () => SignUpScreen(),
       binding: SignUpBinding(),
+    ),
+    GetPage(
+      name: AppRoute.forgotPassword,
+      page: () => ForgotPasswordScreen(),
+      binding: ForgotPasswordBinding(),
+    ),
+    GetPage(
+      name: AppRoute.otpVerification,
+      page: () => OtpScreen(),
+      binding: OtpBinding(),
+    ),
+    GetPage(
+      name: AppRoute.resetPassword,
+      page: () => ResetPasswordScreen(),
+      binding: ResetPasswordBinding(),
     ),
 
     GetPage(
