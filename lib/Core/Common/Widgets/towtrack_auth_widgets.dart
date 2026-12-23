@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -110,14 +108,58 @@ class TowTrackAuthHeader extends StatefulWidget {
 
 class _TowTrackAuthHeaderState extends State<TowTrackAuthHeader>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _motionController = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 2200),
-  )..repeat();
+  late final AnimationController _entranceController;
+  late final AnimationController _pulseController;
+  late final CurvedAnimation _headingFade;
+  late final Animation<Offset> _headingSlide;
+  late final CurvedAnimation _subtitleFade;
+  late final Animation<Offset> _subtitleSlide;
+
+  @override
+  void initState() {
+    super.initState();
+    _entranceController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1400),
+    );
+    _pulseController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1800),
+    );
+
+    _headingFade = CurvedAnimation(
+      parent: _entranceController,
+      curve: const Interval(0.18, 0.72, curve: Curves.easeOut),
+    );
+    _headingSlide = Tween<Offset>(
+      begin: const Offset(0, 0.12),
+      end: Offset.zero,
+    ).animate(_headingFade);
+    _subtitleFade = CurvedAnimation(
+      parent: _entranceController,
+      curve: const Interval(0.42, 0.9, curve: Curves.easeOut),
+    );
+    _subtitleSlide = Tween<Offset>(
+      begin: const Offset(0, 0.1),
+      end: Offset.zero,
+    ).animate(_subtitleFade);
+
+    _entranceController.addStatusListener((status) {
+      if (status == AnimationStatus.completed) {
+        Future<void>.delayed(const Duration(milliseconds: 2200), () {
+          if (mounted) _pulseController.repeat(reverse: true);
+        });
+      }
+    });
+    _entranceController.forward();
+  }
 
   @override
   void dispose() {
-    _motionController.dispose();
+    _headingFade.dispose();
+    _subtitleFade.dispose();
+    _entranceController.dispose();
+    _pulseController.dispose();
     super.dispose();
   }
 
@@ -153,10 +195,10 @@ class _TowTrackAuthHeaderState extends State<TowTrackAuthHeader>
               height: 89.h,
               margin: EdgeInsets.only(right: 14.w, top: 3.h),
               child: AnimatedBuilder(
-                animation: _motionController,
+                animation: _entranceController,
                 builder: (context, child) => CustomPaint(
                   painter: _AuthVerticalLinePainter(
-                    progress: _motionController.value,
+                    progress: _entranceController.value,
                   ),
                 ),
               ),
@@ -165,33 +207,47 @@ class _TowTrackAuthHeaderState extends State<TowTrackAuthHeader>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  whizStart < 0
-                      ? Text(heading, style: headingStyle)
-                      : Text.rich(
-                          TextSpan(
-                            style: headingStyle,
-                            children: [
-                              TextSpan(text: heading.substring(0, whizStart)),
+                  FadeTransition(
+                    opacity: _headingFade,
+                    child: SlideTransition(
+                      position: _headingSlide,
+                      child: whizStart < 0
+                          ? Text(heading, style: headingStyle)
+                          : Text.rich(
                               TextSpan(
-                                text: 'Whiz',
-                                style: headingStyle.copyWith(
-                                  color: AppColors.primary,
-                                ),
+                                style: headingStyle,
+                                children: [
+                                  TextSpan(
+                                    text: heading.substring(0, whizStart),
+                                  ),
+                                  TextSpan(
+                                    text: 'Whiz',
+                                    style: headingStyle.copyWith(
+                                      color: AppColors.primary,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: heading.substring(whizStart + 4),
+                                  ),
+                                ],
                               ),
-                              TextSpan(
-                                text: heading.substring(whizStart + 4),
-                              ),
-                            ],
-                          ),
-                        ),
+                            ),
+                    ),
+                  ),
                   if (lines.length > 1) ...[
                     SizedBox(height: 8.h),
-                    Text(
-                      lines.skip(1).join(' '),
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        height: 1.35,
-                        color: TowTrackAuthStyle.ink,
+                    FadeTransition(
+                      opacity: _subtitleFade,
+                      child: SlideTransition(
+                        position: _subtitleSlide,
+                        child: Text(
+                          lines.skip(1).join(' '),
+                          style: TextStyle(
+                            fontSize: 14.sp,
+                            height: 1.35,
+                            color: TowTrackAuthStyle.ink,
+                          ),
+                        ),
                       ),
                     ),
                   ],
@@ -205,9 +261,15 @@ class _TowTrackAuthHeaderState extends State<TowTrackAuthHeader>
           width: 118.w,
           height: 16.h,
           child: AnimatedBuilder(
-            animation: _motionController,
+            animation: Listenable.merge([
+              _entranceController,
+              _pulseController,
+            ]),
             builder: (context, child) => CustomPaint(
-              painter: _AuthSignalPainter(progress: _motionController.value),
+              painter: _AuthSignalPainter(
+                progress: _entranceController.value,
+                pulse: _pulseController.value,
+              ),
             ),
           ),
         ),
@@ -255,9 +317,10 @@ class _AuthVerticalLinePainter extends CustomPainter {
 }
 
 class _AuthSignalPainter extends CustomPainter {
-  const _AuthSignalPainter({required this.progress});
+  const _AuthSignalPainter({required this.progress, required this.pulse});
 
   final double progress;
+  final double pulse;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -265,7 +328,7 @@ class _AuthSignalPainter extends CustomPainter {
     final startX = 4.0;
     final endX = size.width - 4.0;
     final trackPaint = Paint()
-      ..color = AppColors.primary.withValues(alpha: 0.18)
+      ..color = AppColors.primary.withValues(alpha: 0.16)
       ..strokeWidth = 1.2
       ..strokeCap = StrokeCap.round;
     canvas.drawLine(
@@ -274,39 +337,43 @@ class _AuthSignalPainter extends CustomPainter {
       trackPaint,
     );
 
-    final endpointPaint = Paint()
-      ..color = AppColors.primary.withValues(alpha: 0.6)
-      ..style = PaintingStyle.fill;
-    canvas.drawCircle(Offset(2, centerY), 2.4, endpointPaint);
-    canvas.drawCircle(Offset(size.width - 2, centerY), 2.4, endpointPaint);
+    final reveal = Curves.easeOut.transform(progress);
+    final x = startX + ((endX - startX) * reveal);
+    final activePaint = Paint()
+      ..color = AppColors.primary.withValues(alpha: 0.5)
+      ..strokeWidth = 1.8
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(
+      Offset(startX, centerY),
+      Offset(x, centerY),
+      activePaint,
+    );
 
-    for (var index = 0; index < 2; index++) {
-      final phase = (progress + index * 0.5) % 1.0;
-      final x = startX + ((endX - startX) * phase);
-      final glow = math.sin(phase * math.pi);
-      final trailPaint = Paint()
-        ..color = AppColors.primary.withValues(alpha: 0.42 * glow)
-        ..strokeWidth = 2.2
-        ..strokeCap = StrokeCap.round;
-      canvas.drawLine(
-        Offset(x - 15, centerY),
-        Offset(x, centerY),
-        trailPaint,
-      );
+    final trailPaint = Paint()
+      ..color = AppColors.primary.withValues(alpha: 0.32)
+      ..strokeWidth = 2.2
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(
+      Offset(x - 14, centerY),
+      Offset(x, centerY),
+      trailPaint,
+    );
 
-      final dotPaint = Paint()
-        ..color = AppColors.primary.withValues(alpha: 0.35 + (0.65 * glow));
-      canvas.drawCircle(Offset(x, centerY), 3.2, dotPaint);
-
-      final highlightPaint = Paint()
-        ..color = Colors.white.withValues(alpha: 0.7 * glow);
-      canvas.drawCircle(Offset(x - 0.8, centerY - 0.8), 1.0, highlightPaint);
+    if (progress >= 0.99) {
+      final haloPaint = Paint()
+        ..color = AppColors.primary.withValues(alpha: 0.18 * pulse);
+      canvas.drawCircle(Offset(x, centerY), 5.5 + (2 * pulse), haloPaint);
     }
+
+    final dotPaint = Paint()
+      ..color = AppColors.primary
+      ..style = PaintingStyle.fill;
+    canvas.drawCircle(Offset(x, centerY), 3.2 + (0.7 * pulse), dotPaint);
   }
 
   @override
   bool shouldRepaint(covariant _AuthSignalPainter oldDelegate) {
-    return oldDelegate.progress != progress;
+    return oldDelegate.progress != progress || oldDelegate.pulse != pulse;
   }
 }
 
