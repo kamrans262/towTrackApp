@@ -235,6 +235,96 @@ class AuthController extends GetxController {
     return null;
   }
 
+  Future<Map<String, dynamic>?> requestSignupOtp({
+    required String name,
+    required String email,
+    required String password,
+    required String confirmPassword,
+  }) async {
+    try {
+      ToastAndDialog.progressIndicator();
+      final result = await _authRepo!.requestSignupOtp(
+        name: name,
+        email: email,
+        password: password,
+        confirmPassword: confirmPassword,
+      );
+      if (Get.isDialogOpen ?? false) Get.back();
+      return result;
+    } catch (e) {
+      if (Get.isDialogOpen ?? false) Get.back();
+      ToastAndDialog.errorDialog(e is ClientException ? e.message : e.toString());
+      return null;
+    }
+  }
+
+  Future<Map<String, dynamic>?> requestForgotPasswordCode({
+    required String email,
+  }) async {
+    try {
+      ToastAndDialog.progressIndicator();
+      final result = await _authRepo!.requestForgotPasswordCode(email: email);
+      if (Get.isDialogOpen ?? false) Get.back();
+      return result;
+    } catch (e) {
+      if (Get.isDialogOpen ?? false) Get.back();
+      ToastAndDialog.errorDialog(e is ClientException ? e.message : e.toString());
+      return null;
+    }
+  }
+
+  Future<Map<String, dynamic>?> verifyOtp({
+    required String email,
+    required String code,
+    required String purpose,
+    String? name,
+    String? password,
+    String? confirmPassword,
+    String? deviceToken,
+  }) async {
+    try {
+      ToastAndDialog.progressIndicator();
+      final result = await _authRepo!.verifyCode(
+        email: email,
+        code: code,
+        purpose: purpose,
+        name: name,
+        password: password,
+        confirmPassword: confirmPassword,
+        deviceToken: deviceToken,
+      );
+      if (Get.isDialogOpen ?? false) Get.back();
+      return result;
+    } catch (e) {
+      if (Get.isDialogOpen ?? false) Get.back();
+      ToastAndDialog.errorDialog(e is ClientException ? e.message : e.toString());
+      return null;
+    }
+  }
+
+  Future<Map<String, dynamic>?> resetPassword({
+    required String email,
+    required String code,
+    required String password,
+    required String confirmPassword,
+  }) async {
+    try {
+      ToastAndDialog.progressIndicator();
+      final result = await _authRepo!.resetPassword(
+        email: email,
+        code: code,
+        password: password,
+        confirmPassword: confirmPassword,
+      );
+      if (Get.isDialogOpen ?? false) Get.back();
+      return result;
+    } catch (e) {
+      if (Get.isDialogOpen ?? false) Get.back();
+      ToastAndDialog.errorDialog(e is ClientException ? e.message : e.toString());
+      return null;
+    }
+  }
+
   Future<void> updateProfile({required UpdateUserReqModel data}) async {
     try {
       ToastAndDialog.progressIndicator();
