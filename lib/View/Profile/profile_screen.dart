@@ -13,219 +13,225 @@ class ProfileScreen extends GetView<ProfileController> {
 
   @override
   Widget build(BuildContext context) {
-    return RefreshIndicator(
-      backgroundColor: AppColors.white,
+    return Container(
       color: AppColors.primary,
-      onRefresh: () => controller.firstApiCall(),
-      child: Obx(() {
-        if (controller.isProfileLoading.value) {
-          return Center(child: CircularProgressIndicator());
-        }
-        return SingleChildScrollView(
-          child: Column(
-            children: [
-              24.verticalSpace,
-              Container(
-                width: double.infinity,
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 18.h),
-                decoration: BoxDecoration(
-                  color: AppColors.white,
-                  borderRadius: BorderRadius.circular(20.r),
-                  border: Border.all(
-                    color: AppColors.lightPrimary,
-                    width: 1.2,
+      child: RefreshIndicator(
+        backgroundColor: AppColors.white,
+        color: AppColors.primary,
+        onRefresh: () => controller.firstApiCall(),
+        child: Obx(() {
+          if (controller.isProfileLoading.value) {
+            return Center(
+              child: CircularProgressIndicator(color: AppColors.white),
+            );
+          }
+          return SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: Column(
+              children: [
+                24.verticalSpace,
+                GestureDetector(
+                  onTap: () => Get.toNamed(AppRoute.accountSettingsScreen),
+                  child: Container(
+                    height: 120.w,
+                    width: 120.w,
+                    decoration: BoxDecoration(
+                      color: AppColors.secondary,
+                      shape: BoxShape.circle,
+                      image:
+                          controller.currentUser.value.avatar == null
+                              ? null
+                              : DecorationImage(
+                                fit: BoxFit.fitWidth,
+                                image: NetworkImage(
+                                  controller.currentUser.value.avatar!,
+                                ),
+                              ),
+                    ),
+                    child:
+                        controller.currentUser.value.avatar == null
+                            ? Center(
+                              child: Icon(
+                                Icons.person,
+                                size: 100.w,
+                                color: AppColors.white,
+                              ),
+                            )
+                            : null,
                   ),
                 ),
-                child: Column(
-                  children: [
-                    GestureDetector(
-                      onTap: () => Get.toNamed(AppRoute.accountSettingsScreen),
-                      child: Container(
-                        height: 120.w,
-                        width: 120.w,
+                10.verticalSpace,
+                Text(
+                  controller.currentUser.value.name ?? "",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: AppColors.white,
+                    fontSize: 22.sp,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                Text(
+                  controller.currentUser.value.email ?? "",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: AppColors.white.withValues(alpha: 0.84),
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                Text(
+                  "\${Strings.memberSince} \${DateFormat("MMM yyyy").format(DateTime.parse(controller.currentUser.value.createdAt!))}",
+                  style: TextStyle(
+                    color: AppColors.white.withValues(alpha: 0.7),
+                    fontSize: 11.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                24.verticalSpace,
+                Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.fromLTRB(16.w, 20.h, 16.w, 24.h),
+                  decoration: BoxDecoration(
+                    color: AppColors.white,
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(28.r),
+                      topRight: Radius.circular(28.r),
+                    ),
+                  ),
+                  child: Column(
+                    children: [
+                      if (controller.analyticsResModel.value.totalVehicles != null)
+                        Row(
+                          spacing: 8.w,
+                          children: [
+                            SelectionCard(
+                              icon: ImgPath.alertIcon,
+                              title: Strings.alertsReported,
+                              value:
+                                  "\${controller.analyticsResModel.value.totalAlerts}",
+                              bgColor: AppColors.lightPrimary,
+                              onTap: controller.getMyAlertList,
+                            ),
+                            SelectionCard(
+                              icon: ImgPath.verifyBadge,
+                              title: Strings.verified,
+                              value:
+                                  "\${controller.analyticsResModel.value.verifiedAlerts}",
+                              bgColor: AppColors.lightPrimary,
+                            ),
+                            SelectionCard(
+                              icon: ImgPath.myVehicleIcon,
+                              title: Strings.carsRegistered,
+                              value:
+                                  "\${controller.analyticsResModel.value.totalVehicles}",
+                              bgColor: AppColors.lightPrimary,
+                            ),
+                          ],
+                        ),
+                      10.verticalSpace,
+                      Container(
+                        padding: EdgeInsets.all(12.w),
                         decoration: BoxDecoration(
-                          color: AppColors.secondary,
-                          shape: BoxShape.circle,
-                          image:
-                              controller.currentUser.value.avatar == null
-                                  ? null
-                                  : DecorationImage(
-                                    fit: BoxFit.fitWidth,
-                                    image: NetworkImage(
-                                      controller.currentUser.value.avatar!,
+                          color: AppColors.lightYellowColor,
+                          borderRadius: BorderRadius.circular(16.r),
+                          border: Border(
+                            left: BorderSide(
+                              color: AppColors.yellowColor,
+                              width: 4.w,
+                            ),
+                          ),
+                        ),
+                        child: Row(
+                          spacing: 10.w,
+                          children: [
+                            Image.asset(
+                              ImgPath.badgeIcon,
+                              height: 30.w,
+                              width: 30.w,
+                              color: AppColors.yellowColor,
+                            ),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    controller.currentUser.value.verifiedLevel ??
+                                        "New Whiz",
+                                    style: TextStyle(
+                                      color: const Color(0xFF102C3E),
+                                      fontSize: 15.sp,
+                                      fontWeight: FontWeight.w800,
                                     ),
                                   ),
-                        ),
-                        child:
-                            controller.currentUser.value.avatar == null
-                                ? Center(
-                                  child: Icon(
-                                    Icons.person,
-                                    size: 100.w,
-                                    color: AppColors.white,
+                                  Text(
+                                    "\${Strings.youHaveHelpedVerify} \${int.parse(controller.currentUser.value.totalVerifiedCount ?? "0") > 0 ? controller.currentUser.value.totalVerifiedCount : 0} \${Strings.communityAlerts}",
+                                    style: TextStyle(
+                                      color: AppColors.hintColor,
+                                      fontSize: 10.sp,
+                                      fontWeight: FontWeight.w500,
+                                    ),
                                   ),
-                                )
-                                : null,
+                                ],
+                              ),
+                            ),
+                            Container(
+                              height: 32.h,
+                              padding: EdgeInsets.symmetric(horizontal: 10.w),
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: AppColors.yellowColor,
+                                borderRadius: BorderRadius.circular(20.r),
+                              ),
+                              child: Text(
+                                "\${Strings.level} \${(controller.currentUser.value.verifiedLevel ?? "New Whiz").levelVerificationCount}",
+                                style: TextStyle(
+                                  color: const Color(0xFF8A5A00),
+                                  fontSize: 13.sp,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    10.verticalSpace,
-                    Text(
-                      controller.currentUser.value.name ?? "",
-                      style: TextStyle(
-                        color: const Color(0xFF102C3E),
-                        fontSize: 22.sp,
-                        fontWeight: FontWeight.w800,
+                      10.verticalSpace,
+                      EarningProgressCard(),
+                      10.verticalSpace,
+                      _menuTile(
+                        ImgPath.myVehicleIcon,
+                        AppHeadings.myVehicles,
+                        onTap: () => controller.getVehicleList(),
                       ),
-                    ),
-                    Text(
-                      controller.currentUser.value.email ?? "",
-                      style: TextStyle(
-                        color: const Color(0xFF536873),
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w500,
+                      _menuTile(
+                        ImgPath.notificationIcon,
+                        AppHeadings.notificationSettings,
+                        onTap: () => Get.toNamed(AppRoute.notificationSettingScreen),
                       ),
-                    ),
-                    Text(
-                      "${Strings.memberSince} ${DateFormat("MMM yyyy").format(DateTime.parse(controller.currentUser.value.createdAt!))}",
-                      style: TextStyle(
-                        color: AppColors.greyColor.withValues(alpha: 0.9),
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w500,
+                      _menuTile(
+                        ImgPath.settingIcon,
+                        AppHeadings.accountSettings,
+                        onTap: () => Get.toNamed(AppRoute.accountSettingsScreen),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-              10.verticalSpace,
-              if (controller.analyticsResModel.value.totalVehicles != null)
-                Row(
-                  spacing: 8.w,
-                  children: [
-                    SelectionCard(
-                      icon: ImgPath.alertIcon,
-                      title: Strings.alertsReported,
-                      value:
-                          "${controller.analyticsResModel.value.totalAlerts}",
-                      bgColor: AppColors.lightPrimary,
-                      onTap: controller.getMyAlertList,
-                    ),
-                    SelectionCard(
-                      icon: ImgPath.verifyBadge,
-                      title: Strings.verified,
-                      value:
-                          "${controller.analyticsResModel.value.verifiedAlerts}",
-                      bgColor: AppColors.lightPrimary,
-                    ),
-                    SelectionCard(
-                      icon: ImgPath.myVehicleIcon,
-                      title: Strings.carsRegistered,
-                      value:
-                          "${controller.analyticsResModel.value.totalVehicles}",
-                      bgColor: AppColors.lightPrimary,
-                    ),
-                  ],
-                ),
-              10.verticalSpace,
-              Container(
-                padding: EdgeInsets.all(12.w),
-                decoration: BoxDecoration(
-                  color: AppColors.lightYellowColor,
-                  borderRadius: BorderRadius.circular(16.r),
-                  border: Border(
-                    left: BorderSide(
-                      color: AppColors.yellowColor,
-                      width: 4.w,
-                    ),
+                      _menuTile(
+                        ImgPath.payMethodIcon,
+                        AppHeadings.payoutMethod,
+                        onTap: controller.goToPayOut,
+                      ),
+                      18.verticalSpace,
+                      _menuTile(
+                        ImgPath.logoutIcon,
+                        ActionText.logout,
+                        color: Colors.red,
+                        onTap: controller.authController?.logout,
+                      ),
+                    ],
                   ),
                 ),
-                child: Row(
-                  spacing: 10.w,
-                  children: [
-                    Image.asset(
-                      ImgPath.badgeIcon,
-                      height: 30.w,
-                      width: 30.w,
-                      color: AppColors.yellowColor,
-                    ),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        // spacing: 5.w,
-                        children: [
-                          Text(
-                            controller.currentUser.value.verifiedLevel ??
-                                "New Whiz",
-                            style: TextStyle(
-                              color: const Color(0xFF102C3E),
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          Text(
-                            "${Strings.youHaveHelpedVerify} ${int.parse(controller.currentUser.value.totalVerifiedCount ?? "0") > 0 ? controller.currentUser.value.totalVerifiedCount : 0} ${Strings.communityAlerts}",
-                            style: TextStyle(
-                              color: AppColors.hintColor,
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      height: 32.h,
-                      padding: EdgeInsets.symmetric(horizontal: 10.w),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: AppColors.yellowColor,
-                        borderRadius: BorderRadius.circular(20.r),
-                      ),
-                      child: Text(
-                        "${Strings.level} ${(controller.currentUser.value.verifiedLevel ?? "New Whiz").levelVerificationCount}",
-                        style: TextStyle(
-                          color: const Color(0xFF8A5A00),
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              10.verticalSpace,
-              EarningProgressCard(),
-              10.verticalSpace,
-              _menuTile(
-                ImgPath.myVehicleIcon,
-                AppHeadings.myVehicles,
-                onTap: () => controller.getVehicleList(),
-              ),
-              _menuTile(
-                ImgPath.notificationIcon,
-                AppHeadings.notificationSettings,
-                onTap: () => Get.toNamed(AppRoute.notificationSettingScreen),
-              ),
-              _menuTile(
-                ImgPath.settingIcon,
-                AppHeadings.accountSettings,
-                onTap: () => Get.toNamed(AppRoute.accountSettingsScreen),
-              ),
-              _menuTile(
-                ImgPath.payMethodIcon,
-                AppHeadings.payoutMethod,
-                onTap: controller.goToPayOut,
-              ),
-              18.verticalSpace,
-              _menuTile(
-                ImgPath.logoutIcon,
-                ActionText.logout,
-                color: Colors.red,
-                onTap: controller.authController?.logout,
-              ),
-            ],
-          ),
-        );
-      }),
+              ],
+            ),
+          );
+        }),
+      ),
     );
   }
 
