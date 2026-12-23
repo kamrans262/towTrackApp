@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:towtrackwhiz/Controller/Other/connectivity_controller.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/no_internet_widget.dart';
+import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 
 class BaseScaffold extends StatelessWidget {
   final String appBarTitle;
@@ -37,6 +38,7 @@ class BaseScaffold extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Scaffold(
+        backgroundColor: AppColors.scaffoldBgColor,
         drawer: drawer,
         appBar:
             appBar ??
