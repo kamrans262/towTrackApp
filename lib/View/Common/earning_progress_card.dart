@@ -49,7 +49,7 @@ class EarningProgressCard extends GetView<ProfileController> {
                     "Payout Balance",
                     style: TextStyle(
                       color: AppColors.white,
-                      fontSize: 13.sp,
+                      fontSize: 15.sp,
                       fontWeight: FontWeight.w800,
                       height: 1.1,
                     ),
