@@ -42,14 +42,6 @@ class LookupScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: 15.w,
                 children: [
-                  20.verticalSpace,
-                  Text(
-                    "Who Towed My Car?",
-                    style: Get.textTheme.headlineLarge?.copyWith(
-                      color: Colors.black,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
                   Container(
                     padding: EdgeInsets.all(15.w),
                     decoration: BoxDecoration(
