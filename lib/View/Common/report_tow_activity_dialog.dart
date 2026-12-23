@@ -226,21 +226,23 @@ class ReportTowActivityDialog extends GetView<HomeController> {
               child: Row(
                 children: [
                   Expanded(
-                    child: Obx(
-                      () => Text(
-                        controller.imagePath.value.isEmpty
-                            ? Strings.attachFile
-                            : controller.imagePath.value,
+                    child: Obx(() {
+                      final hasImage = controller.imagePath.value.isNotEmpty &&
+                          controller.imagePath.value != Strings.attachFile;
+                      return Text(
+                        hasImage
+                            ? controller.imagePath.value
+                            : Strings.attachFile,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: controller.imagePath.value.isEmpty
-                              ? AppColors.hintColor
-                              : AppColors.black,
+                          color: hasImage
+                              ? AppColors.black
+                              : AppColors.hintColor,
                           fontSize: 14.sp,
                         ),
-                      ),
-                    ),
+                      );
+                    }),
                   ),
                   SizedBox(width: 10.w),
                   Icon(
