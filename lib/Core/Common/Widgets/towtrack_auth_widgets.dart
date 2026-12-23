@@ -3,8 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:towtrackwhiz/Core/Common/Widgets/app_button.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
-import 'package:towtrackwhiz/Controller/Other/connectivity_controller.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 
 /// Reusable pieces of the TowTrackWhiz light authentication design.
@@ -404,100 +404,14 @@ class TowTrackAuthButton extends StatelessWidget {
   final VoidCallback onPressed;
 
   @override
-  Widget build(BuildContext context) {
-    final connectionController = Get.find<ConnectionManagerController>();
-    final radius = BorderRadius.circular(14.r);
-
-    return Obx(() {
-      final isConnected = connectionController.isConnected.value;
-      final colors = isConnected
-          ? const [Color(0xFF6FF3FA), AppColors.primary, Color(0xFF00A8B4)]
-          : const [Color(0xFFB9C4C6), Color(0xFF9CA9AB), Color(0xFF879496)];
-
-      return SizedBox(
-        height: 48.h,
-        width: double.infinity,
-        child: Material(
-          color: Colors.transparent,
-          child: Ink(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: colors,
-              ),
-              borderRadius: radius,
-              border: Border.all(
-                color: Colors.white.withValues(alpha: isConnected ? 0.42 : 0.2),
-                width: 1,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.primary.withValues(
-                    alpha: isConnected ? 0.32 : 0.08,
-                  ),
-                  blurRadius: 14,
-                  offset: const Offset(0, 6),
-                ),
-              ],
-            ),
-            child: InkWell(
-              onTap: isConnected ? onPressed : null,
-              borderRadius: radius,
-              splashColor: Colors.white.withValues(alpha: 0.2),
-              highlightColor: Colors.white.withValues(alpha: 0.08),
-              child: ClipRRect(
-                borderRadius: radius,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Positioned(
-                      top: 1.h,
-                      left: 14.w,
-                      right: 14.w,
-                      height: 17.h,
-                      child: IgnorePointer(
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(12.r),
-                              topRight: Radius.circular(12.r),
-                            ),
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                Colors.white.withValues(
-                                  alpha: isConnected ? 0.44 : 0.16,
-                                ),
-                                Colors.white.withValues(alpha: 0.06),
-                                Colors.transparent,
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Center(
-                      child: Text(
-                        title,
-                        style: TextStyle(
-                          color: TowTrackAuthStyle.ink,
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.1,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-    });
-  }
+  Widget build(BuildContext context) => AppButton(
+    onPressed: onPressed,
+    title: title,
+    height: 48.h,
+    cornerRadius: 14.r,
+    btnColor: AppColors.primary,
+    textColor: TowTrackAuthStyle.ink,
+  );
 }
 
 class TowTrackSocialButtons extends StatelessWidget {
