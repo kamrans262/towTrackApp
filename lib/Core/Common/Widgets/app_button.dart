@@ -12,6 +12,7 @@ class AppButton extends StatelessWidget {
   final bool isOutlined;
   final Color? btnColor;
   final Color? textColor;
+  final double? fontSize;
 
   AppButton({
     super.key,
@@ -23,6 +24,7 @@ class AppButton extends StatelessWidget {
     this.isOutlined = false,
     this.btnColor,
     this.textColor,
+    this.fontSize,
   });
 
   final ConnectionManagerController controller = Get.find();
@@ -47,6 +49,15 @@ class AppButton extends StatelessWidget {
                         textColor == null && btnColor == null
                             ? null
                             : WidgetStatePropertyAll(textColor ?? btnColor),
+                    textStyle:
+                        fontSize == null
+                            ? null
+                            : WidgetStatePropertyAll(
+                              TextStyle(
+                                fontSize: fontSize,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
                     shape: WidgetStatePropertyAll(
                       RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(
@@ -68,6 +79,15 @@ class AppButton extends StatelessWidget {
                         textColor == null
                             ? null
                             : WidgetStatePropertyAll(textColor),
+                    textStyle:
+                        fontSize == null
+                            ? null
+                            : WidgetStatePropertyAll(
+                              TextStyle(
+                                fontSize: fontSize,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
                     shape: WidgetStatePropertyAll(
                       RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(
