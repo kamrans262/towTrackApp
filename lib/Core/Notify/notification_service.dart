@@ -9,6 +9,20 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../../Controller/Dashboard/dashboard_controller.dart';
 
+
+class TowTrackNotification {
+  TowTrackNotification({
+    required this.title,
+    required this.body,
+    required this.receivedAt,
+  });
+
+  final String title;
+  final String body;
+  final DateTime receivedAt;
+  bool isRead = false;
+}
+
 /// 🔹 Top-level background handler (required by Firebase)
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -25,6 +39,30 @@ class NotificationService {
   final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
       FlutterLocalNotificationsPlugin();
   final FirebaseMessaging _messaging = FirebaseMessaging.instance;
+  final RxList<TowTrackNotification> notifications = <TowTrackNotification>[].obs;
+
+  int get unreadCount => notifications.where((item) => !item.isRead).length;
+
+  void addNotification({required String title, required String body}) {
+    notifications.insert(
+      0,
+      TowTrackNotification(
+        title: title,
+        body: body,
+        receivedAt: DateTime.now(),
+      ),
+    );
+    if (notifications.length > 50) {
+      notifications.removeLast();
+    }
+  }
+
+  void markAllAsRead() {
+    for (final item in notifications) {
+      item.isRead = true;
+    }
+    notifications.refresh();
+  }
 
   /// Initialize both FCM + Local Notifications
   Future<void> init() async {
@@ -139,8 +177,12 @@ class NotificationService {
 
   /// Show notification from FCM
   Future<void> _showNotificationFromFcm(RemoteMessage message) async {
-    String title = message.notification?.title ?? "No Title";
-    String body = message.notification?.body ?? "No Body";
+    String title =
+        message.notification?.title ?? message.data["title"]?.toString() ?? "TowTrackWhiz";
+    String body =
+        message.notification?.body ?? message.data["body"]?.toString() ?? "You have a new notification";
+
+    addNotification(title: title, body: body);
 
     const AndroidNotificationDetails androidDetails =
         AndroidNotificationDetails(
