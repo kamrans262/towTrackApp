@@ -40,7 +40,7 @@ class ObservedMapWidget extends GetView<HomeController> {
           myLocationButtonEnabled: false,
         )),
         Positioned(
-          top: 10.w,
+          top: 132.w,
           right: 10.w,
           child: Column(
             children: [
@@ -70,7 +70,7 @@ class ObservedMapWidget extends GetView<HomeController> {
           ),
         ),
         Positioned(
-          top: 10.w,
+          top: 132.w,
           left: 10.w,
           child: Column(
             children: [
