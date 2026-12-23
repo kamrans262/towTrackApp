@@ -58,16 +58,26 @@ class ProfileScreen extends GetView<ProfileController> {
               10.verticalSpace,
               Text(
                 controller.currentUser.value.name ?? "",
-                style: Get.textTheme.headlineMedium,
+                style: TextStyle(
+                  color: const Color(0xFF102C3E),
+                  fontSize: 22.sp,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
               Text(
                 controller.currentUser.value.email ?? "",
-                style: Get.textTheme.bodyLarge,
+                style: TextStyle(
+                  color: const Color(0xFF536873),
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
               Text(
                 "${Strings.memberSince} ${DateFormat("MMM yyyy").format(DateTime.parse(controller.currentUser.value.createdAt!))}",
-                style: Get.textTheme.bodyMedium?.copyWith(
+                style: TextStyle(
                   color: AppColors.greyColor.withValues(alpha: 0.9),
+                  fontSize: 11.sp,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
               10.verticalSpace,
@@ -123,12 +133,18 @@ class ProfileScreen extends GetView<ProfileController> {
                           Text(
                             controller.currentUser.value.verifiedLevel ??
                                 "New Whiz",
-                            style: Get.textTheme.titleMedium,
+                            style: TextStyle(
+                              color: const Color(0xFF102C3E),
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w800,
+                            ),
                           ),
                           Text(
                             "${Strings.youHaveHelpedVerify} ${int.parse(controller.currentUser.value.totalVerifiedCount ?? "0") > 0 ? controller.currentUser.value.totalVerifiedCount : 0} ${Strings.communityAlerts}",
-                            style: Get.textTheme.bodySmall?.copyWith(
+                            style: TextStyle(
                               color: AppColors.hintColor,
+                              fontSize: 11.sp,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                         ],
@@ -145,7 +161,11 @@ class ProfileScreen extends GetView<ProfileController> {
                       ),
                       child: Text(
                         "${Strings.level} ${(controller.currentUser.value.verifiedLevel ?? "New Whiz").levelVerificationCount}",
-                        style: Get.textTheme.labelLarge,
+                        style: TextStyle(
+                          color: const Color(0xFF8A5A00),
+                          fontSize: 11.sp,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                     ),
                   ],
@@ -297,8 +317,22 @@ class SelectionCard extends StatelessWidget {
                 height: 25.w,
                 width: 54.w,
               ),
-              Text(value, style: Get.textTheme.titleLarge),
-              Text(title, style: Get.textTheme.labelMedium),
+              Text(
+                value,
+                style: TextStyle(
+                  color: const Color(0xFF102C3E),
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              Text(
+                title,
+                style: TextStyle(
+                  color: const Color(0xFF536873),
+                  fontSize: 11.sp,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ],
           ),
         ),
