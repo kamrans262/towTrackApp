@@ -114,58 +114,66 @@ class LookupScreen extends StatelessWidget {
             ),
           ),
           SizedBox(height: 7.h),
-          DropdownButtonFormField<LookupResModel>(
-            dropdownColor: AppColors.white,
-            hint: Text(
-              selectedCity?.cityName ?? Strings.chooseYourCity,
-              style: TextStyle(
-                color: const Color(0xFF102C3E),
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w600,
-              ),
+          Theme(
+            data: Theme.of(context).copyWith(
+              canvasColor: AppColors.white,
+              highlightColor: AppColors.lightPrimary,
+              hoverColor: AppColors.lightPrimary,
+              splashColor: AppColors.lightPrimary,
             ),
-            items: controller.lookupList.map((city) {
-              return DropdownMenuItem(
-                value: city,
-                child: Text(
-                  "${city.cityName} ${city.cityCode != null && city.cityCode!.isNotEmpty ? "(${city.cityCode})" : ""}",
-                  style: TextStyle(
-                    color: const Color(0xFF102C3E),
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w600,
-                  ),
+            child: DropdownButtonFormField<LookupResModel>(
+              dropdownColor: AppColors.white,
+              hint: Text(
+                selectedCity?.cityName ?? Strings.chooseYourCity,
+                style: TextStyle(
+                  color: const Color(0xFF102C3E),
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w600,
                 ),
-              );
-            }).toList(),
-            onChanged: (value) {
-              controller.selectedCity.value = value;
-            },
-            decoration: InputDecoration(
-              contentPadding: EdgeInsets.symmetric(
-                horizontal: 14.w,
-                vertical: 12.h,
               ),
-              filled: true,
-              fillColor: AppColors.white,
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14.r),
-                borderSide: const BorderSide(color: Color(0xFFD0D9DA)),
+              items: controller.lookupList.map((city) {
+                return DropdownMenuItem(
+                  value: city,
+                  child: Text(
+                    "${city.cityName} ${city.cityCode != null && city.cityCode!.isNotEmpty ? "(${city.cityCode})" : ""}",
+                    style: TextStyle(
+                      color: const Color(0xFF102C3E),
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                );
+              }).toList(),
+              onChanged: (value) {
+                controller.selectedCity.value = value;
+              },
+              decoration: InputDecoration(
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: 14.w,
+                  vertical: 12.h,
+                ),
+                filled: true,
+                fillColor: AppColors.white,
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14.r),
+                  borderSide: const BorderSide(color: Color(0xFFD0D9DA)),
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14.r),
+                  borderSide: const BorderSide(color: Color(0xFFD0D9DA)),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14.r),
+                  borderSide: BorderSide(color: AppColors.primary, width: 1.4),
+                ),
               ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14.r),
-                borderSide: const BorderSide(color: Color(0xFFD0D9DA)),
+              icon: Icon(
+                Icons.keyboard_arrow_down_rounded,
+                color: AppColors.primary,
+                size: 25.sp,
               ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14.r),
-                borderSide: BorderSide(color: AppColors.primary, width: 1.4),
-              ),
+              isExpanded: true,
             ),
-            icon: Icon(
-              Icons.keyboard_arrow_down_rounded,
-              color: AppColors.primary,
-              size: 25.sp,
-            ),
-            isExpanded: true,
           ),
         ],
       ),
