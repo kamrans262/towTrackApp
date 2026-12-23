@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:towtrackwhiz/Controller/Dashboard/home_controller.dart';
 
+import '../../Core/Common/Widgets/towtrack_overlay_widgets.dart';
 import '../../Core/Utils/app_colors.dart';
 
 class HeatmapWidget extends GetView<HomeController> {
@@ -100,47 +101,26 @@ class HeatmapWidget extends GetView<HomeController> {
 
   void _showLegend() {
     Get.bottomSheet(
-      Container(
-        padding: const EdgeInsets.all(16),
-        decoration: const BoxDecoration(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
-          color: Colors.white,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
-            Text(
-              'Heatmap legend',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 8),
-            Row(
-              children: [
-                Icon(Icons.square, color: Colors.green),
-                SizedBox(width: 8),
-                Text('Green: 1–4 alerts (Safe)'),
-              ],
-            ),
-            SizedBox(height: 8),
-            Row(
-              children: [
-                Icon(Icons.square, color: Colors.orange),
-                SizedBox(width: 8),
-                Text('Yellow: 5–9 alerts (Caution)'),
-              ],
-            ),
-            SizedBox(height: 8),
-            Row(
-              children: [
-                Icon(Icons.square, color: Colors.red),
-                SizedBox(width: 8),
-                Text('Red: 10+ alerts (High risk)'),
-              ],
-            ),
-          ],
-        ),
+      const TowTrackLegendSheet(
+        title: 'Heatmap Legend',
+        entries: [
+          TowTrackLegendEntry(
+            color: Colors.green,
+            label: 'Green · Safe activity',
+            value: '1–4',
+          ),
+          TowTrackLegendEntry(
+            color: Colors.orange,
+            label: 'Yellow · Caution activity',
+            value: '5–9',
+          ),
+          TowTrackLegendEntry(
+            color: Colors.red,
+            label: 'Red · High activity',
+            value: '10+',
+          ),
+        ],
       ),
+      isScrollControlled: true,
     );
-  }
-}
+  }}
