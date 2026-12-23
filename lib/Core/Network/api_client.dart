@@ -266,6 +266,9 @@ class ApiClient {
             errorMsg = errors.toString();
           }
         }
+        if (errorMsg == null && decoded["message"] != null) {
+          errorMsg = decoded["message"].toString();
+        }
       }
 
       if (statusCode >= 200 && statusCode < 300) {
