@@ -1262,6 +1262,7 @@ class HomeController extends GetxController {
                             await refreshZones();
                           },
                           title: "Update",
+                          width: double.infinity,
                           height: 48.h,
                           cornerRadius: 14.r,
                           btnColor: AppColors.primary,
@@ -1277,6 +1278,7 @@ class HomeController extends GetxController {
                             await refreshZones();
                           },
                           title: "Delete",
+                          width: double.infinity,
                           height: 48.h,
                           cornerRadius: 14.r,
                           btnColor: AppColors.redColor,
@@ -1293,6 +1295,7 @@ class HomeController extends GetxController {
                       await refreshZones();
                     },
                     title: "Save Spot",
+                    width: double.infinity,
                     height: 50.h,
                     cornerRadius: 15.r,
                     btnColor: AppColors.primary,
