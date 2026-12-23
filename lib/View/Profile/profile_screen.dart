@@ -141,7 +141,7 @@ class ProfileScreen extends GetView<ProfileController> {
                                 "New Whiz",
                             style: TextStyle(
                               color: const Color(0xFF102C3E),
-                              fontSize: 14.sp,
+                              fontSize: 13.sp,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
@@ -149,7 +149,7 @@ class ProfileScreen extends GetView<ProfileController> {
                             "${Strings.youHaveHelpedVerify} ${int.parse(controller.currentUser.value.totalVerifiedCount ?? "0") > 0 ? controller.currentUser.value.totalVerifiedCount : 0} ${Strings.communityAlerts}",
                             style: TextStyle(
                               color: AppColors.hintColor,
-                              fontSize: 11.sp,
+                              fontSize: 10.sp,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -168,7 +168,7 @@ class ProfileScreen extends GetView<ProfileController> {
                         "${Strings.level} ${(controller.currentUser.value.verifiedLevel ?? "New Whiz").levelVerificationCount}",
                         style: TextStyle(
                           color: const Color(0xFF8A5A00),
-                          fontSize: 11.sp,
+                          fontSize: 13.sp,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
