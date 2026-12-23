@@ -12,8 +12,10 @@ import '../../../Core/Utils/app_colors.dart';
 import '../../Common/heat_zone_class.dart';
 
 class HomeScreen extends GetView<HomeController> {
-  HomeScreen({super.key});
+  HomeScreen({super.key, this.onReportTow});
+
   final HomeTabController homeTabController = Get.put(HomeTabController());
+  final VoidCallback? onReportTow;
 
   @override
   Widget build(BuildContext context) {
@@ -55,79 +57,117 @@ class HomeScreen extends GetView<HomeController> {
         );
       }
 
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      return Stack(
+        fit: StackFit.expand,
         children: [
-          SizedBox(height: 10.h),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 7.h),
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(18.r),
-                border: Border.all(color: const Color(0xFFE7EEEE)),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Color(0x140C5157),
-                    blurRadius: 16,
-                    offset: Offset(0, 6),
-                  ),
-                ],
-              ),
-              child: TabBar(
-                indicator: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(14.r),
-                ),
-                indicatorAnimation: TabIndicatorAnimation.elastic,
-                labelColor: Colors.white,
-                unselectedLabelColor: Colors.black,
-                indicatorPadding: EdgeInsets.zero,
-                labelPadding: EdgeInsets.zero,
-                padding: EdgeInsets.zero,
-                controller: homeTabController.tabController,
-                indicatorSize: TabBarIndicatorSize.tab,
-                dividerColor: Colors.transparent,
-                indicatorColor: Colors.transparent,
-                tabs: [
-                  Tab(
-                    child: Text(
-                      Strings.liveCommunityAlerts,
-                      style: TextStyle(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w700,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  Tab(
-                    child: Text(
-                      Strings.observedTowingPatterns,
-                      style: TextStyle(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w700,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+          TabBarView(
+            physics: const NeverScrollableScrollPhysics(),
+            controller: homeTabController.tabController,
+            children: const [
+              HeatmapWidget(),
+              ObservedMapWidget(),
+            ],
           ),
-          SizedBox(height: 6.h),
-          Expanded(
-            child: TabBarView(
-              physics: const NeverScrollableScrollPhysics(),
-              controller: homeTabController.tabController,
-              children: const [
-                HeatmapWidget(),
-                ObservedMapWidget(),
-              ],
-            ),
+          Positioned(
+            top: 10.h,
+            left: 16.w,
+            right: 16.w,
+            child: _buildMapSelection(),
           ),
+          if (onReportTow != null)
+            Positioned(
+              top: 70.h,
+              left: 0,
+              right: 0,
+              child: Center(child: _buildReportTowButton()),
+            ),
         ],
       );
     });
+  }
+
+  Widget _buildMapSelection() {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 7.h),
+      decoration: BoxDecoration(
+        color: AppColors.white.withValues(alpha: 0.97),
+        borderRadius: BorderRadius.circular(28.r),
+        border: Border.all(color: const Color(0xFFD8E3E2)),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x220C5157),
+            blurRadius: 12,
+            offset: Offset(0, 4),
+          ),
+        ],
+      ),
+      child: TabBar(
+        indicator: BoxDecoration(
+          color: AppColors.primary,
+          borderRadius: BorderRadius.circular(22.r),
+        ),
+        indicatorAnimation: TabIndicatorAnimation.elastic,
+        labelColor: Colors.white,
+        unselectedLabelColor: Colors.black,
+        indicatorPadding: EdgeInsets.zero,
+        labelPadding: EdgeInsets.zero,
+        padding: EdgeInsets.zero,
+        controller: homeTabController.tabController,
+        indicatorSize: TabBarIndicatorSize.tab,
+        dividerColor: Colors.transparent,
+        indicatorColor: Colors.transparent,
+        tabs: [
+          Tab(
+            child: Text(
+              Strings.liveCommunityAlerts,
+              style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700),
+              textAlign: TextAlign.center,
+            ),
+          ),
+          Tab(
+            child: Text(
+              Strings.observedTowingPatterns,
+              style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700),
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildReportTowButton() {
+    return Material(
+      color: AppColors.primary,
+      elevation: 8,
+      shadowColor: const Color(0x550C5157),
+      borderRadius: BorderRadius.circular(24.r),
+      child: InkWell(
+        onTap: onReportTow,
+        borderRadius: BorderRadius.circular(24.r),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 11.h),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.local_shipping_outlined,
+                color: AppColors.white,
+                size: 21.sp,
+              ),
+              SizedBox(width: 8.w),
+              Text(
+                Strings.reportTow,
+                style: TextStyle(
+                  color: AppColors.white,
+                  fontSize: 15.sp,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
