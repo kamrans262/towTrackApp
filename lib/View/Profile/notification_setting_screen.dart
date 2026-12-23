@@ -13,82 +13,80 @@ class NotificationSettingScreen extends GetView<ProfileController> {
   @override
   Widget build(BuildContext context) {
     return BaseScaffold(
-      appBar: commonAppBar,
-      // appBar: AppBar(
-      //   iconTheme: IconThemeData(color: AppColors.primary),
-      //   backgroundColor: AppColors.scaffoldBgColor,
-      //   surfaceTintColor: AppColors.scaffoldBgColor,
-      //   title: Image.asset(ImgPath.appLogo, width: context.width * 0.5),
-      // ),
+      appBar: profileSectionAppBar("Notification Settings"),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+        padding: EdgeInsets.only(top: 8.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.start,
-              spacing: 20.w,
-              children: [
-                Text(
-                  AppHeadings.notificationSetting,
-                  style: Get.textTheme.headlineLarge,
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
+              decoration: BoxDecoration(
+                color: const Color(0xFFE9FAF8),
+                borderRadius: BorderRadius.circular(16.r),
+                border: Border(
+                  left: BorderSide(color: AppColors.primary, width: 4.w),
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      Strings.availabilityOfNotification,
-                      style: Get.textTheme.titleLarge,
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 44.w,
+                    height: 44.w,
+                    decoration: BoxDecoration(
+                      color: AppColors.white.withValues(alpha: 0.82),
+                      shape: BoxShape.circle,
                     ),
-                    Obx(() {
-                      return Switch(
-                        padding: EdgeInsets.zero,
-                        activeTrackColor: AppColors.primary,
-                        inactiveThumbColor: AppColors.greyColor,
-                        inactiveTrackColor: AppColors.greyColor.withValues(
-                          alpha: 0.4,
+                    alignment: Alignment.center,
+                    child: Icon(
+                      Icons.notifications_none_rounded,
+                      color: AppColors.primary,
+                      size: 25.sp,
+                    ),
+                  ),
+                  SizedBox(width: 12.w),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          AppHeadings.notificationSetting,
+                          style: TextStyle(
+                            color: const Color(0xFF102C3E),
+                            fontSize: 15.sp,
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
-                        value: controller.isNotificationEnabled.value,
-                        onChanged: (val) {
-                          controller.toggleNotify(value: val);
-                        },
-                      );
-                    }),
-                  ],
-                ),
-                // Text("Choose tone", style: Get.textTheme.titleMedium),
-                // Container(
-                //   width: context.width,
-                //   padding: EdgeInsets.symmetric(
-                //     horizontal: 12.w,
-                //     vertical: 14.h,
-                //   ),
-                //   decoration: BoxDecoration(
-                //     borderRadius: BorderRadius.circular(10.r),
-                //     color: Colors.white,
-                //     boxShadow: [
-                //       BoxShadow(
-                //         color: Colors.black12,
-                //         blurRadius: 4,
-                //         offset: Offset(0, 2),
-                //       ),
-                //     ],
-                //   ),
-                //   child: Text(
-                //     "------------------",
-                //     style: Get.textTheme.titleMedium,
-                //   ),
-                // ),
-              ],
+                        4.verticalSpace,
+                        Text(
+                          Strings.availabilityOfNotification,
+                          style: TextStyle(
+                            color: const Color(0xFF536873),
+                            fontSize: 11.sp,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Obx(
+                    () => Switch(
+                      padding: EdgeInsets.zero,
+                      activeColor: AppColors.white,
+                      activeTrackColor: AppColors.primary,
+                      inactiveThumbColor: AppColors.greyColor,
+                      inactiveTrackColor:
+                          AppColors.greyColor.withValues(alpha: 0.35),
+                      value: controller.isNotificationEnabled.value,
+                      onChanged: (value) {
+                        controller.toggleNotify(value: value);
+                      },
+                    ),
+                  ),
+                ],
+              ),
             ),
-            // AppButton(
-            //   onPressed: () {
-            //     // controller.saveSettings();
-            //   },
-            //   title: ActionText.save,
-            // ),
           ],
         ),
       ),
