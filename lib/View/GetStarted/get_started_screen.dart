@@ -133,16 +133,21 @@ class _TowTruckAnimationState extends State<_TowTruckAnimation>
     final imageWidth = screenWidth * _scale;
     final imageHeight = imageWidth / _aspectRatio;
 
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 18.h),
-      child: OverflowBox(
-        minWidth: screenWidth,
-        maxWidth: screenWidth,
-        alignment: Alignment.center,
-        child: SizedBox(
-          width: screenWidth,
-          height: imageHeight,
-          child: AnimatedBuilder(
+    return SizedBox(
+      width: double.infinity,
+      height: imageHeight + 36.h,
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 18.h),
+        child: OverflowBox(
+          minWidth: screenWidth,
+          maxWidth: screenWidth,
+          minHeight: imageHeight,
+          maxHeight: imageHeight,
+          alignment: Alignment.center,
+          child: SizedBox(
+            width: screenWidth,
+            height: imageHeight,
+            child: AnimatedBuilder(
             animation: _controller,
             builder: (context, child) {
               final elapsed = _controller.value * _totalDuration;
@@ -187,6 +192,7 @@ class _TowTruckAnimationState extends State<_TowTruckAnimation>
                 ),
               );
             },
+            ),
           ),
         ),
       ),
