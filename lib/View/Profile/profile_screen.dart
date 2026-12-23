@@ -101,34 +101,54 @@ class ProfileScreen extends GetView<ProfileController> {
                 ),
               10.verticalSpace,
               Container(
-                padding: EdgeInsets.all(12.w),
+                padding: EdgeInsets.symmetric(
+                  horizontal: 12.w,
+                  vertical: 11.h,
+                ),
                 decoration: BoxDecoration(
-                  color: AppColors.lightYellowColor,
-                  borderRadius: BorderRadius.circular(10.r),
+                  color: const Color(0xFFE9FAF8),
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border(
+                    left: BorderSide(color: AppColors.primary, width: 4.w),
+                  ),
                 ),
                 child: Row(
-                  spacing: 10.w,
                   children: [
-                    Image.asset(
-                      ImgPath.badgeIcon,
-                      height: 30.w,
-                      width: 30.w,
-                      color: AppColors.yellowColor,
+                    Container(
+                      width: 38.w,
+                      height: 38.w,
+                      decoration: BoxDecoration(
+                        color: AppColors.white.withValues(alpha: 0.78),
+                        shape: BoxShape.circle,
+                      ),
+                      alignment: Alignment.center,
+                      child: Image.asset(
+                        ImgPath.badgeIcon,
+                        height: 23.w,
+                        width: 23.w,
+                        color: AppColors.primary,
+                      ),
                     ),
+                    SizedBox(width: 11.w),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        // spacing: 5.w,
                         children: [
                           Text(
                             controller.currentUser.value.verifiedLevel ??
                                 "New Whiz",
-                            style: Get.textTheme.titleMedium,
+                            style: TextStyle(
+                              color: const Color(0xFF102C3E),
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w800,
+                            ),
                           ),
+                          SizedBox(height: 3.h),
                           Text(
                             "${Strings.youHaveHelpedVerify} ${int.parse(controller.currentUser.value.totalVerifiedCount ?? "0") > 0 ? controller.currentUser.value.totalVerifiedCount : 0} ${Strings.communityAlerts}",
-                            style: Get.textTheme.bodySmall?.copyWith(
+                            style: TextStyle(
                               color: AppColors.hintColor,
+                              fontSize: 11.sp,
                             ),
                           ),
                         ],
@@ -137,22 +157,25 @@ class ProfileScreen extends GetView<ProfileController> {
                     Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: 10.w,
-                        vertical: 4.h,
+                        vertical: 6.h,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.yellowColor,
-                        borderRadius: BorderRadius.circular(20.r),
+                        color: AppColors.white,
+                        borderRadius: BorderRadius.circular(18.r),
                       ),
                       child: Text(
                         "${Strings.level} ${(controller.currentUser.value.verifiedLevel ?? "New Whiz").levelVerificationCount}",
-                        style: Get.textTheme.labelLarge,
+                        style: TextStyle(
+                          color: AppColors.primary,
+                          fontSize: 11.sp,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
               10.verticalSpace,
-              EarningProgressCard(),
               10.verticalSpace,
               _menuTile(
                 ImgPath.myVehicleIcon,
