@@ -206,21 +206,26 @@ class _AuthVerticalLinePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final x = size.width / 2;
-    final trackPaint = Paint()
-      ..color = AppColors.primary.withValues(alpha: 0.12)
-      ..strokeWidth = size.width
-      ..strokeCap = StrokeCap.round;
-    canvas.drawLine(Offset(x, 0), Offset(x, size.height), trackPaint);
-
     final reveal = Curves.easeInOut.transform(progress);
-    final linePaint = Paint()
-      ..color = AppColors.primary
-      ..strokeWidth = size.width
+    final endY = size.height * (1 - reveal);
+    final glowPaint = Paint()
+      ..color = AppColors.primary.withValues(alpha: 0.25)
+      ..strokeWidth = size.width + 2
       ..strokeCap = StrokeCap.round
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.5);
     canvas.drawLine(
-      Offset(x, 0),
-      Offset(x, size.height * reveal),
+      Offset(x, size.height),
+      Offset(x, endY),
+      glowPaint,
+    );
+
+    final linePaint = Paint()
+      ..color = AppColors.primary
+      ..strokeWidth = size.width
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(
+      Offset(x, size.height),
+      Offset(x, endY),
       linePaint,
     );
   }
