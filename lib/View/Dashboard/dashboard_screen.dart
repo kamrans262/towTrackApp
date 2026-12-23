@@ -29,15 +29,15 @@ class DashboardScreen extends GetView<DashboardController> {
       },
       child: Obx(
         () => BaseScaffold(
-          // appBar: commonAppBar,
+          appBar: _buildDashboardHeader(controller.currentIndex.value),
           body:
               controller.isDashboardLoading.value
                   ? Center(child: CircularProgressIndicator())
-                  // : IndexedStack(
-                  //   index: controller.currentIndex.value,
-                  //   children: controller.pages,
-                  // ),
                   : controller.pages[controller.currentIndex.value],
+          bodyPadding:
+              controller.currentIndex.value == 0
+                  ? EdgeInsets.zero
+                  : EdgeInsets.all(16.w),
           floatingActionButton:
               controller.isDashboardLoading.value
                   ? null
@@ -73,92 +73,125 @@ class DashboardScreen extends GetView<DashboardController> {
     );
   }
 
+  PreferredSizeWidget _buildDashboardHeader(int selectedIndex) {
+    const titles = [
+      AppHeadings.towingHotZonesMap,
+      AppHeadings.communityAlerts,
+      AppHeadings.signExplanation,
+      'Who Towed My Car?',
+      AppHeadings.profile,
+    ];
+
+    return AppBar(
+      automaticallyImplyLeading: false,
+      titleSpacing: 20.w,
+      toolbarHeight: 58.h,
+      backgroundColor: AppColors.white,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      title: Text(
+        titles[selectedIndex],
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: Get.textTheme.titleLarge?.copyWith(
+          color: AppColors.black,
+          fontSize: 21.sp,
+          fontWeight: FontWeight.w700,
+          letterSpacing: -0.2,
+        ),
+      ),
+      bottom: PreferredSize(
+        preferredSize: Size.fromHeight(1.h),
+        child: Container(
+          height: 1.h,
+          color: const Color(0xFFE8EEEE),
+        ),
+      ),
+    );
+  }
+
   Widget _buildBottomNavigationBar(DashboardController controller) {
     final selectedIndex = controller.currentIndex.value;
 
     return Container(
-      color: AppColors.white,
-      padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 6.h),
+      decoration: const BoxDecoration(
+        color: AppColors.white,
+        border: Border(
+          top: BorderSide(color: Color(0xFFE8EEEE), width: 1),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Color(0x160C5157),
+            blurRadius: 14,
+            offset: Offset(0, -3),
+          ),
+        ],
+      ),
       child: SafeArea(
         top: false,
-        child: Container(
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(22.r),
-            border: Border.all(color: const Color(0xFFE8EEEE)),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x1A102C3E),
-                blurRadius: 18,
-                offset: Offset(0, -4),
+        child: BottomNavigationBar(
+          currentIndex: selectedIndex,
+          onTap: controller.changeTab,
+          type: BottomNavigationBarType.fixed,
+          elevation: 0,
+          selectedItemColor: AppColors.primary,
+          unselectedItemColor: AppColors.greyColor,
+          backgroundColor: AppColors.white,
+          selectedFontSize: 11.sp,
+          unselectedFontSize: 11.sp,
+          selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w700),
+          unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500),
+          items: [
+            BottomNavigationBarItem(
+              icon: _navigationIcon(
+                asset: selectedIndex == 0
+                    ? ImgPath.filledHomeIcon
+                    : ImgPath.homeIcon,
+                selected: selectedIndex == 0,
               ),
-            ],
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: BottomNavigationBar(
-            currentIndex: selectedIndex,
-            onTap: controller.changeTab,
-            type: BottomNavigationBarType.fixed,
-            elevation: 0,
-            selectedItemColor: AppColors.primary,
-            unselectedItemColor: AppColors.greyColor,
-            backgroundColor: Colors.transparent,
-            selectedFontSize: 11.sp,
-            unselectedFontSize: 11.sp,
-            selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w700),
-            unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500),
-            items: [
-              BottomNavigationBarItem(
-                icon: _navigationIcon(
-                  asset: selectedIndex == 0
-                      ? ImgPath.filledHomeIcon
-                      : ImgPath.homeIcon,
-                  selected: selectedIndex == 0,
-                ),
-                label: AppHeadings.home,
+              label: AppHeadings.home,
+            ),
+            BottomNavigationBarItem(
+              icon: _navigationIcon(
+                asset: selectedIndex == 1
+                    ? ImgPath.alertIcon
+                    : ImgPath.outlinedAlertIcon,
+                selected: selectedIndex == 1,
+                color: selectedIndex == 1 ? AppColors.primary : null,
               ),
-              BottomNavigationBarItem(
-                icon: _navigationIcon(
-                  asset: selectedIndex == 1
-                      ? ImgPath.alertIcon
-                      : ImgPath.outlinedAlertIcon,
-                  selected: selectedIndex == 1,
-                  color: selectedIndex == 1 ? AppColors.primary : null,
-                ),
-                label: AppHeadings.alert,
+              label: AppHeadings.alert,
+            ),
+            BottomNavigationBarItem(
+              icon: _navigationIcon(
+                asset: selectedIndex == 2
+                    ? ImgPath.filledAiIcon
+                    : ImgPath.aiIcon,
+                selected: selectedIndex == 2,
+                color: selectedIndex == 2
+                    ? AppColors.primary
+                    : AppColors.greyColor,
               ),
-              BottomNavigationBarItem(
-                icon: _navigationIcon(
-                  asset: selectedIndex == 2
-                      ? ImgPath.filledAiIcon
-                      : ImgPath.aiIcon,
-                  selected: selectedIndex == 2,
-                  color: selectedIndex == 2
-                      ? AppColors.primary
-                      : AppColors.greyColor,
-                ),
-                label: AppHeadings.explain,
+              label: AppHeadings.explain,
+            ),
+            BottomNavigationBarItem(
+              icon: _navigationIcon(
+                asset: selectedIndex == 3
+                    ? ImgPath.filledLookupIcon
+                    : ImgPath.lookupIcon,
+                selected: selectedIndex == 3,
               ),
-              BottomNavigationBarItem(
-                icon: _navigationIcon(
-                  asset: selectedIndex == 3
-                      ? ImgPath.filledLookupIcon
-                      : ImgPath.lookupIcon,
-                  selected: selectedIndex == 3,
-                ),
-                label: AppHeadings.lookUp,
+              label: AppHeadings.lookUp,
+            ),
+            BottomNavigationBarItem(
+              icon: _navigationIcon(
+                asset: selectedIndex == 4
+                    ? ImgPath.filledProfileIcon
+                    : ImgPath.profileIcon,
+                selected: selectedIndex == 4,
               ),
-              BottomNavigationBarItem(
-                icon: _navigationIcon(
-                  asset: selectedIndex == 4
-                      ? ImgPath.filledProfileIcon
-                      : ImgPath.profileIcon,
-                  selected: selectedIndex == 4,
-                ),
-                label: AppHeadings.profile,
-              ),
-            ],
-          ),
+              label: AppHeadings.profile,
+            ),
+          ],
         ),
       ),
     );
