@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:towtrackwhiz/Controller/Auth/login_controller.dart';
-import 'package:towtrackwhiz/Core/Common/Widgets/app_web_view.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/towtrack_auth_widgets.dart';
 import 'package:towtrackwhiz/Core/Common/validation_helper.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
+import 'package:towtrackwhiz/Core/Routes/app_route.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 
 class LoginScreen extends GetView<LoginController> {
@@ -52,12 +52,7 @@ class LoginScreen extends GetView<LoginController> {
           alignment: Alignment.centerRight,
           child: TextButton(
             onPressed: () {
-              Get.to(
-                () => AppWebView(
-                  fileUrl: 'https://1.dynamicdev.tech/forgot-password',
-                  barTitle: AppHeadings.forgetPassTitle,
-                ),
-              );
+              Get.toNamed(AppRoute.forgotPassword);
             },
             child: Text(AppHeadings.forgetPassBtnTitle),
           ),
