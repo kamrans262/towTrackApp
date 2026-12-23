@@ -14,9 +14,14 @@ class TowTrackAuthStyle {
 }
 
 class TowTrackAuthPage extends StatelessWidget {
-  const TowTrackAuthPage({super.key, required this.children});
+  const TowTrackAuthPage({
+    super.key,
+    required this.children,
+    this.mainAxisAlignment = MainAxisAlignment.start,
+  });
 
   final List<Widget> children;
+  final MainAxisAlignment mainAxisAlignment;
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +40,7 @@ class TowTrackAuthPage extends StatelessWidget {
                     padding: EdgeInsets.fromLTRB(24.w, 16.h, 24.w, 24.h),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
+                      mainAxisAlignment: mainAxisAlignment,
                       children: children,
                     ),
                   ),
@@ -295,9 +301,9 @@ class TowTrackAuthButton extends StatelessWidget {
   Widget build(BuildContext context) => AppButton(
     onPressed: onPressed,
     title: title,
-    height: 56.h,
+    height: 48.h,
     cornerRadius: 14.r,
-    btnColor: TowTrackAuthStyle.yellow,
+    btnColor: AppColors.primary,
     textColor: TowTrackAuthStyle.ink,
   );
 }
