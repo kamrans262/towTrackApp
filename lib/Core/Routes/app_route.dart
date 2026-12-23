@@ -8,6 +8,7 @@ class AppRoute {
   static const String otpVerification = "/otpVerification";
   static const String resetPassword = "/resetPassword";
   static const String dashboard = "/dashboard";
+  static const String notificationsScreen = "/notifications";
   static const String myVehicle = '/myVehicle';
   static const String addVehicles = '/addVehicles';
   static const String notificationSettingScreen = '/notificationSettingScreen';
