@@ -24,60 +24,76 @@ class ProfileScreen extends GetView<ProfileController> {
         return SingleChildScrollView(
           child: Column(
             children: [
-              40.verticalSpace,
-              GestureDetector(
-                onTap: () => Get.toNamed(AppRoute.accountSettingsScreen),
-                child: Container(
-                  height: 120.w,
-                  width: 120.w,
-                  decoration: BoxDecoration(
-                    color: AppColors.secondary,
-                    shape: BoxShape.circle,
-                    image:
-                        controller.currentUser.value.avatar == null
-                            ? null
-                            : DecorationImage(
-                              fit: BoxFit.fitWidth,
-                              image: NetworkImage(
-                                controller.currentUser.value.avatar!,
-                              ),
-                            ),
+              24.verticalSpace,
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 18.h),
+                decoration: BoxDecoration(
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.circular(20.r),
+                  border: Border.all(
+                    color: AppColors.lightPrimary,
+                    width: 1.2,
                   ),
-                  child:
-                      controller.currentUser.value.avatar == null
-                          ? Center(
-                            child: Icon(
-                              Icons.person,
-                              size: 100.w,
-                              color: AppColors.white,
-                            ),
-                          )
-                          : null,
                 ),
-              ),
-              10.verticalSpace,
-              Text(
-                controller.currentUser.value.name ?? "",
-                style: TextStyle(
-                  color: const Color(0xFF102C3E),
-                  fontSize: 22.sp,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              Text(
-                controller.currentUser.value.email ?? "",
-                style: TextStyle(
-                  color: const Color(0xFF536873),
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              Text(
-                "${Strings.memberSince} ${DateFormat("MMM yyyy").format(DateTime.parse(controller.currentUser.value.createdAt!))}",
-                style: TextStyle(
-                  color: AppColors.greyColor.withValues(alpha: 0.9),
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w500,
+                child: Column(
+                  children: [
+                    GestureDetector(
+                      onTap: () => Get.toNamed(AppRoute.accountSettingsScreen),
+                      child: Container(
+                        height: 120.w,
+                        width: 120.w,
+                        decoration: BoxDecoration(
+                          color: AppColors.secondary,
+                          shape: BoxShape.circle,
+                          image:
+                              controller.currentUser.value.avatar == null
+                                  ? null
+                                  : DecorationImage(
+                                    fit: BoxFit.fitWidth,
+                                    image: NetworkImage(
+                                      controller.currentUser.value.avatar!,
+                                    ),
+                                  ),
+                        ),
+                        child:
+                            controller.currentUser.value.avatar == null
+                                ? Center(
+                                  child: Icon(
+                                    Icons.person,
+                                    size: 100.w,
+                                    color: AppColors.white,
+                                  ),
+                                )
+                                : null,
+                      ),
+                    ),
+                    10.verticalSpace,
+                    Text(
+                      controller.currentUser.value.name ?? "",
+                      style: TextStyle(
+                        color: const Color(0xFF102C3E),
+                        fontSize: 22.sp,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    Text(
+                      controller.currentUser.value.email ?? "",
+                      style: TextStyle(
+                        color: const Color(0xFF536873),
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    Text(
+                      "${Strings.memberSince} ${DateFormat("MMM yyyy").format(DateTime.parse(controller.currentUser.value.createdAt!))}",
+                      style: TextStyle(
+                        color: AppColors.greyColor.withValues(alpha: 0.9),
+                        fontSize: 11.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               10.verticalSpace,
@@ -199,6 +215,7 @@ class ProfileScreen extends GetView<ProfileController> {
                 AppHeadings.payoutMethod,
                 onTap: controller.goToPayOut,
               ),
+              18.verticalSpace,
               _menuTile(
                 ImgPath.logoutIcon,
                 ActionText.logout,
