@@ -4,6 +4,9 @@ class AppRoute {
   static const String getStarted = "/getStarted";
   static const String loginScreen = "/loginScreen";
   static const String signUpScreen = "/signUpScreen";
+  static const String forgotPassword = "/forgotPassword";
+  static const String otpVerification = "/otpVerification";
+  static const String resetPassword = "/resetPassword";
   static const String dashboard = "/dashboard";
   static const String myVehicle = '/myVehicle';
   static const String addVehicles = '/addVehicles';
