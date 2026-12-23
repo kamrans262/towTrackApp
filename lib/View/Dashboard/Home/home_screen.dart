@@ -76,7 +76,7 @@ class HomeScreen extends GetView<HomeController> {
           ),
           if (onReportTow != null)
             Positioned(
-              top: 70.h,
+              bottom: 20.h,
               left: 0,
               right: 0,
               child: Center(child: _buildReportTowButton()),
