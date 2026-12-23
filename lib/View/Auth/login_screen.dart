@@ -33,7 +33,6 @@ class LoginScreen extends GetView<LoginController> {
                     textAlign: TextAlign.center,
                     style: Get.textTheme.labelLarge,
                   ),
-
                   20.verticalSpace,
                   AppHeadingTextField(
                     heading: AppHeadings.email,
@@ -49,7 +48,6 @@ class LoginScreen extends GetView<LoginController> {
                     hintText: Strings.enterEmailHere,
                     validator: (value) => ValidationHelper.validateEmail(value),
                   ),
-
                   Obx(() {
                     return AppHeadingTextField(
                       heading: AppHeadings.password,
@@ -84,7 +82,7 @@ class LoginScreen extends GetView<LoginController> {
                         Get.to(
                           () => AppWebView(
                             fileUrl:
-                                "https://towtrack.devdioxide.com/forgot-password",
+                                "https://towtrackwhiz.com/forgot-password",
                             barTitle: AppHeadings.forgetPassTitle,
                           ),
                         );
@@ -92,7 +90,6 @@ class LoginScreen extends GetView<LoginController> {
                       child: Text(AppHeadings.forgetPassBtnTitle),
                     ),
                   ),
-                  // SizedBox(height: context.width * 0.1),
                   AppButton(
                     onPressed: controller.login,
                     title: ActionText.signIn,
@@ -121,12 +118,6 @@ class LoginScreen extends GetView<LoginController> {
                             spacing: 10.w,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              // Text(
-                              //   Strings.continueWith,
-                              //   style: context.textTheme.titleMedium?.copyWith(
-                              //     color: AppColors.primary,
-                              //   ),
-                              // ),
                               Image.asset(
                                 ImgPath.googleIcon,
                                 height: context.height * 0.03,
@@ -135,7 +126,6 @@ class LoginScreen extends GetView<LoginController> {
                           ),
                         ),
                       ),
-
                       if (GetPlatform.isIOS)
                         Expanded(
                           child: OutlinedButton(
@@ -144,11 +134,6 @@ class LoginScreen extends GetView<LoginController> {
                               spacing: 10.w,
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                // Text(
-                                //   Strings.continueWith,
-                                //   style: context.textTheme.titleMedium
-                                //       ?.copyWith(color: AppColors.primary),
-                                // ),
                                 Image.asset(
                                   ImgPath.appleIcon,
                                   height: context.height * 0.03,
@@ -182,37 +167,6 @@ class LoginScreen extends GetView<LoginController> {
             ),
           ),
         ),
-        // floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-        // floatingActionButton: SafeArea(
-        //   child: Padding(
-        //     padding: EdgeInsets.all(16.w),
-        //     child: Column(
-        //       mainAxisSize: MainAxisSize.min,
-        //       spacing: 10.w,
-        //       children: [
-        //         AppButton(onPressed: controller.login, title: ActionText.login),
-        //         Row(
-        //           mainAxisAlignment: MainAxisAlignment.center,
-        //           children: [
-        //             Text(
-        //               "Don’t have an account? ",
-        //               style: Get.textTheme.bodyMedium,
-        //             ),
-        //             GestureDetector(
-        //               onTap: controller.signUp,
-        //               child: Text(
-        //                 ActionText.singUp,
-        //                 style: Get.textTheme.titleMedium?.copyWith(
-        //                   color: AppColors.primary,
-        //                 ),
-        //               ),
-        //             ),
-        //           ],
-        //         ),
-        //       ],
-        //     ),
-        //   ),
-        // ),
       ),
     );
   }
