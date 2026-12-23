@@ -80,7 +80,7 @@ class ProfileScreen extends GetView<ProfileController> {
                   ),
                 ),
                 Text(
-                  "\${Strings.memberSince} \${DateFormat("MMM yyyy").format(DateTime.parse(controller.currentUser.value.createdAt!))}",
+                  "${Strings.memberSince} ${DateFormat("MMM yyyy").format(DateTime.parse(controller.currentUser.value.createdAt!))}",
                   style: TextStyle(
                     color: AppColors.white.withValues(alpha: 0.7),
                     fontSize: 11.sp,
@@ -108,7 +108,7 @@ class ProfileScreen extends GetView<ProfileController> {
                               icon: ImgPath.alertIcon,
                               title: Strings.alertsReported,
                               value:
-                                  "\${controller.analyticsResModel.value.totalAlerts}",
+                                  "${controller.analyticsResModel.value.totalAlerts}",
                               bgColor: AppColors.lightPrimary,
                               onTap: controller.getMyAlertList,
                             ),
@@ -116,14 +116,14 @@ class ProfileScreen extends GetView<ProfileController> {
                               icon: ImgPath.verifyBadge,
                               title: Strings.verified,
                               value:
-                                  "\${controller.analyticsResModel.value.verifiedAlerts}",
+                                  "${controller.analyticsResModel.value.verifiedAlerts}",
                               bgColor: AppColors.lightPrimary,
                             ),
                             SelectionCard(
                               icon: ImgPath.myVehicleIcon,
                               title: Strings.carsRegistered,
                               value:
-                                  "\${controller.analyticsResModel.value.totalVehicles}",
+                                  "${controller.analyticsResModel.value.totalVehicles}",
                               bgColor: AppColors.lightPrimary,
                             ),
                           ],
@@ -164,7 +164,7 @@ class ProfileScreen extends GetView<ProfileController> {
                                     ),
                                   ),
                                   Text(
-                                    "\${Strings.youHaveHelpedVerify} \${int.parse(controller.currentUser.value.totalVerifiedCount ?? "0") > 0 ? controller.currentUser.value.totalVerifiedCount : 0} \${Strings.communityAlerts}",
+                                    "${Strings.youHaveHelpedVerify} ${int.parse(controller.currentUser.value.totalVerifiedCount ?? "0") > 0 ? controller.currentUser.value.totalVerifiedCount : 0} ${Strings.communityAlerts}",
                                     style: TextStyle(
                                       color: AppColors.hintColor,
                                       fontSize: 10.sp,
@@ -183,7 +183,7 @@ class ProfileScreen extends GetView<ProfileController> {
                                 borderRadius: BorderRadius.circular(20.r),
                               ),
                               child: Text(
-                                "\${Strings.level} \${(controller.currentUser.value.verifiedLevel ?? "New Whiz").levelVerificationCount}",
+                                "${Strings.level} ${(controller.currentUser.value.verifiedLevel ?? "New Whiz").levelVerificationCount}",
                                 style: TextStyle(
                                   color: const Color(0xFF8A5A00),
                                   fontSize: 13.sp,
