@@ -29,7 +29,10 @@ class DashboardScreen extends GetView<DashboardController> {
       },
       child: Obx(
         () => BaseScaffold(
-          appBar: _buildDashboardHeader(controller.currentIndex.value),
+          appBar:
+              controller.currentIndex.value == 4
+                  ? null
+                  : _buildDashboardHeader(controller.currentIndex.value),
           body:
               controller.isDashboardLoading.value
                   ? Center(child: CircularProgressIndicator())
@@ -85,8 +88,8 @@ class DashboardScreen extends GetView<DashboardController> {
     return AppBar(
       automaticallyImplyLeading: false,
       titleSpacing: 20.w,
-      toolbarHeight: 58.h,
-      backgroundColor: AppColors.white,
+      toolbarHeight: 54.h,
+      backgroundColor: AppColors.scaffoldBgColor,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       title: Text(
@@ -95,7 +98,7 @@ class DashboardScreen extends GetView<DashboardController> {
         overflow: TextOverflow.ellipsis,
         style: Get.textTheme.titleLarge?.copyWith(
           color: AppColors.black,
-          fontSize: 21.sp,
+          fontSize: 18.sp,
           fontWeight: FontWeight.w700,
           letterSpacing: -0.2,
         ),
@@ -115,7 +118,7 @@ class DashboardScreen extends GetView<DashboardController> {
 
     return Container(
       decoration: const BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.scaffoldBgColor,
         border: Border(
           top: BorderSide(color: Color(0xFFE8EEEE), width: 1),
         ),
