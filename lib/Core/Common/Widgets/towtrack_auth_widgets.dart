@@ -124,6 +124,15 @@ class _TowTrackAuthHeaderState extends State<TowTrackAuthHeader>
   @override
   Widget build(BuildContext context) {
     final lines = widget.title.split('\n');
+    final headingStyle = TextStyle(
+      fontSize: 27.sp,
+      height: 1.12,
+      letterSpacing: -0.8,
+      fontWeight: FontWeight.w800,
+      color: TowTrackAuthStyle.ink,
+    );
+    final heading = lines.first;
+    final whizStart = heading.indexOf('Whiz');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -156,16 +165,25 @@ class _TowTrackAuthHeaderState extends State<TowTrackAuthHeader>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    lines.first,
-                    style: TextStyle(
-                      fontSize: 27.sp,
-                      height: 1.12,
-                      letterSpacing: -0.8,
-                      fontWeight: FontWeight.w800,
-                      color: TowTrackAuthStyle.ink,
-                    ),
-                  ),
+                  whizStart < 0
+                      ? Text(heading, style: headingStyle)
+                      : Text.rich(
+                          TextSpan(
+                            style: headingStyle,
+                            children: [
+                              TextSpan(text: heading.substring(0, whizStart)),
+                              TextSpan(
+                                text: 'Whiz',
+                                style: headingStyle.copyWith(
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                              TextSpan(
+                                text: heading.substring(whizStart + 4),
+                              ),
+                            ],
+                          ),
+                        ),
                   if (lines.length > 1) ...[
                     SizedBox(height: 8.h),
                     Text(
