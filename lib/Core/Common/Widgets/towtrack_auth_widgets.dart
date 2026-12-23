@@ -1,0 +1,406 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:towtrackwhiz/Core/Common/Widgets/app_button.dart';
+import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
+import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
+
+/// Reusable pieces of the TowTrackWhiz light authentication design.
+class TowTrackAuthStyle {
+  static const Color ink = Color(0xFF102C3E);
+  static const Color yellow = Color(0xFFFFD928);
+  static const Color aqua = Color(0xFFE9FAF8);
+  static const Color page = Color(0xFFFFFEFC);
+}
+
+class TowTrackAuthPage extends StatelessWidget {
+  const TowTrackAuthPage({super.key, required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: TowTrackAuthStyle.page,
+      body: SafeArea(
+        child: Stack(
+          children: [
+            const Positioned.fill(child: IgnorePointer(child: _AuthBackdrop())),
+            LayoutBuilder(
+              builder: (context, constraints) => SingleChildScrollView(
+                keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(24.w, 16.h, 24.w, 24.h),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: children,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AuthBackdrop extends StatelessWidget {
+  const _AuthBackdrop();
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(painter: _AuthBackdropPainter());
+  }
+}
+
+class _AuthBackdropPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final arc = Paint()
+      ..color = AppColors.primary.withValues(alpha: 0.72)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 44;
+    canvas.drawCircle(Offset(size.width + 12, -35), 91, arc);
+
+    final aqua = Paint()..color = TowTrackAuthStyle.aqua;
+    final path = Path()
+      ..moveTo(0, size.height * 0.48)
+      ..quadraticBezierTo(
+        size.width * 0.52,
+        size.height * 0.35,
+        size.width,
+        size.height * 0.34,
+      )
+      ..lineTo(size.width, size.height * 0.81)
+      ..quadraticBezierTo(
+        size.width * 0.56,
+        size.height * 0.73,
+        0,
+        size.height * 0.79,
+      )
+      ..close();
+    canvas.drawPath(path, aqua);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class TowTrackAuthHeader extends StatelessWidget {
+  const TowTrackAuthHeader({super.key, required this.title});
+
+  /// Existing app heading: the line after the newline is the subtitle.
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final lines = title.split('\n');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Center(
+          child: Image.asset(
+            ImgPath.appLogo,
+            height: 78.h,
+            fit: BoxFit.contain,
+            semanticLabel: AppInfo.appTitle,
+          ),
+        ),
+        SizedBox(height: 32.h),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 3.w,
+              height: 89.h,
+              margin: EdgeInsets.only(right: 14.w, top: 3.h),
+              decoration: BoxDecoration(
+                color: AppColors.primary,
+                borderRadius: BorderRadius.circular(3.r),
+              ),
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    lines.first,
+                    style: TextStyle(
+                      fontSize: 27.sp,
+                      height: 1.12,
+                      letterSpacing: -0.8,
+                      fontWeight: FontWeight.w800,
+                      color: TowTrackAuthStyle.ink,
+                    ),
+                  ),
+                  if (lines.length > 1) ...[
+                    SizedBox(height: 8.h),
+                    Text(
+                      lines.skip(1).join(' '),
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        height: 1.35,
+                        color: TowTrackAuthStyle.ink,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+        SizedBox(height: 11.h),
+        Row(
+          children: [
+            Container(
+              width: 8.w,
+              height: 8.w,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.primary,
+              ),
+            ),
+            Container(width: 48.w, height: 1, color: AppColors.lightGreyColor),
+            Container(
+              width: 8.w,
+              height: 8.w,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: TowTrackAuthStyle.yellow,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class TowTrackAuthField extends StatelessWidget {
+  const TowTrackAuthField({
+    super.key,
+    required this.heading,
+    required this.hintText,
+    required this.controller,
+    this.validator,
+    this.obscureText = false,
+    this.onVisibilityPressed,
+    this.keyboardType,
+    this.textInputAction,
+    this.autofillHints,
+  });
+
+  final String heading;
+  final String hintText;
+  final TextEditingController controller;
+  final FormFieldValidator<String>? validator;
+  final bool obscureText;
+  final VoidCallback? onVisibilityPressed;
+  final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
+  final Iterable<String>? autofillHints;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: const Color(0xFFE4ECEB)),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x140C5157),
+            blurRadius: 14,
+            offset: Offset(0, 5),
+          ),
+        ],
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Container(
+            width: 3.w,
+            height: 36.h,
+            margin: EdgeInsets.only(left: 15.w, right: 15.w),
+            decoration: BoxDecoration(
+              color: AppColors.primary,
+              borderRadius: BorderRadius.circular(2.r),
+            ),
+          ),
+          Expanded(
+            child: TextFormField(
+              controller: controller,
+              validator: validator,
+              obscureText: obscureText,
+              keyboardType: keyboardType,
+              textInputAction: textInputAction ?? TextInputAction.next,
+              autofillHints: autofillHints,
+              cursorColor: AppColors.primary,
+              style: TextStyle(fontSize: 15.sp, color: TowTrackAuthStyle.ink),
+              decoration: InputDecoration(
+                isDense: true,
+                filled: false,
+                contentPadding: EdgeInsets.symmetric(vertical: 10.h),
+                labelText: heading,
+                floatingLabelBehavior: FloatingLabelBehavior.always,
+                labelStyle: TextStyle(
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w700,
+                  color: TowTrackAuthStyle.ink,
+                ),
+                hintText: hintText,
+                hintStyle: TextStyle(fontSize: 14.sp, color: AppColors.hintColor),
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                errorBorder: InputBorder.none,
+                focusedErrorBorder: InputBorder.none,
+              ),
+            ),
+          ),
+          if (onVisibilityPressed != null)
+            IconButton(
+              onPressed: onVisibilityPressed,
+              icon: Icon(
+                obscureText ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                color: TowTrackAuthStyle.ink,
+                size: 20.sp,
+              ),
+              tooltip: obscureText ? 'Show password' : 'Hide password',
+            )
+          else
+            SizedBox(width: 16.w),
+        ],
+      ),
+    );
+  }
+}
+
+class TowTrackAuthButton extends StatelessWidget {
+  const TowTrackAuthButton({super.key, required this.title, required this.onPressed});
+
+  final String title;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => AppButton(
+    onPressed: onPressed,
+    title: title,
+    height: 56.h,
+    cornerRadius: 14.r,
+    btnColor: TowTrackAuthStyle.yellow,
+    textColor: TowTrackAuthStyle.ink,
+  );
+}
+
+class TowTrackSocialButtons extends StatelessWidget {
+  const TowTrackSocialButtons({
+    super.key,
+    required this.onGoogle,
+    required this.onApple,
+  });
+
+  final VoidCallback onGoogle;
+  final VoidCallback onApple;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: _SocialButton(
+            iconPath: ImgPath.googleIcon,
+            label: 'Google',
+            onPressed: onGoogle,
+          ),
+        ),
+        if (GetPlatform.isIOS) ...[
+          SizedBox(width: 10.w),
+          Expanded(
+            child: _SocialButton(
+              iconPath: ImgPath.appleIcon,
+              label: 'Apple',
+              onPressed: onApple,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _SocialButton extends StatelessWidget {
+  const _SocialButton({
+    required this.iconPath,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final String iconPath;
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => OutlinedButton(
+    onPressed: onPressed,
+    style: OutlinedButton.styleFrom(
+      minimumSize: Size.fromHeight(48.h),
+      backgroundColor: AppColors.white,
+      foregroundColor: TowTrackAuthStyle.ink,
+      side: const BorderSide(color: Color(0xFFBBC5C8)),
+      padding: EdgeInsets.symmetric(horizontal: 8.w),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13.r)),
+    ),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Image.asset(iconPath, height: 20.w, width: 20.w, fit: BoxFit.contain),
+        SizedBox(width: 8.w),
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class TowTrackAuthSwitch extends StatelessWidget {
+  const TowTrackAuthSwitch({
+    super.key,
+    required this.prompt,
+    required this.action,
+    required this.onTap,
+  });
+
+  final String prompt;
+  final String action;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      alignment: WrapAlignment.center,
+      children: [
+        Text(prompt, style: TextStyle(fontSize: 13.sp, color: TowTrackAuthStyle.ink)),
+        TextButton(
+          onPressed: onTap,
+          style: TextButton.styleFrom(
+            padding: EdgeInsets.symmetric(horizontal: 3.w),
+            minimumSize: const Size(0, 44),
+          ),
+          child: Text(action, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700)),
+        ),
+      ],
+    ),
+  );
+}
