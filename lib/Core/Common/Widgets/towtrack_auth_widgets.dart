@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -96,15 +98,32 @@ class _AuthBackdropPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-class TowTrackAuthHeader extends StatelessWidget {
+class TowTrackAuthHeader extends StatefulWidget {
   const TowTrackAuthHeader({super.key, required this.title});
 
   /// Existing app heading: the line after the newline is the subtitle.
   final String title;
 
   @override
+  State<TowTrackAuthHeader> createState() => _TowTrackAuthHeaderState();
+}
+
+class _TowTrackAuthHeaderState extends State<TowTrackAuthHeader>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _motionController = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2200),
+  )..repeat();
+
+  @override
+  void dispose() {
+    _motionController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final lines = title.split('\n');
+    final lines = widget.title.split('\n');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -120,14 +139,32 @@ class TowTrackAuthHeader extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: 3.w,
-              height: 89.h,
-              margin: EdgeInsets.only(right: 14.w, top: 3.h),
-              decoration: BoxDecoration(
-                color: AppColors.primary,
-                borderRadius: BorderRadius.circular(3.r),
-              ),
+            AnimatedBuilder(
+              animation: _motionController,
+              builder: (context, child) {
+                final pulse =
+                    (0.55 + (0.45 *
+                        (0.5 + 0.5 *
+                            math.sin(_motionController.value * math.pi * 2))))
+                        .clamp(0.0, 1.0)
+                        .toDouble();
+                return Container(
+                  width: 3.w,
+                  height: 89.h,
+                  margin: EdgeInsets.only(right: 14.w, top: 3.h),
+                  decoration: BoxDecoration(
+                    color: AppColors.primary.withValues(alpha: pulse),
+                    borderRadius: BorderRadius.circular(3.r),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.primary.withValues(alpha: pulse * 0.25),
+                        blurRadius: 7,
+                        spreadRadius: 1,
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
             Expanded(
               child: Column(
@@ -160,29 +197,66 @@ class TowTrackAuthHeader extends StatelessWidget {
           ],
         ),
         SizedBox(height: 11.h),
-        Row(
-          children: [
-            Container(
-              width: 8.w,
-              height: 8.w,
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppColors.primary,
-              ),
+        SizedBox(
+          width: 118.w,
+          height: 16.h,
+          child: AnimatedBuilder(
+            animation: _motionController,
+            builder: (context, child) => CustomPaint(
+              painter: _AuthSignalPainter(progress: _motionController.value),
             ),
-            Container(width: 48.w, height: 1, color: AppColors.lightGreyColor),
-            Container(
-              width: 8.w,
-              height: 8.w,
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                color: TowTrackAuthStyle.yellow,
-              ),
-            ),
-          ],
+          ),
         ),
       ],
     );
+  }
+}
+
+class _AuthSignalPainter extends CustomPainter {
+  const _AuthSignalPainter({required this.progress});
+
+  final double progress;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final centerY = size.height / 2;
+    final startX = 4.0;
+    final endX = size.width - 4.0;
+    final trackPaint = Paint()
+      ..color = AppColors.primary.withValues(alpha: 0.18)
+      ..strokeWidth = 1.2
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(0, centerY, size.width, centerY, trackPaint);
+
+    final endpointPaint = Paint()
+      ..color = AppColors.primary.withValues(alpha: 0.6)
+      ..style = PaintingStyle.fill;
+    canvas.drawCircle(2, centerY, 2.4, endpointPaint);
+    canvas.drawCircle(size.width - 2, centerY, 2.4, endpointPaint);
+
+    for (var index = 0; index < 2; index++) {
+      final phase = (progress + index * 0.5) % 1.0;
+      final x = startX + ((endX - startX) * phase);
+      final glow = math.sin(phase * math.pi);
+      final trailPaint = Paint()
+        ..color = AppColors.primary.withValues(alpha: 0.42 * glow)
+        ..strokeWidth = 2.2
+        ..strokeCap = StrokeCap.round;
+      canvas.drawLine(x - 15, centerY, x, centerY, trailPaint);
+
+      final dotPaint = Paint()
+        ..color = AppColors.primary.withValues(alpha: 0.35 + (0.65 * glow));
+      canvas.drawCircle(Offset(x, centerY), 3.2, dotPaint);
+
+      final highlightPaint = Paint()
+        ..color = Colors.white.withValues(alpha: 0.7 * glow);
+      canvas.drawCircle(Offset(x - 0.8, centerY - 0.8), 1.0, highlightPaint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _AuthSignalPainter oldDelegate) {
+    return oldDelegate.progress != progress;
   }
 }
 
