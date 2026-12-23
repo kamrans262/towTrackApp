@@ -11,6 +11,7 @@ class AppButton extends StatelessWidget {
   final double? cornerRadius;
   final bool isOutlined;
   final Color? btnColor;
+  final Color? textColor;
 
   AppButton({
     super.key,
@@ -21,6 +22,7 @@ class AppButton extends StatelessWidget {
     this.cornerRadius,
     this.isOutlined = false,
     this.btnColor,
+    this.textColor,
   });
 
   final ConnectionManagerController controller = Get.find();
@@ -41,7 +43,10 @@ class AppButton extends StatelessWidget {
                           ? BorderSide(color: btnColor!)
                           : BorderSide.none,
                     ),
-                    foregroundColor: WidgetStatePropertyAll(btnColor),
+                    foregroundColor:
+                        textColor == null && btnColor == null
+                            ? null
+                            : WidgetStatePropertyAll(textColor ?? btnColor),
                     shape: WidgetStatePropertyAll(
                       RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(
@@ -55,7 +60,14 @@ class AppButton extends StatelessWidget {
                 : ElevatedButton(
                   onPressed: controller.isConnected.value ? onPressed : null,
                   style: Get.theme.elevatedButtonTheme.style?.copyWith(
-                    backgroundColor: WidgetStatePropertyAll(btnColor),
+                    backgroundColor:
+                        btnColor == null
+                            ? null
+                            : WidgetStatePropertyAll(btnColor),
+                    foregroundColor:
+                        textColor == null
+                            ? null
+                            : WidgetStatePropertyAll(textColor),
                     shape: WidgetStatePropertyAll(
                       RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(
