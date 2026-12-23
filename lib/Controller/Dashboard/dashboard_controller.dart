@@ -36,8 +36,8 @@ class DashboardController extends GetxController {
     isDashboardLoading.value = false;
   }
 
-  final pages = [
-    HomeScreen(),
+  late final List<Widget> pages = [
+    HomeScreen(onReportTow: showReportTowActivityDialog),
     AlertScreen(),
     ExplainSignScreen(),
     LookupScreen(),
