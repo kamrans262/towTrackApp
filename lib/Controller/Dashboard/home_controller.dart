@@ -694,14 +694,25 @@ class HomeController extends GetxController {
       final Set<Polygon> polygons = {};
 
       for (final pattern in towingPatternsList) {
-        if (pattern.boundary == null || pattern.boundary!.isEmpty) continue;
+        final boundary = pattern.boundary;
+        if (boundary is! List) continue;
 
-        final List<LatLng> points = pattern.boundary!.map<LatLng>((coord) =>
-            LatLng(coord[0], coord[1])).toList();
+        final points = <LatLng>[];
+        for (final coordinate in boundary) {
+          if (coordinate is! List || coordinate.length < 2) continue;
+
+          final latitude = _parseMapCoordinate(coordinate[0]);
+          final longitude = _parseMapCoordinate(coordinate[1]);
+          if (latitude == null || longitude == null) continue;
+
+          points.add(LatLng(latitude, longitude));
+        }
+
+        // A polygon needs at least three valid points. Ignore incomplete API data.
+        if (points.length < 3) continue;
 
         polygons.add(
           Polygon(
-            // polygonId: PolygonId(zip),
             polygonId: PolygonId(pattern.zipCode ?? ''),
             points: points,
             fillColor: getRiskColor(pattern.intensity),
@@ -716,6 +727,12 @@ class HomeController extends GetxController {
     } catch (e) {
       Log.d("loadObservedZones", e.toString());
     }
+  }
+
+  double? _parseMapCoordinate(dynamic value) {
+    if (value is num) return value.toDouble();
+    if (value is String) return double.tryParse(value);
+    return null;
   }
 
   Color getRiskColor(String? intensity) {
