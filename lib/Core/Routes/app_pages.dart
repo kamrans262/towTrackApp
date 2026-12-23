@@ -19,6 +19,7 @@ import 'package:towtrackwhiz/View/Onboarding/onboarding_binding.dart';
 import 'package:towtrackwhiz/View/Onboarding/onboarding_screen.dart';
 import 'package:towtrackwhiz/View/Profile/my_vehicle.dart';
 import 'package:towtrackwhiz/View/Profile/payout_screen.dart';
+import 'package:towtrackwhiz/View/Notification/notifications_screen.dart';
 
 import '../../View/Profile/account_settings_screen.dart';
 import '../../View/Profile/add_edit_vehicle_screen.dart';
@@ -65,6 +66,10 @@ class AppPages {
       binding: ResetPasswordBinding(),
     ),
 
+    GetPage(
+      name: AppRoute.notificationsScreen,
+      page: () => NotificationsScreen(),
+    ),
     GetPage(
       name: AppRoute.dashboard,
       page: () => DashboardScreen(),
