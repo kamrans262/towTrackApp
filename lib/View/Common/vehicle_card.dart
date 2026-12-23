@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
 
 import '../../Core/Constants/app_strings.dart';
 import '../../Core/Utils/app_colors.dart';
@@ -19,66 +18,122 @@ class VehicleCard extends StatelessWidget {
     required this.plate,
     required this.model,
     required this.onDelete,
-    required this.onEdit, required this.onTap,
+    required this.onEdit,
+    required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.all(15.w),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10.r),
-          color: AppColors.white,
-          boxShadow: [
-            BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2)),
-          ],
-        ),
-        child: Row(
-          spacing: 15.w,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 5.w,
-                children: [
-                  Text(name, style: Get.textTheme.titleLarge),
-                  Text(
-                    "${Strings.licensePlate}: $plate",
-                    style: Get.textTheme.bodyMedium?.copyWith(
-                      color: AppColors.greyColor,
-                    ),
-                  ),
-                  Text(
-                    "${Strings.model}: $model",
-                    style: Get.textTheme.bodyMedium?.copyWith(
-                      color: AppColors.greyColor,
-                    ),
-                  ),
-                ],
-              ),
+    return Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(16.r),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16.r),
+        child: Ink(
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 11.h),
+          decoration: BoxDecoration(
+            color: const Color(0xFFE9FAF8),
+            borderRadius: BorderRadius.circular(16.r),
+            border: Border(
+              left: BorderSide(color: AppColors.primary, width: 4.w),
             ),
-            GestureDetector(
-              onTap: onDelete,
-              child: Image.asset(
-                ImgPath.deleteIcon,
-                color: AppColors.redColor,
-                height: 20.w,
-                width: 20.w,
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 42.w,
+                height: 42.w,
+                decoration: BoxDecoration(
+                  color: AppColors.white.withValues(alpha: 0.82),
+                  shape: BoxShape.circle,
+                ),
+                alignment: Alignment.center,
+                child: Image.asset(
+                  ImgPath.myVehicleIcon,
+                  color: AppColors.primary,
+                  height: 23.w,
+                  width: 23.w,
+                ),
               ),
-            ),
-            GestureDetector(
-              onTap: onEdit,
-              child: Image.asset(
-                ImgPath.editIcon,
+              SizedBox(width: 12.w),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: const Color(0xFF102C3E),
+                        fontSize: 15.sp,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    3.verticalSpace,
+                    Text(
+                      "${Strings.licensePlate}: $plate",
+                      style: TextStyle(
+                        color: const Color(0xFF536873),
+                        fontSize: 11.sp,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Text(
+                      "${Strings.model}: $model",
+                      style: TextStyle(
+                        color: const Color(0xFF536873),
+                        fontSize: 11.sp,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              _actionButton(
+                icon: ImgPath.editIcon,
                 color: AppColors.primary,
-                height: 20.w,
-                width: 20.w,
+                onTap: onEdit,
               ),
-            ),
-          ],
+              SizedBox(width: 6.w),
+              _actionButton(
+                icon: ImgPath.deleteIcon,
+                color: AppColors.redColor,
+                onTap: onDelete,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _actionButton({
+    required String icon,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        customBorder: const CircleBorder(),
+        child: Container(
+          width: 34.w,
+          height: 34.w,
+          decoration: BoxDecoration(
+            color: AppColors.white.withValues(alpha: 0.82),
+            shape: BoxShape.circle,
+          ),
+          alignment: Alignment.center,
+          child: Image.asset(
+            icon,
+            color: color,
+            height: 17.w,
+            width: 17.w,
+          ),
         ),
       ),
     );
