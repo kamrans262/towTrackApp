@@ -47,18 +47,14 @@ class PayoutHistoryScreen extends GetView<ProfileController> {
           }
 
           return Container(
-            margin: EdgeInsets.only(bottom: 12.h),
-            padding: EdgeInsets.all(16.w),
+            margin: EdgeInsets.only(bottom: 10.h),
+            padding: EdgeInsets.all(14.w),
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12.r),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 6,
-                  offset: const Offset(0, 3),
-                ),
-              ],
+              color: const Color(0xFFE9FAF8),
+              borderRadius: BorderRadius.circular(16.r),
+              border: Border(
+                left: BorderSide(color: AppColors.primary, width: 4.w),
+              ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
