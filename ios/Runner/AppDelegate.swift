@@ -19,6 +19,15 @@ import GoogleMaps
          }
       
     GeneratedPluginRegistrant.register(with: self)
-    return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+    let didLaunch = super.application(
+      application,
+      didFinishLaunchingWithOptions: launchOptions
+    )
+
+    // Keep the native area behind Flutter's safe area consistent with the app.
+    window?.backgroundColor = UIColor.white
+    window?.rootViewController?.view.backgroundColor = UIColor.white
+
+    return didLaunch
   }
 }
