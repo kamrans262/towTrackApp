@@ -63,7 +63,7 @@ class AccountSettingsScreen extends GetView<ProfileController> {
                               : null,
                     ),
                   ),
-                  10.verticalSpace,
+                  30.verticalSpace,
                   _AccountAuthField(
                     heading: AppHeadings.email,
                     initialValue: user.email ?? '',
@@ -254,6 +254,7 @@ class _AccountAuthField extends StatelessWidget {
                 ),
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
+                disabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
                 errorBorder: InputBorder.none,
                 focusedErrorBorder: InputBorder.none,
