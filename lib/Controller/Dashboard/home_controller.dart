@@ -24,7 +24,9 @@ import 'package:towtrackwhiz/Model/phase2/ParkingSpots/req_update_parking_spot_m
 import 'package:towtrackwhiz/Model/phase2/ParkingSpots/spot_detail_model.dart';
 import 'package:towtrackwhiz/Repository/dashboard_repo.dart';
 
+import '../../Core/Common/Widgets/app_button.dart';
 import '../../Core/Common/Widgets/toasts.dart';
+import '../../Core/Common/Widgets/towtrack_overlay_widgets.dart';
 import '../../Core/Common/helper.dart';
 import '../../Core/Constants/app_strings.dart';
 import '../../Core/Utils/log_util.dart';
@@ -1080,174 +1082,154 @@ class HomeController extends GetxController {
       noteController.clear();
       isPublicSpot.value = false;
     }
+
     Get.bottomSheet(
       StatefulBuilder(
         builder: (context, setStateSheet) {
-          return Container(
-            padding: EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-            ),
+          final isEditing = spotId != null;
+
+          return TowTrackSheetShell(
+            title: isEditing ? spotLocation ?? "Parking Spot" : "Add Parking Spot",
+            subtitle: isEditing
+                ? "Update the details for this saved location"
+                : "Save a useful location for quick access",
+            icon: isEditing
+                ? Icons.edit_location_alt_outlined
+                : Icons.add_location_alt_outlined,
             child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Center(
-                  child: Container(
-                    height: 4,
-                    width: 40,
-                    margin: EdgeInsets.only(bottom: 16),
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade300,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    spotLocation == null
-                        ? Text(
-                      "Add Parking Spot",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ) : Expanded(
-                      child: Text(
-                        spotLocation,
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                    InkWell(
-                      onTap: () {
-                        Get.back();
-                      },
-                      borderRadius: BorderRadius.circular(20),
-                      child: Container(
-                        padding: EdgeInsets.all(6),
-                        decoration: BoxDecoration(
-                          color: Colors.grey.shade100,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(
-                          Icons.close,
-                          size: 20,
-                          color: Colors.black87,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                Obx(() {
-                  return ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: Icon(
-                      isPublicSpot.value
-                          ? Icons.star
-                          : Icons.star_outline,
-                      color: isPublicSpot.value
-                          ? Colors.amber
-                          : Colors.grey.shade400,
-                    ),
-                    title: Text(
-                      isPublicSpot.value
-                        ? "My favorite parking spot"
-                        : "Save as Favorite",
-                    ),
+                Obx(
+                  () => TowTrackActionTile(
+                    icon: isPublicSpot.value
+                        ? Icons.star_rounded
+                        : Icons.star_border_rounded,
+                    title: isPublicSpot.value
+                        ? "Saved as favorite"
+                        : "Save as favorite",
+                    subtitle: isPublicSpot.value
+                        ? "This location is in your favorites"
+                        : "Keep this location available for later",
                     onTap: () {
                       isPublicSpot.value = !isPublicSpot.value;
                     },
-                  );
-                }),
+                  ),
+                ),
+                SizedBox(height: 12.h),
                 TextField(
                   controller: noteController,
+                  maxLines: 3,
+                  textInputAction: TextInputAction.newline,
                   decoration: InputDecoration(
                     hintText: "Add a note (optional)",
+                    prefixIcon: Padding(
+                      padding: EdgeInsets.only(bottom: 28.h),
+                      child: Icon(
+                        Icons.notes_rounded,
+                        color: AppColors.primary,
+                      ),
+                    ),
                     filled: true,
-                    fillColor: Colors.grey.shade100,
+                    fillColor: AppColors.scaffoldBgColor,
+                    hintStyle: TextStyle(
+                      color: AppColors.hintColor,
+                      fontSize: 13.sp,
+                    ),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: BorderSide.none,
+                      borderRadius: BorderRadius.circular(14.r),
+                      borderSide: const BorderSide(color: Color(0xFFE4ECEB)),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14.r),
+                      borderSide: const BorderSide(color: Color(0xFFE4ECEB)),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14.r),
+                      borderSide: BorderSide(
+                        color: AppColors.primary,
+                        width: 1.4,
+                      ),
                     ),
                   ),
                 ),
-                SizedBox(height: 16),
-                Obx(() {
-                  return SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    value: isPublicSpot.value,
-                    activeTrackColor: Colors.cyan,
-                    onChanged: (value) {
-                      isPublicSpot.value = value;
-                    },
-                    title: Text("Private"),
-                    subtitle: Text("Only you can view this spot"),
-                  );
-                }),
-                SizedBox(height: 20),
-                if (spotId != null) ...[
+                SizedBox(height: 12.h),
+                Obx(
+                  () => Material(
+                    color: AppColors.scaffoldBgColor,
+                    borderRadius: BorderRadius.circular(14.r),
+                    child: SwitchListTile.adaptive(
+                      contentPadding: EdgeInsets.symmetric(horizontal: 12.w),
+                      value: isPublicSpot.value,
+                      activeColor: AppColors.primary,
+                      title: Text(
+                        "Private spot",
+                        style: TextStyle(
+                          color: AppColors.black,
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      subtitle: Text(
+                        "Only you can view this saved location",
+                        style: TextStyle(
+                          color: AppColors.hintColor,
+                          fontSize: 11.sp,
+                        ),
+                      ),
+                      onChanged: (value) {
+                        isPublicSpot.value = value;
+                      },
+                    ),
+                  ),
+                ),
+                SizedBox(height: 18.h),
+                if (isEditing)
                   Row(
                     children: [
                       Expanded(
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blue,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(30),
-                            ),
-                          ),
+                        child: AppButton(
                           onPressed: () async {
                             await updateParkingSpot(id: spotId);
                             Get.back();
                             await refreshZones();
                           },
-                          child: Text("Update"),
+                          title: "Update",
+                          height: 48.h,
+                          cornerRadius: 14.r,
+                          btnColor: AppColors.primary,
+                          textColor: AppColors.white,
                         ),
                       ),
-                      SizedBox(width: 12),
+                      SizedBox(width: 10.w),
                       Expanded(
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.red,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(30),
-                            ),
-                          ),
+                        child: AppButton(
                           onPressed: () async {
                             await deleteParkingSpot(id: spotId);
                             Get.back();
                             await refreshZones();
                           },
-                          child: Text("Delete"),
+                          title: "Delete",
+                          height: 48.h,
+                          cornerRadius: 14.r,
+                          btnColor: AppColors.redColor,
+                          textColor: AppColors.white,
                         ),
                       ),
                     ],
+                  )
+                else
+                  AppButton(
+                    onPressed: () async {
+                      await saveParkingSpot(position: position);
+                      Get.back();
+                      await refreshZones();
+                    },
+                    title: "Save Spot",
+                    height: 50.h,
+                    cornerRadius: 15.r,
+                    btnColor: AppColors.primary,
+                    textColor: AppColors.white,
                   ),
-                ] else ...[
-                  SizedBox(
-                    width: double.infinity,
-                    height: 50,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blue,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30),
-                        ),
-                      ),
-                      onPressed: () async {
-                        await saveParkingSpot(position: position);
-                        Get.back();
-                        await refreshZones();
-                      },
-                      child: Text("Save Spot"),
-                    ),
-                  ),
-                ],
               ],
             ),
           );
