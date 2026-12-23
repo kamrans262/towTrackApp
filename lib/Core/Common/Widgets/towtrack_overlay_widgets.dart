@@ -99,46 +99,48 @@ class TowTrackSheetShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      top: false,
-      child: Container(
-        width: double.infinity,
-        padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 6.h),
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(26.r)),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0x300C5157),
-              blurRadius: 24,
-              offset: Offset(0, -6),
-            ),
-          ],
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                width: 42.w,
-                height: 4.h,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFD4DEDE),
-                  borderRadius: BorderRadius.circular(99.r),
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(26.r)),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x300C5157),
+            blurRadius: 24,
+            offset: Offset(0, -6),
+          ),
+        ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 6.h),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 42.w,
+                  height: 4.h,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFD4DEDE),
+                    borderRadius: BorderRadius.circular(99.r),
+                  ),
                 ),
               ),
-            ),
-            SizedBox(height: 16.h),
-            TowTrackPanelHeader(
-              title: title,
-              subtitle: subtitle,
-              icon: icon,
-              onClose: onClose ?? () => Navigator.of(context).maybePop(),
-            ),
-            SizedBox(height: 14.h),
-            child,
-          ],
+              SizedBox(height: 16.h),
+              TowTrackPanelHeader(
+                title: title,
+                subtitle: subtitle,
+                icon: icon,
+                onClose: onClose ?? () => Navigator.of(context).maybePop(),
+              ),
+              SizedBox(height: 14.h),
+              child,
+            ],
+          ),
         ),
       ),
     );
