@@ -10,7 +10,7 @@ class TowTrackAuthStyle {
   static const Color ink = Color(0xFF102C3E);
   static const Color yellow = Color(0xFFFFD928);
   static const Color aqua = Color(0xFFE9FAF8);
-  static const Color page = Color(0xFFFFFEFC);
+  static const Color page = AppColors.scaffoldBgColor;
 }
 
 class TowTrackAuthPage extends StatelessWidget {
