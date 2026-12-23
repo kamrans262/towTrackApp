@@ -84,10 +84,10 @@ class _TowTruckAnimation extends StatefulWidget {
 class _TowTruckAnimationState extends State<_TowTruckAnimation>
     with SingleTickerProviderStateMixin {
   static const _frameCount = 16;
-  static const _loadDuration = 3200;
+  static const _loadDuration = 500;
   static const _travelDuration = 2200;
   static const _totalDuration = _loadDuration + (_travelDuration * 2);
-  static const _aspectRatio = 392 / 114;
+  static const _aspectRatio = 392 / 162;
   static const _scale = 1.3;
 
   late final AnimationController _controller;
