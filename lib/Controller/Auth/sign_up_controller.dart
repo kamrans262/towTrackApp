@@ -57,9 +57,6 @@ class SignUpController extends GetxController {
         firebaseMessaging: firebaseMessaging,
       );
       _deviceToken = deviceToken;
-      if (_deviceToken == null) {
-        return;
-      }
       final signUpResponse = await authController.signup(
         name: name,
         email: email,
