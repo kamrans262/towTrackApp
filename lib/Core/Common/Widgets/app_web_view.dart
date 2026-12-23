@@ -1,15 +1,20 @@
-import 'package:towtrackwhiz/Core/Utils/log_util.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:towtrackwhiz/Core/Common/Widgets/base_scaffold.dart';
+import 'package:towtrackwhiz/Core/Common/Widgets/towtrack_dashboard_navigation.dart';
+import 'package:towtrackwhiz/Core/Utils/log_util.dart';
+import 'package:towtrackwhiz/Controller/Dashboard/dashboard_controller.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-
-import 'base_scaffold.dart';
 
 class AppWebView extends StatefulWidget {
   final String fileUrl;
   final String barTitle;
 
-  const AppWebView({super.key, required this.fileUrl, required this.barTitle});
+  const AppWebView({
+    super.key,
+    required this.fileUrl,
+    required this.barTitle,
+  });
 
   @override
   State<AppWebView> createState() => _AppWebViewState();
@@ -22,41 +27,33 @@ class _AppWebViewState extends State<AppWebView> {
   @override
   void initState() {
     super.initState();
-    webViewController =
-        WebViewController()
-          ..setJavaScriptMode(JavaScriptMode.unrestricted)
-          ..setNavigationDelegate(
-            NavigationDelegate(
-              onProgress: (int progress) {
-                // if(progress < 100) {
-                //   isPageLoading.value = true;
-                // }
-              },
-              onPageStarted: (String url) {
-                isPageLoading.value = true;
-              },
-              onPageFinished: (String url) {
-                isPageLoading.value = false;
-              },
-              onHttpError: (HttpResponseError error) {
-                Log.e(
-                  "AppWebView -- [onHttpError]",
-                  error.response?.statusCode.toString(),
-                );
-              },
-              onWebResourceError: (WebResourceError error) {
-                Log.e("AppWebView -- [onWebResourceError]", error.description);
-              },
-              onNavigationRequest: (NavigationRequest request) {
-                // if (request.url.startsWith(widget.fileUrl)) {
-                //   return NavigationDecision.prevent;
-                // }
-                return NavigationDecision.navigate;
-              },
-            ),
-          )
-          ..enableZoom(false)
-          ..loadRequest(Uri.parse(widget.fileUrl));
+    webViewController = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onProgress: (int progress) {},
+          onPageStarted: (String url) {
+            isPageLoading.value = true;
+          },
+          onPageFinished: (String url) {
+            isPageLoading.value = false;
+          },
+          onHttpError: (HttpResponseError error) {
+            Log.e(
+              "AppWebView -- [onHttpError]",
+              error.response?.statusCode.toString(),
+            );
+          },
+          onWebResourceError: (WebResourceError error) {
+            Log.e("AppWebView -- [onWebResourceError]", error.description);
+          },
+          onNavigationRequest: (NavigationRequest request) {
+            return NavigationDecision.navigate;
+          },
+        ),
+      )
+      ..enableZoom(false)
+      ..loadRequest(Uri.parse(widget.fileUrl));
   }
 
   @override
@@ -65,7 +62,7 @@ class _AppWebViewState extends State<AppWebView> {
       canPop: false,
       onPopInvokedWithResult: (didPop, res) async {
         if (didPop) return;
-        bool canGoBack = await webViewController!.canGoBack();
+        final canGoBack = await webViewController!.canGoBack();
         if (canGoBack) {
           webViewController!.goBack();
         } else {
@@ -73,15 +70,30 @@ class _AppWebViewState extends State<AppWebView> {
         }
       },
       child: BaseScaffold(
-        appBarTitle: widget.barTitle,
+        appBar: const TowTrackDashboardHeader(selectedIndex: 3),
         bodyPadding: EdgeInsets.zero,
+        bottomNavigationBar: TowTrackBottomNavigationBar(
+          selectedIndex: 3,
+          onTap: _handleBottomNavigation,
+        ),
         body: Obx(() {
           if (isPageLoading.value) {
-            return Center(child: CircularProgressIndicator());
+            return Center(
+              child: CircularProgressIndicator(color: Theme.of(context).primaryColor),
+            );
           }
           return WebViewWidget(controller: webViewController!);
         }),
       ),
     );
+  }
+
+  void _handleBottomNavigation(int index) {
+    if (index == 3) return;
+
+    Get.back();
+    if (Get.isRegistered<DashboardController>()) {
+      Get.find<DashboardController>().changeTab(index);
+    }
   }
 }
