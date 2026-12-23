@@ -10,6 +10,7 @@ import '../../Controller/Dashboard/profile_controller.dart';
 import '../../Core/Common/Widgets/app_button.dart';
 import '../../Core/Common/Widgets/app_heading_text_field.dart';
 import '../../Core/Common/Widgets/base_scaffold.dart';
+import '../../Core/Common/Widgets/common_app_bar.dart';
 import '../../Core/Common/validation_helper.dart';
 import '../../core/Utils/app_colors.dart';
 
@@ -19,7 +20,7 @@ class AccountSettingsScreen extends GetView<ProfileController> {
   @override
   Widget build(BuildContext context) {
     return BaseScaffold(
-      appBarTitle: AppHeadings.accountSettings,
+      appBar: profileSectionAppBar("Account Settings"),
       body: Center(
         child: SingleChildScrollView(
           child: Obx(() {
