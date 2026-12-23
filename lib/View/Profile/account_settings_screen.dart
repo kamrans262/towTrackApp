@@ -63,7 +63,7 @@ class AccountSettingsScreen extends GetView<ProfileController> {
                               : null,
                     ),
                   ),
-                  20.verticalSpace,
+                  10.verticalSpace,
                   _AccountAuthField(
                     heading: AppHeadings.email,
                     initialValue: user.email ?? '',
@@ -96,37 +96,48 @@ class AccountSettingsScreen extends GetView<ProfileController> {
                     textInputType: TextInputType.visiblePassword,
                     onChanged: (_) => controller.checkChanges(),
                   ),
-                  28.verticalSpace,
-                  Obx(
-                    () => AppButton(
-                      title: ActionText.update,
-                      height: 52.h,
-                      cornerRadius: 16.r,
-                      btnColor: AppColors.primary,
-                      textColor: const Color(0xFF102C3E),
-                      fontSize: 15.sp,
-                      onPressed:
-                          !controller.isChanged.value
-                              ? null
-                              : () async {
-                                await controller.updateUserProfile();
-                              },
-                    ),
-                  ),
-                  14.verticalSpace,
-                  AppButton(
-                    title: ActionText.delete,
-                    height: 52.h,
-                    cornerRadius: 16.r,
-                    btnColor: AppColors.redColor,
-                    textColor: AppColors.white,
-                    fontSize: 15.sp,
-                    onPressed: controller.deleteUserProfile,
-                  ),
                 ],
               ),
             );
           }),
+        ),
+      ),
+      bottomNavigationBar: Obx(
+        () => SafeArea(
+          top: false,
+          child: Container(
+            color: AppColors.white,
+            padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 12.h),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AppButton(
+                  title: ActionText.update,
+                  height: 52.h,
+                  cornerRadius: 16.r,
+                  btnColor: AppColors.primary,
+                  textColor: const Color(0xFF102C3E),
+                  fontSize: 15.sp,
+                  onPressed:
+                      !controller.isChanged.value
+                          ? null
+                          : () async {
+                            await controller.updateUserProfile();
+                          },
+                ),
+                10.verticalSpace,
+                AppButton(
+                  title: ActionText.delete,
+                  height: 52.h,
+                  cornerRadius: 16.r,
+                  btnColor: AppColors.redColor,
+                  textColor: AppColors.white,
+                  fontSize: 15.sp,
+                  onPressed: controller.deleteUserProfile,
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
