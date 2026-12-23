@@ -38,7 +38,7 @@ class LookupScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _buildDatabaseCard(controller, selectedCity),
+                  _buildDatabaseCard(context, controller, selectedCity),
                   if (hasCity) ...[
                     SizedBox(height: 14.h),
                     _buildReadyCard(),
@@ -61,6 +61,7 @@ class LookupScreen extends StatelessWidget {
   }
 
   Widget _buildDatabaseCard(
+    BuildContext context,
     LookupController controller,
     LookupResModel? selectedCity,
   ) {
