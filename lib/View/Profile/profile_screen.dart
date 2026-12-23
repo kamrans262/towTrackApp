@@ -114,7 +114,13 @@ class ProfileScreen extends GetView<ProfileController> {
                 padding: EdgeInsets.all(12.w),
                 decoration: BoxDecoration(
                   color: AppColors.lightYellowColor,
-                  borderRadius: BorderRadius.circular(10.r),
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border(
+                    left: BorderSide(
+                      color: AppColors.yellowColor,
+                      width: 4.w,
+                    ),
+                  ),
                 ),
                 child: Row(
                   spacing: 10.w,
