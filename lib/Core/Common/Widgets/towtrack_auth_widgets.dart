@@ -139,32 +139,18 @@ class _TowTrackAuthHeaderState extends State<TowTrackAuthHeader>
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AnimatedBuilder(
-              animation: _motionController,
-              builder: (context, child) {
-                final pulse =
-                    (0.55 + (0.45 *
-                        (0.5 + 0.5 *
-                            math.sin(_motionController.value * math.pi * 2))))
-                        .clamp(0.0, 1.0)
-                        .toDouble();
-                return Container(
-                  width: 3.w,
-                  height: 89.h,
-                  margin: EdgeInsets.only(right: 14.w, top: 3.h),
-                  decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: pulse),
-                    borderRadius: BorderRadius.circular(3.r),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.primary.withValues(alpha: pulse * 0.25),
-                        blurRadius: 7,
-                        spreadRadius: 1,
-                      ),
-                    ],
+            Container(
+              width: 3.w,
+              height: 89.h,
+              margin: EdgeInsets.only(right: 14.w, top: 3.h),
+              child: AnimatedBuilder(
+                animation: _motionController,
+                builder: (context, child) => CustomPaint(
+                  painter: _AuthVerticalLinePainter(
+                    progress: _motionController.value,
                   ),
-                );
-              },
+                ),
+              ),
             ),
             Expanded(
               child: Column(
@@ -209,6 +195,39 @@ class _TowTrackAuthHeaderState extends State<TowTrackAuthHeader>
         ),
       ],
     );
+  }
+}
+
+class _AuthVerticalLinePainter extends CustomPainter {
+  const _AuthVerticalLinePainter({required this.progress});
+
+  final double progress;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final x = size.width / 2;
+    final trackPaint = Paint()
+      ..color = AppColors.primary.withValues(alpha: 0.12)
+      ..strokeWidth = size.width
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(Offset(x, 0), Offset(x, size.height), trackPaint);
+
+    final reveal = Curves.easeInOut.transform(progress);
+    final linePaint = Paint()
+      ..color = AppColors.primary
+      ..strokeWidth = size.width
+      ..strokeCap = StrokeCap.round
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.5);
+    canvas.drawLine(
+      Offset(x, 0),
+      Offset(x, size.height * reveal),
+      linePaint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _AuthVerticalLinePainter oldDelegate) {
+    return oldDelegate.progress != progress;
   }
 }
 
