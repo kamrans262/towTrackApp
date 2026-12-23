@@ -263,12 +263,19 @@ class PayoutScreen extends GetView<ProfileController> {
       final progress = (amount / maxPayout).clamp(0.0, 1.0);
 
       return SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            10.verticalSpace,
-            Text(AppHeadings.payoutMethod, style: Get.textTheme.headlineMedium),
-            10.verticalSpace,
+        child: Container(
+          padding: EdgeInsets.all(14.w),
+          decoration: BoxDecoration(
+            color: const Color(0xFFE9FAF8),
+            borderRadius: BorderRadius.circular(16.r),
+            border: Border(
+              left: BorderSide(color: AppColors.primary, width: 4.w),
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+            4.verticalSpace,
             Center(
               child: Text(
                 "You're in ${Helper.getOrdinal(earnings.rank ?? 0)} place to earn the \$10 payout!",
@@ -392,7 +399,8 @@ class PayoutScreen extends GetView<ProfileController> {
                 title: "Make Payout Request",
               ),
             ],
-          ],
+            ],
+          ),
         ),
       );
     });
