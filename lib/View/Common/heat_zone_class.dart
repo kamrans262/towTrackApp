@@ -52,7 +52,7 @@ class HeatmapWidget extends GetView<HomeController> {
           ),
         ),
         Positioned(
-          top: 10.w,
+          top: 132.w,
           right: 10.w,
           child: Column(
             children: [
