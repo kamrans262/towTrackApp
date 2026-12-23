@@ -30,7 +30,7 @@ class GetStartedScreen extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 29.sp,
-                letterSpacing: -0.5,
+                letterSpacing: -0.8,
                 fontWeight: FontWeight.w800,
                 color: TowTrackAuthStyle.ink,
               ),
@@ -41,23 +41,24 @@ class GetStartedScreen extends StatelessWidget {
               children: [
                 Container(width: 32.w, height: 2, color: AppColors.primary),
                 SizedBox(width: 6.w),
-                CircleAvatar(radius: 4.r, backgroundColor: TowTrackAuthStyle.yellow),
+                CircleAvatar(
+                  radius: 4.r,
+                  backgroundColor: TowTrackAuthStyle.yellow,
+                ),
               ],
             ),
           ],
         ),
         Padding(
           padding: EdgeInsets.symmetric(vertical: 22.h),
-          child: Container(
+          child: SizedBox(
             width: double.infinity,
             height: 255.h,
-            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 20.h),
-            decoration: BoxDecoration(
-              color: AppColors.white.withValues(alpha: 0.86),
-              borderRadius: BorderRadius.circular(24.r),
-              border: Border.all(color: const Color(0xFFE2F5F1)),
+            child: Image.asset(
+              ImgPath.towTruckCarGif,
+              fit: BoxFit.contain,
+              filterQuality: FilterQuality.high,
             ),
-            child: Image.asset(ImgPath.tow3Png, fit: BoxFit.contain),
           ),
         ),
         Column(

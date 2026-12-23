@@ -65,7 +65,7 @@ class AppTheme {
         padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 15.w),
         textStyle: TextStyle(
           fontSize: 18.sp,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w700,
           color: Colors.white,
         ),
         shape: RoundedRectangleBorder(
@@ -84,7 +84,7 @@ class AppTheme {
         foregroundColor: AppColors.primary,
         textStyle: TextStyle(
           fontSize: 18.sp,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w700,
           color: AppColors.primary,
         ),
         shape: RoundedRectangleBorder(
