@@ -21,12 +21,28 @@ class HomeScreen extends GetView<HomeController> {
       spacing: 15.w,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        20.verticalSpace,
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: Text(
-            AppHeadings.towingHotZonesMap,
-            style: Get.textTheme.headlineLarge,
+        18.verticalSpace,
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 2.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                AppHeadings.towingHotZonesMap,
+                style: Get.textTheme.headlineLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.3,
+                ),
+              ),
+              SizedBox(height: 3.h),
+              Text(
+                'Monitor community activity near you',
+                style: Get.textTheme.bodySmall?.copyWith(
+                  color: AppColors.hintColor,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
           ),
         ),
         Expanded(
@@ -70,22 +86,23 @@ class HomeScreen extends GetView<HomeController> {
             return Column(
               children: [
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 7,vertical: 7),
+                  padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 7.h),
                   decoration: BoxDecoration(
-                    color: AppColors.scaffoldBgColor,
-                    borderRadius: BorderRadius.circular(16.r),
-                    boxShadow: [
+                    color: AppColors.white,
+                    borderRadius: BorderRadius.circular(18.r),
+                    border: Border.all(color: const Color(0xFFE7EEEE)),
+                    boxShadow: const [
                       BoxShadow(
-                        color: Colors.black12,
-                        blurRadius: 6,
-                        offset: Offset(0, 3),
+                        color: Color(0x140C5157),
+                        blurRadius: 16,
+                        offset: Offset(0, 6),
                       ),
                     ],
                   ),
                   child: TabBar(
                     indicator: BoxDecoration(
-                      color: Colors.cyan,
-                      borderRadius: BorderRadius.circular(16.r),
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(14.r),
                     ),
                     indicatorAnimation: TabIndicatorAnimation.elastic,
                     labelColor: Colors.white,
@@ -106,14 +123,20 @@ class HomeScreen extends GetView<HomeController> {
                       Tab(
                         child: Text(
                           Strings.liveCommunityAlerts,
-                          style: TextStyle(fontSize: 12.sp),
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w700,
+                          ),
                           textAlign: TextAlign.center,
                         ),
                       ),
                       Tab(
                         child: Text(
                           Strings.observedTowingPatterns,
-                          style: TextStyle(fontSize: 12.sp),
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w700,
+                          ),
                           textAlign: TextAlign.center,
                         ),
                       ),
@@ -128,25 +151,43 @@ class HomeScreen extends GetView<HomeController> {
                     children: [
                       Container(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12.r),
+                          borderRadius: BorderRadius.circular(18.r),
                           color: Colors.grey.shade300,
+                          border: Border.all(color: const Color(0xFFE7EEEE)),
+                          boxShadow: const [
+                            BoxShadow(
+                              color: Color(0x160C5157),
+                              blurRadius: 18,
+                              offset: Offset(0, 7),
+                            ),
+                          ],
                           // image: DecorationImage(
                           //   image: AssetImage(ImgPath.mapImg),
                           //   fit: BoxFit.cover,
                           // ),
                         ),
+                        clipBehavior: Clip.antiAlias,
                         child: ClipRRect(
-                          borderRadius: BorderRadius.circular(12.r),
+                          borderRadius: BorderRadius.circular(18.r),
                           child: HeatmapWidget(),
                         ),
                       ),
                       Container(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12.r),
+                          borderRadius: BorderRadius.circular(18.r),
                           color: Colors.grey.shade300,
+                          border: Border.all(color: const Color(0xFFE7EEEE)),
+                          boxShadow: const [
+                            BoxShadow(
+                              color: Color(0x160C5157),
+                              blurRadius: 18,
+                              offset: Offset(0, 7),
+                            ),
+                          ],
                         ),
+                        clipBehavior: Clip.antiAlias,
                         child: ClipRRect(
-                          borderRadius: BorderRadius.circular(12.r),
+                          borderRadius: BorderRadius.circular(18.r),
                           child: ObservedMapWidget(),
                         ),
                       ),
