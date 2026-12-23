@@ -19,7 +19,9 @@ class AddEditVehicleScreen extends GetView<ProfileController> {
   @override
   Widget build(BuildContext context) {
     return BaseScaffold(
-      appBar: commonAppBar,
+      appBar: profileSectionAppBar(
+        argument != null ? AppHeadings.updateVehicle : AppHeadings.addVehicles,
+      ),
       // appBar: AppBar(
       //   iconTheme: IconThemeData(color: AppColors.primary),
       //   backgroundColor: AppColors.scaffoldBgColor,
@@ -33,13 +35,6 @@ class AddEditVehicleScreen extends GetView<ProfileController> {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 10.w,
             children: [
-              Text(
-                argument != null
-                    ? AppHeadings.updateVehicle
-                    : AppHeadings.addVehicles,
-                style: Get.textTheme.headlineMedium,
-              ),
-              10.verticalSpace,
               AppHeadingTextField(
                 controller: controller.licPlateController,
                 heading: Strings.licensePlate,
