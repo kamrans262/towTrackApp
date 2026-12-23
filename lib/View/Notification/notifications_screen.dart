@@ -97,8 +97,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 subtitle: Padding(
                   padding: EdgeInsets.only(top: 4.h),
                   child: Text(
-                    "${item.body}
-${DateFormat('MMM d, h:mm a').format(item.receivedAt)}",
+                    "${item.body}\n${DateFormat('MMM d, h:mm a').format(item.receivedAt)}",
                     style: TextStyle(
                       color: AppColors.hintColor,
                       fontSize: 12.sp,
