@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/app_button.dart';
@@ -389,6 +390,8 @@ class TowTrackAuthField extends StatelessWidget {
     this.keyboardType,
     this.textInputAction,
     this.autofillHints,
+    this.maxLines = 1,
+    this.inputFormatters,
   });
 
   final String heading;
@@ -400,6 +403,8 @@ class TowTrackAuthField extends StatelessWidget {
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final Iterable<String>? autofillHints;
+  final int? maxLines;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   Widget build(BuildContext context) {
@@ -436,6 +441,8 @@ class TowTrackAuthField extends StatelessWidget {
               keyboardType: keyboardType,
               textInputAction: textInputAction ?? TextInputAction.next,
               autofillHints: autofillHints,
+              maxLines: maxLines,
+              inputFormatters: inputFormatters,
               cursorColor: AppColors.primary,
               style: TextStyle(fontSize: 15.sp, color: TowTrackAuthStyle.ink),
               decoration: InputDecoration(
