@@ -145,16 +145,19 @@ class TabSwitchScreen extends GetView<ProfileController> {
   @override
   Widget build(BuildContext context) {
     return BaseScaffold(
-      appBar: commonAppBar,
+      appBar: profileSectionAppBar("Payouts"),
       body: Column(
         children: [
           /// Buttons (Tabs)
           Obx(
             () => Container(
-              padding: EdgeInsets.all(3.w),
+              padding: EdgeInsets.all(4.w),
               decoration: BoxDecoration(
-                color: AppColors.primary,
-                borderRadius: BorderRadius.circular(40.r),
+                color: AppColors.lightPrimary,
+                borderRadius: BorderRadius.circular(16.r),
+                border: Border.all(
+                  color: AppColors.primary.withValues(alpha: 0.16),
+                ),
               ),
               child: Row(
                 children: [
@@ -162,22 +165,24 @@ class TabSwitchScreen extends GetView<ProfileController> {
                     child: GestureDetector(
                       onTap: () => controller.changeTab(0),
                       child: Container(
-                        padding: EdgeInsets.all(5.w),
+                        padding: EdgeInsets.symmetric(vertical: 10.h),
                         decoration: BoxDecoration(
                           color:
                               controller.selectedIndex.value == 0
-                                  ? AppColors.white
-                                  : AppColors.primary,
-                          borderRadius: BorderRadius.circular(40.r),
+                                  ? AppColors.primary
+                                  : Colors.transparent,
+                          borderRadius: BorderRadius.circular(12.r),
                         ),
                         child: Center(
                           child: Text(
                             "Earnings",
-                            style: context.textTheme.headlineSmall?.copyWith(
+                            style: TextStyle(
                               color:
                                   controller.selectedIndex.value == 0
-                                      ? AppColors.primary
-                                      : AppColors.white,
+                                      ? AppColors.white
+                                      : const Color(0xFF102C3E),
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),
@@ -188,22 +193,24 @@ class TabSwitchScreen extends GetView<ProfileController> {
                     child: GestureDetector(
                       onTap: () => controller.changeTab(1),
                       child: Container(
-                        padding: EdgeInsets.all(5.w),
+                        padding: EdgeInsets.symmetric(vertical: 10.h),
                         decoration: BoxDecoration(
                           color:
                               controller.selectedIndex.value == 1
-                                  ? AppColors.white
-                                  : AppColors.primary,
-                          borderRadius: BorderRadius.circular(40.r),
+                                  ? AppColors.primary
+                                  : Colors.transparent,
+                          borderRadius: BorderRadius.circular(12.r),
                         ),
                         child: Center(
                           child: Text(
                             "History",
-                            style: context.textTheme.headlineSmall?.copyWith(
+                            style: TextStyle(
                               color:
                                   controller.selectedIndex.value == 1
-                                      ? AppColors.primary
-                                      : AppColors.white,
+                                      ? AppColors.white
+                                      : const Color(0xFF102C3E),
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),
