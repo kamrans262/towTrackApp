@@ -195,19 +195,20 @@ class ProfileScreen extends GetView<ProfileController> {
   }) {
     return Container(
       margin: EdgeInsets.only(bottom: 8.w),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10.r),
+      child: Material(
         color: AppColors.white,
-      ),
-      child: ListTile(
-        leading: Image.asset(icon, color: color, height: 20.w, width: 20.w),
-        title: Text(title, style: TextStyle(fontSize: 14.sp)),
-        trailing: Image.asset(
-          ImgPath.downArrow,
-          height: 18.w,
-          color: AppColors.primary,
+        borderRadius: BorderRadius.circular(10.r),
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          leading: Image.asset(icon, color: color, height: 20.w, width: 20.w),
+          title: Text(title, style: TextStyle(fontSize: 14.sp)),
+          trailing: Image.asset(
+            ImgPath.downArrow,
+            height: 18.w,
+            color: AppColors.primary,
+          ),
+          onTap: onTap,
         ),
-        onTap: onTap,
       ),
     );
   }
