@@ -88,6 +88,7 @@ class _TowTruckAnimationState extends State<_TowTruckAnimation>
   static const _travelDuration = 2200;
   static const _totalDuration = _loadDuration + (_travelDuration * 2);
   static const _aspectRatio = 392 / 114;
+  static const _scale = 1.3;
 
   late final AnimationController _controller;
   bool _preloading = false;
@@ -128,55 +129,65 @@ class _TowTruckAnimationState extends State<_TowTruckAnimation>
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final imageWidth = screenWidth * _scale;
+    final imageHeight = imageWidth / _aspectRatio;
+
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 18.h),
-      child: AspectRatio(
-        aspectRatio: _aspectRatio,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return ClipRect(
-              child: AnimatedBuilder(
-                animation: _controller,
-                builder: (context, child) {
-                  final elapsed = _controller.value * _totalDuration;
-                  final isLoading = elapsed < _loadDuration;
-                  final frame = isLoading
-                      ? (elapsed / (_loadDuration / _frameCount))
-                          .floor()
-                          .clamp(0, _frameCount - 1)
-                          .toInt()
-                      : _frameCount - 1;
+      child: OverflowBox(
+        minWidth: screenWidth,
+        maxWidth: screenWidth,
+        alignment: Alignment.center,
+        child: SizedBox(
+          width: screenWidth,
+          height: imageHeight,
+          child: AnimatedBuilder(
+            animation: _controller,
+            builder: (context, child) {
+              final elapsed = _controller.value * _totalDuration;
+              final isLoading = elapsed < _loadDuration;
+              final frame = isLoading
+                  ? (elapsed / (_loadDuration / _frameCount))
+                      .floor()
+                      .clamp(0, _frameCount - 1)
+                      .toInt()
+                  : _frameCount - 1;
 
-                  var offset = 0.0;
-                  if (!isLoading && elapsed < _loadDuration + _travelDuration) {
-                    final progress =
-                        (elapsed - _loadDuration) / _travelDuration;
-                    offset = -(constraints.maxWidth + 24.w) * progress;
-                  } else if (elapsed >= _loadDuration + _travelDuration &&
-                      !_controller.isCompleted) {
-                    final progress = ((elapsed - _loadDuration - _travelDuration) /
-                            _travelDuration)
-                        .clamp(0.0, 1.0)
-                        .toDouble();
-                    offset = (constraints.maxWidth + 24.w) * (1 - progress);
-                  }
+              final centeredOffset = -(imageWidth - screenWidth) / 2;
+              var offset = centeredOffset;
+              if (!isLoading && elapsed < _loadDuration + _travelDuration) {
+                final progress = (elapsed - _loadDuration) / _travelDuration;
+                offset = centeredOffset + (-imageWidth - centeredOffset) * progress;
+              } else if (elapsed >= _loadDuration + _travelDuration &&
+                  !_controller.isCompleted) {
+                final progress = ((elapsed - _loadDuration - _travelDuration) /
+                        _travelDuration)
+                    .clamp(0.0, 1.0)
+                    .toDouble();
+                offset = screenWidth + (centeredOffset - screenWidth) * progress;
+              }
 
-                  return Transform.translate(
-                    offset: Offset(offset, 0),
-                    child: SizedBox(
-                      width: constraints.maxWidth,
-                      height: constraints.maxHeight,
+              return ClipRect(
+                child: Stack(
+                  clipBehavior: Clip.hardEdge,
+                  children: [
+                    Positioned(
+                      left: offset,
+                      top: 0,
+                      width: imageWidth,
+                      height: imageHeight,
                       child: Image.asset(
                         ImgPath.towTruckFrame(frame),
                         fit: BoxFit.fill,
                         filterQuality: FilterQuality.high,
                       ),
                     ),
-                  );
-                },
-              ),
-            );
-          },
+                  ],
+                ),
+              );
+            },
+          ),
         ),
       ),
     );
