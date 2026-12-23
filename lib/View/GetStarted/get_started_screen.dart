@@ -87,9 +87,10 @@ class _TowTruckAnimationState extends State<_TowTruckAnimation>
   static const _loadDuration = 3200;
   static const _travelDuration = 2200;
   static const _totalDuration = _loadDuration + (_travelDuration * 2);
-  static const _aspectRatio = 312 / 114;
+  static const _aspectRatio = 392 / 114;
 
   late final AnimationController _controller;
+  bool _preloading = false;
 
   @override
   void initState() {
@@ -97,7 +98,26 @@ class _TowTruckAnimationState extends State<_TowTruckAnimation>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: _totalDuration),
-    )..forward();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_preloading) return;
+    _preloading = true;
+
+    Future.wait(
+      List.generate(
+        _frameCount,
+        (index) => precacheImage(
+          AssetImage(ImgPath.towTruckFrame(index)),
+          context,
+        ),
+      ),
+    ).whenComplete(() {
+      if (mounted) _controller.forward();
+    });
   }
 
   @override
