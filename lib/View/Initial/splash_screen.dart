@@ -13,7 +13,7 @@ class SplashScreen extends GetView<InitialController> {
     return SafeArea(
       top: false,
       child: Scaffold(
-        backgroundColor: AppColors.white,
+        backgroundColor: AppColors.scaffoldBgColor,
         body: Center(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 45.w),
