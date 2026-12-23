@@ -252,6 +252,11 @@ class TowTrackAuthField extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                   color: TowTrackAuthStyle.ink,
                 ),
+                floatingLabelStyle: TextStyle(
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w700,
+                  color: TowTrackAuthStyle.ink,
+                ),
                 hintText: hintText,
                 hintStyle: TextStyle(fontSize: 14.sp, color: AppColors.hintColor),
                 border: InputBorder.none,
