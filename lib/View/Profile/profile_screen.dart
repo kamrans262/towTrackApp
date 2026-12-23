@@ -141,7 +141,7 @@ class ProfileScreen extends GetView<ProfileController> {
                                 "New Whiz",
                             style: TextStyle(
                               color: const Color(0xFF102C3E),
-                              fontSize: 13.sp,
+                              fontSize: 15.sp,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
