@@ -14,144 +14,224 @@ class MapPickerScreen extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
+    final topInset = MediaQuery.paddingOf(context).top;
+
     return BaseScaffold(
-      appBar: AppBar(title: const Text("Pick Location")),
+      bodyPadding: EdgeInsets.zero,
       body: Obx(() {
         if (controller.isGetLocLoading.value) {
-          return const Center(child: CircularProgressIndicator());
+          return Center(
+            child: CircularProgressIndicator(color: AppColors.primary),
+          );
         }
 
         return Stack(
+          fit: StackFit.expand,
           children: [
-            GoogleMap(
-              initialCameraPosition:
-                  initialCameraPos ??
-                  CameraPosition(target: LatLng(31.5204, 74.3587), zoom: 12),
-              onMapCreated: (mapCtrl) {
-                if (!controller.mapController1.isCompleted) {
-                  controller.mapController1.complete(mapCtrl);
-                }
-                if (initialCameraPos != null) {
-                  mapCtrl.animateCamera(
-                    CameraUpdate.newCameraPosition(initialCameraPos!),
-                  );
-                }
-              },
-              markers: {
-                if (controller.tempLocation.value != null)
-                  Marker(
-                    markerId: const MarkerId("preview"),
-                    position: controller.tempLocation.value!,
-                  ),
-                if (controller.pickedLocation.value != null)
-                  Marker(
-                    markerId: const MarkerId("picked"),
-                    position: controller.pickedLocation.value!,
-                    icon: BitmapDescriptor.defaultMarkerWithHue(
-                      BitmapDescriptor.hueOrange,
+            Positioned.fill(
+              child: GoogleMap(
+                initialCameraPosition:
+                    initialCameraPos ??
+                    const CameraPosition(
+                      target: LatLng(31.5204, 74.3587),
+                      zoom: 12,
                     ),
-                  ),
-              },
-              onTap: (latLng) => controller.previewMarker(latLng),
-              myLocationEnabled: true,
-              myLocationButtonEnabled: true,
+                onMapCreated: (mapCtrl) {
+                  if (!controller.mapController1.isCompleted) {
+                    controller.mapController1.complete(mapCtrl);
+                  }
+                  if (initialCameraPos != null) {
+                    mapCtrl.animateCamera(
+                      CameraUpdate.newCameraPosition(initialCameraPos!),
+                    );
+                  }
+                },
+                markers: {
+                  if (controller.tempLocation.value != null)
+                    Marker(
+                      markerId: const MarkerId("preview"),
+                      position: controller.tempLocation.value!,
+                    ),
+                  if (controller.pickedLocation.value != null)
+                    Marker(
+                      markerId: const MarkerId("picked"),
+                      position: controller.pickedLocation.value!,
+                      icon: BitmapDescriptor.defaultMarkerWithHue(
+                        BitmapDescriptor.hueOrange,
+                      ),
+                    ),
+                },
+                onTap: controller.previewMarker,
+                myLocationEnabled: true,
+                myLocationButtonEnabled: true,
+                zoomControlsEnabled: false,
+                compassEnabled: false,
+              ),
             ),
-
-            /// Bottom Button
+            Positioned(
+              top: topInset + 12.h,
+              left: 16.w,
+              right: 16.w,
+              child: _buildHeader(),
+            ),
             if (controller.tempLocation.value != null)
               Positioned(
-                bottom: 10,
-                left: 10,
-                right: 10,
-                child: Container(
-                  padding: EdgeInsets.all(10.w),
-                  decoration: BoxDecoration(
-                    color: AppColors.scaffoldBgColor,
-                    borderRadius: BorderRadius.circular(10.r),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 10.w,
-                    children: [
-                      Text.rich(
-                        TextSpan(
-                          children: [
-                            TextSpan(
-                              text: "Location: ",
-                              style: context.textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            TextSpan(
-                              text: controller.showPickedAddressOnMap.value,
-                              style: context.textTheme.labelMedium,
-                            ),
-                          ],
-                        ),
-                      ),
-                      10.verticalSpace,
-                      AppButton(
-                        onPressed: () async {
-                          await controller.setMarker();
-                          Get.back(); // Close map and save marker
-                        },
-                        title: "Set Location",
-                      ),
-                    ],
-                  ),
-                ),
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: _buildSelectedLocationCard(context),
               ),
           ],
         );
       }),
     );
   }
-}
 
-// class MapPickerScreen extends GetView<HomeController> {
-//   final CameraPosition? initialCameraPos;
-//
-//   const MapPickerScreen({this.initialCameraPos, super.key});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return BaseScaffold(
-//       appBar: AppBar(title: const Text("Pick Location")),
-//       body: Obx(() {
-//         if (controller.isGetLocLoading.value) {
-//           return Center(child: CircularProgressIndicator());
-//         }
-//         return GoogleMap(
-//           initialCameraPosition:
-//               initialCameraPos ??
-//               const CameraPosition(target: LatLng(31.5204, 74.3587), zoom: 12),
-//           onMapCreated: (mapCtrl) {
-//             if (!controller.mapController1.isCompleted) {
-//               controller.mapController1.complete(mapCtrl);
-//             }
-//             mapCtrl.animateCamera(
-//               CameraUpdate.newCameraPosition(initialCameraPos!),
-//             );
-//           },
-//           markers:
-//               controller.pickedLocation.value != null
-//                   ? {
-//                     Marker(
-//                       markerId: const MarkerId("picked"),
-//                       position: controller.pickedLocation.value!,
-//                     ),
-//                   }
-//                   : {},
-//           onTap: (latLng) => controller.setMarker(latLng),
-//           myLocationEnabled: true,
-//           myLocationButtonEnabled: true,
-//           // mapToolbarEnabled: ,
-//         );
-//       }),
-//       // floatingActionButton: FloatingActionButton(
-//       //   onPressed: () => controller.goToCurrentLocation(),
-//       //   child: const Icon(Icons.my_location),
-//       // ),
-//     );
-//   }
-// }
+  Widget _buildHeader() {
+    return Container(
+      height: 58.h,
+      padding: EdgeInsets.symmetric(horizontal: 8.w),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(30.r),
+        border: Border.all(color: const Color(0xFFE4ECEB)),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x260C5157),
+            blurRadius: 18,
+            offset: Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 42.w,
+            height: 42.w,
+            child: IconButton(
+              onPressed: Get.back,
+              padding: EdgeInsets.zero,
+              icon: Icon(
+                Icons.arrow_back_ios_new_rounded,
+                color: AppColors.black,
+                size: 21.sp,
+              ),
+              tooltip: "Back",
+            ),
+          ),
+          Expanded(
+            child: Text(
+              "Pick Location",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: const Color(0xFF102C3E),
+                fontSize: 19.sp,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.2,
+              ),
+            ),
+          ),
+          SizedBox(width: 42.w),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSelectedLocationCard(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.fromLTRB(
+        20.w,
+        12.h,
+        20.w,
+        MediaQuery.paddingOf(context).bottom + 12.h,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(30.r)),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x350C5157),
+            blurRadius: 24,
+            offset: Offset(0, -6),
+          ),
+        ],
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Center(
+            child: Container(
+              width: 42.w,
+              height: 4.h,
+              decoration: BoxDecoration(
+                color: const Color(0xFFD4DEDE),
+                borderRadius: BorderRadius.circular(99.r),
+              ),
+            ),
+          ),
+          SizedBox(height: 14.h),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 58.w,
+                height: 58.w,
+                decoration: BoxDecoration(
+                  color: AppColors.lightPrimary,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.location_on_rounded,
+                  color: AppColors.primary,
+                  size: 31.sp,
+                ),
+              ),
+              SizedBox(width: 14.w),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Selected location",
+                      style: TextStyle(
+                        color: AppColors.black,
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    SizedBox(height: 4.h),
+                    Text(
+                      controller.showPickedAddressOnMap.value,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: const Color(0xFF102C3E),
+                        fontSize: 16.sp,
+                        height: 1.22,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 16.h),
+          AppButton(
+            onPressed: () async {
+              await controller.setMarker();
+              Get.back();
+            },
+            title: "Set Location",
+            width: double.infinity,
+            height: 48.h,
+            cornerRadius: 24.r,
+            btnColor: AppColors.primary,
+            textColor: AppColors.white,
+          ),
+        ],
+      ),
+    );
+  }
+}
