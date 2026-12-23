@@ -109,7 +109,7 @@ class MapPickerScreen extends GetView<HomeController> {
             width: 42.w,
             height: 42.w,
             child: IconButton(
-              onPressed: Get.back,
+              onPressed: () => Get.back(),
               padding: EdgeInsets.zero,
               icon: Icon(
                 Icons.arrow_back_ios_new_rounded,
@@ -229,6 +229,7 @@ class MapPickerScreen extends GetView<HomeController> {
             cornerRadius: 24.r,
             btnColor: AppColors.primary,
             textColor: AppColors.white,
+            fontSize: 16.sp,
           ),
         ],
       ),
