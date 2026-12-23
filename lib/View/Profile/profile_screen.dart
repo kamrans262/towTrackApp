@@ -157,10 +157,9 @@ class ProfileScreen extends GetView<ProfileController> {
                       ),
                     ),
                     Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 4.h,
-                      ),
+                      height: 32.h,
+                      padding: EdgeInsets.symmetric(horizontal: 10.w),
+                      alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: AppColors.yellowColor,
                         borderRadius: BorderRadius.circular(20.r),
