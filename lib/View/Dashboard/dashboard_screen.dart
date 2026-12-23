@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/base_scaffold.dart';
+import 'package:towtrackwhiz/Core/Common/Widgets/towtrack_dashboard_widgets.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 
@@ -29,7 +30,7 @@ class DashboardScreen extends GetView<DashboardController> {
       },
       child: Obx(
         () => BaseScaffold(
-          // appBar: commonAppBar,
+          appBar: const TowTrackDashboardHeader(),
           body:
               controller.isDashboardLoading.value
                   ? Center(child: CircularProgressIndicator())
@@ -67,124 +68,11 @@ class DashboardScreen extends GetView<DashboardController> {
           bottomNavigationBar:
               controller.isDashboardLoading.value
                   ? null
-                  : _buildBottomNavigationBar(controller),
+                  : TowTrackBottomNavigationBar(
+                    currentIndex: controller.currentIndex.value,
+                    onTap: controller.changeTab,
+                  ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildBottomNavigationBar(DashboardController controller) {
-    final selectedIndex = controller.currentIndex.value;
-
-    return Container(
-      color: AppColors.white,
-      padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 6.h),
-      child: SafeArea(
-        top: false,
-        child: Container(
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(22.r),
-            border: Border.all(color: const Color(0xFFE8EEEE)),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x1A102C3E),
-                blurRadius: 18,
-                offset: Offset(0, -4),
-              ),
-            ],
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: BottomNavigationBar(
-            currentIndex: selectedIndex,
-            onTap: controller.changeTab,
-            type: BottomNavigationBarType.fixed,
-            elevation: 0,
-            selectedItemColor: AppColors.primary,
-            unselectedItemColor: AppColors.greyColor,
-            backgroundColor: Colors.transparent,
-            selectedFontSize: 11.sp,
-            unselectedFontSize: 11.sp,
-            selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w700),
-            unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500),
-            items: [
-              BottomNavigationBarItem(
-                icon: _navigationIcon(
-                  asset: selectedIndex == 0
-                      ? ImgPath.filledHomeIcon
-                      : ImgPath.homeIcon,
-                  selected: selectedIndex == 0,
-                ),
-                label: AppHeadings.home,
-              ),
-              BottomNavigationBarItem(
-                icon: _navigationIcon(
-                  asset: selectedIndex == 1
-                      ? ImgPath.alertIcon
-                      : ImgPath.outlinedAlertIcon,
-                  selected: selectedIndex == 1,
-                  color: selectedIndex == 1 ? AppColors.primary : null,
-                ),
-                label: AppHeadings.alert,
-              ),
-              BottomNavigationBarItem(
-                icon: _navigationIcon(
-                  asset: selectedIndex == 2
-                      ? ImgPath.filledAiIcon
-                      : ImgPath.aiIcon,
-                  selected: selectedIndex == 2,
-                  color: selectedIndex == 2
-                      ? AppColors.primary
-                      : AppColors.greyColor,
-                ),
-                label: AppHeadings.explain,
-              ),
-              BottomNavigationBarItem(
-                icon: _navigationIcon(
-                  asset: selectedIndex == 3
-                      ? ImgPath.filledLookupIcon
-                      : ImgPath.lookupIcon,
-                  selected: selectedIndex == 3,
-                ),
-                label: AppHeadings.lookUp,
-              ),
-              BottomNavigationBarItem(
-                icon: _navigationIcon(
-                  asset: selectedIndex == 4
-                      ? ImgPath.filledProfileIcon
-                      : ImgPath.profileIcon,
-                  selected: selectedIndex == 4,
-                ),
-                label: AppHeadings.profile,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _navigationIcon({
-    required String asset,
-    required bool selected,
-    Color? color,
-  }) {
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 220),
-      curve: Curves.easeOut,
-      padding: EdgeInsets.symmetric(
-        horizontal: selected ? 13.w : 8.w,
-        vertical: 5.h,
-      ),
-      decoration: BoxDecoration(
-        color: selected ? AppColors.lightPrimary : Colors.transparent,
-        borderRadius: BorderRadius.circular(14.r),
-      ),
-      child: Image.asset(
-        asset,
-        height: 23.w,
-        width: 23.w,
-        color: color,
       ),
     );
   }
