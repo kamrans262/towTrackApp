@@ -5,11 +5,12 @@ import 'package:towtrackwhiz/Controller/Dashboard/profile_controller.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/app_button.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/base_scaffold.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/common_app_bar.dart';
+import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
+import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 import 'package:towtrackwhiz/Core/Routes/app_route.dart';
 import 'package:towtrackwhiz/View/Profile/vehicle_detail_page.dart';
 
 import '../../Core/Common/Widgets/toasts.dart';
-import '../../Core/Constants/app_strings.dart';
 import '../Common/vehicle_card.dart';
 
 class VehicleScreen extends GetView<ProfileController> {
@@ -18,32 +19,64 @@ class VehicleScreen extends GetView<ProfileController> {
   @override
   Widget build(BuildContext context) {
     return BaseScaffold(
-      appBar: commonAppBar,
-      // appBar: AppBar(
-      //   iconTheme: IconThemeData(color: AppColors.primary),
-      //   backgroundColor: AppColors.scaffoldBgColor,
-      //   surfaceTintColor: AppColors.scaffoldBgColor,
-      //   title: Image.asset(ImgPath.appLogo, width: context.width * 0.5),
-      // ),
+      appBar: profileSectionAppBar("My Vehicles"),
       body: Obx(() {
         if (controller.isVehicleLoading.value) {
-          return Center(child: CircularProgressIndicator());
+          return Center(
+            child: CircularProgressIndicator(color: AppColors.primary),
+          );
         }
+
         if (controller.vehiclesList.isEmpty) {
           return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 10.w,
             children: [
-              Text(
-                AppHeadings.registeredVehicles,
-                style: Get.textTheme.headlineMedium,
-              ),
-              10.verticalSpace,
               Expanded(
                 child: Center(
-                  child: Text(
-                    Strings.noRecordFound,
-                    style: context.textTheme.titleLarge,
+                  child: Container(
+                    width: double.infinity,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 18.w,
+                      vertical: 24.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFE9FAF8),
+                      borderRadius: BorderRadius.circular(18.r),
+                      border: Border(
+                        left: BorderSide(
+                          color: AppColors.primary,
+                          width: 4.w,
+                        ),
+                      ),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.directions_car_outlined,
+                          color: AppColors.primary,
+                          size: 42.sp,
+                        ),
+                        10.verticalSpace,
+                        Text(
+                          Strings.noRecordFound,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: const Color(0xFF102C3E),
+                            fontSize: 16.sp,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        5.verticalSpace,
+                        Text(
+                          "Add your vehicle to manage it here.",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: const Color(0xFF536873),
+                            fontSize: 12.sp,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -57,15 +90,9 @@ class VehicleScreen extends GetView<ProfileController> {
             ],
           );
         }
+
         return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 10.w,
           children: [
-            Text(
-              AppHeadings.registeredVehicles,
-              style: Get.textTheme.headlineMedium,
-            ),
-            10.verticalSpace,
             Expanded(
               child: ListView.separated(
                 itemCount: controller.vehiclesList.length,
@@ -77,7 +104,7 @@ class VehicleScreen extends GetView<ProfileController> {
                     plate: vehicle.licensePlate!,
                     model: vehicle.model!,
                     onDelete: () async {
-                      var response = await ToastAndDialog.confirmation(
+                      final response = await ToastAndDialog.confirmation(
                         title: ToastMsg.deleteVehicle,
                         message: ToastMsg.areYouSureToDelVehicle,
                       );
