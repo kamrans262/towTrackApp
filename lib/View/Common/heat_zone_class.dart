@@ -123,4 +123,5 @@ class HeatmapWidget extends GetView<HomeController> {
       ),
       isScrollControlled: true,
     );
-  }}
+  }
+}
