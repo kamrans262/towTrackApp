@@ -99,6 +99,80 @@ class AuthRepo extends ApiClient {
     }
   }
 
+  Future<Map<String, dynamic>?> requestSignupOtp({
+    required String name,
+    required String email,
+    required String password,
+    required String confirmPassword,
+  }) async {
+    final response = await post<Map<String, dynamic>>(
+      "register",
+      body: {
+        "name": name,
+        "email": email,
+        "password": password,
+        "confirm_password": confirmPassword,
+      },
+    );
+    if (response.data != null) return response.data;
+    throw http.ClientException(response.message ?? 'Unable to send OTP.');
+  }
+
+  Future<Map<String, dynamic>?> requestForgotPasswordCode({
+    required String email,
+  }) async {
+    final response = await post<Map<String, dynamic>>(
+      "forgot-password",
+      body: {"email": email},
+    );
+    if (response.data != null) return response.data;
+    throw http.ClientException(response.message ?? 'Unable to send OTP.');
+  }
+
+  Future<Map<String, dynamic>?> verifyCode({
+    required String email,
+    required String code,
+    required String purpose,
+    String? name,
+    String? password,
+    String? confirmPassword,
+    String? deviceToken,
+  }) async {
+    final response = await post<Map<String, dynamic>>(
+      "verify-code",
+      body: {
+        "email": email,
+        "code": code,
+        "purpose": purpose,
+        if (name != null) "name": name,
+        if (password != null) "password": password,
+        if (confirmPassword != null) "confirm_password": confirmPassword,
+        if (deviceToken != null) "device_token": deviceToken,
+      },
+    );
+    if (response.data != null) return response.data;
+    throw http.ClientException(response.message ?? 'Invalid OTP.');
+  }
+
+  Future<Map<String, dynamic>?> resetPassword({
+    required String email,
+    required String code,
+    required String password,
+    required String confirmPassword,
+  }) async {
+    final response = await post<Map<String, dynamic>>(
+      "reset-password",
+      body: {
+        "email": email,
+        "code": code,
+        "password": password,
+        "confirm_password": confirmPassword,
+      },
+    );
+    if (response.data != null) return response.data;
+    throw http.ClientException(response.message ?? 'Unable to reset password.');
+  }
+
   Future<String?> deleteProfile() async {
     try {
       var response = await post("delete/profile");
