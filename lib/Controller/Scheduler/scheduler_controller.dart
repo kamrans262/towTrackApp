@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:towtrackwhiz/Core/Common/helper.dart';
+import 'package:towtrackwhiz/app_config.dart';
 
 import '../../Core/Constants/app_strings.dart';
 import '../../Core/Utils/log_util.dart';
@@ -38,7 +39,15 @@ Future<void> locationCallbackTopLevel() async {
 
       if (authInfo.user?.id != null) {
         var response = await http.post(
-          Uri.parse("https://towtrack.devdioxide.com/api/location"),
+          Uri.parse(
+            "${(() {
+              final configured = AppConfig.rootURL;
+              final base = (configured == null || configured.trim().isEmpty)
+                  ? "https://1.dynamicdev.tech/api/"
+                  : configured.trim();
+              return "${base.endsWith('/') ? base : "$base/"}location";
+            })()}"
+          ),
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json',
