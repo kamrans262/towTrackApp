@@ -573,39 +573,107 @@ class HomeController extends GetxController {
 
   Widget _zoneDetailsSheet(HeatZone zone) {
     final formatter = DateFormat.yMMMd().add_jm();
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: const BoxDecoration(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
-        color: Colors.white,
-      ),
+    final zoneColor = _colorFromCategory(zone.colorCategory);
+
+    return TowTrackSheetShell(
+      title: "${zone.colorCategory.toUpperCase()} zone",
+      subtitle: "Recent towing activity in this area",
+      icon: Icons.warning_amber_rounded,
       child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Container(
-                width: 12,
-                height: 12,
-                color: _colorFromCategory(zone.colorCategory),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                '${zone.colorCategory.toUpperCase()} • ${zone.score} pts',
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-            ],
+          Container(
+            padding: EdgeInsets.all(14.w),
+            decoration: BoxDecoration(
+              color: zoneColor.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(16.r),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 16.w,
+                  height: 16.w,
+                  decoration: BoxDecoration(
+                    color: zoneColor,
+                    borderRadius: BorderRadius.circular(5.r),
+                  ),
+                ),
+                SizedBox(width: 10.w),
+                Expanded(
+                  child: Text(
+                    "${zone.score} activity points",
+                    style: TextStyle(
+                      color: AppColors.black,
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                Text(
+                  "${zone.alertCount} alerts",
+                  style: TextStyle(
+                    color: AppColors.black,
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: 8),
-          Text('${zone.alertCount} alerts reported recently'),
-          const SizedBox(height: 4),
-          Text(
-            'Last updated: ${formatter.format(zone.lastUpdated)}',
-            style: const TextStyle(fontSize: 12, color: Colors.black54),
+          SizedBox(height: 12.h),
+          _buildSheetInfoRow(
+            icon: Icons.notifications_active_outlined,
+            label: "Recent alerts",
+            value: "${zone.alertCount}",
+          ),
+          SizedBox(height: 10.h),
+          _buildSheetInfoRow(
+            icon: Icons.schedule_rounded,
+            label: "Last updated",
+            value: formatter.format(zone.lastUpdated),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildSheetInfoRow({
+    required IconData icon,
+    required String label,
+    required String value,
+  }) {
+    return Row(
+      children: [
+        Container(
+          width: 34.w,
+          height: 34.w,
+          decoration: BoxDecoration(
+            color: AppColors.lightPrimary,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(icon, color: AppColors.primary, size: 18.sp),
+        ),
+        SizedBox(width: 10.w),
+        Expanded(
+          child: Text(
+            label,
+            style: TextStyle(
+              color: AppColors.hintColor,
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        Text(
+          value,
+          textAlign: TextAlign.right,
+          style: TextStyle(
+            color: AppColors.black,
+            fontSize: 13.sp,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
     );
   }
 
