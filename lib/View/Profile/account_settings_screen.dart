@@ -20,8 +20,7 @@ class AccountSettingsScreen extends GetView<ProfileController> {
   Widget build(BuildContext context) {
     return BaseScaffold(
       appBar: profileSectionAppBar("Account Settings"),
-      body: Center(
-        child: SingleChildScrollView(
+      body: SingleChildScrollView(
           child: Obx(() {
             if (controller.isProfileLoading.value) {
               return Center(child: CircularProgressIndicator());
@@ -101,7 +100,6 @@ class AccountSettingsScreen extends GetView<ProfileController> {
             );
           }),
         ),
-      ),
       bottomNavigationBar: Obx(
         () => SafeArea(
           top: false,
