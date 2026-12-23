@@ -4,11 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/base_scaffold.dart';
+import 'package:towtrackwhiz/Core/Notify/notification_service.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 
 import '../../Controller/Dashboard/dashboard_controller.dart';
 import '../../Core/Common/Widgets/toasts.dart';
+import '../../Core/Routes/app_route.dart';
 
 class DashboardScreen extends GetView<DashboardController> {
   const DashboardScreen({super.key});
@@ -41,32 +43,6 @@ class DashboardScreen extends GetView<DashboardController> {
               controller.currentIndex.value == 0
                   ? EdgeInsets.zero
                   : EdgeInsets.all(16.w),
-          floatingActionButton:
-              controller.isDashboardLoading.value
-                  ? null
-                  : ((controller.currentIndex.value == 0)
-                      ? FloatingActionButton.extended(
-                        backgroundColor: AppColors.primary,
-                        elevation: 8,
-                        extendedPadding: EdgeInsets.symmetric(horizontal: 20.w),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(18.r),
-                        ),
-                        icon: Image.asset(
-                          ImgPath.announcementIcon,
-                          height: 24.w,
-                          width: 24.w,
-                        ),
-                        label: Text(
-                          Strings.reportTow,
-                          style: Get.textTheme.headlineSmall?.copyWith(
-                            color: AppColors.white,
-                          ),
-                        ),
-                        onPressed: controller.showReportTowActivityDialog,
-                      )
-                      : null),
-          floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
           bottomNavigationBar:
               controller.isDashboardLoading.value
                   ? null
@@ -88,10 +64,12 @@ class DashboardScreen extends GetView<DashboardController> {
     return AppBar(
       automaticallyImplyLeading: false,
       titleSpacing: 20.w,
-      toolbarHeight: 54.h,
+      toolbarHeight: 48.h,
       backgroundColor: AppColors.scaffoldBgColor,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
+      centerTitle: false,
+      actions: [_notificationAction()],
       title: Text(
         titles[selectedIndex],
         maxLines: 1,
@@ -112,6 +90,82 @@ class DashboardScreen extends GetView<DashboardController> {
       ),
     );
   }
+
+  Widget _notificationAction() {
+    final notificationService = NotificationService();
+
+    return Obx(() {
+      final count = notificationService.unreadCount;
+      final label = count > 99 ? '99+' : count.toString();
+
+      return Padding(
+        padding: EdgeInsets.only(right: 14.w),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: () => Get.toNamed(AppRoute.notificationsScreen),
+            customBorder: const CircleBorder(),
+            child: SizedBox(
+              width: 38.w,
+              height: 38.w,
+              child: Stack(
+                clipBehavior: Clip.none,
+                alignment: Alignment.center,
+                children: [
+                  Container(
+                    width: 36.w,
+                    height: 36.w,
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: const Color(0xFFE2ECEB)),
+                    ),
+                    child: Icon(
+                      Icons.notifications_none_rounded,
+                      color: AppColors.black,
+                      size: 20.sp,
+                    ),
+                  ),
+                  if (count > 0)
+                    Positioned(
+                      right: -2.w,
+                      top: -3.h,
+                      child: Container(
+                        constraints: BoxConstraints(
+                          minWidth: 17.w,
+                          minHeight: 17.w,
+                        ),
+                        padding: EdgeInsets.symmetric(horizontal: 4.w),
+                        decoration: BoxDecoration(
+                          color: AppColors.redColor,
+                          shape: count > 9 ? BoxShape.rectangle : BoxShape.circle,
+                          borderRadius:
+                              count > 9 ? BorderRadius.circular(9.r) : null,
+                          border: Border.all(
+                            color: AppColors.scaffoldBgColor,
+                            width: 2,
+                          ),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          label,
+                          style: TextStyle(
+                            color: AppColors.white,
+                            fontSize: 9.sp,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    });
+  }
+
 
   Widget _buildBottomNavigationBar(DashboardController controller) {
     final selectedIndex = controller.currentIndex.value;
