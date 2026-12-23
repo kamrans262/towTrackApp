@@ -68,7 +68,9 @@ class EarningProgressCard extends GetView<ProfileController> {
               ),
             ),
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+              height: 32.h,
+              padding: EdgeInsets.symmetric(horizontal: 12.w),
+              alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: AppColors.white,
                 borderRadius: BorderRadius.circular(18.r),
