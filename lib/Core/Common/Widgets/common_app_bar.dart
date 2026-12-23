@@ -20,3 +20,32 @@ AppBar? get commonAppBar {
     ),
   );
 }
+
+
+PreferredSizeWidget profileSectionAppBar(String title) {
+  return AppBar(
+    automaticallyImplyLeading: true,
+    leading: const BackButton(),
+    leadingWidth: 52.w,
+    titleSpacing: 0,
+    centerTitle: false,
+    backgroundColor: AppColors.white,
+    surfaceTintColor: Colors.transparent,
+    elevation: 0,
+    title: Text(
+      title,
+      style: TextStyle(
+        color: const Color(0xFF102C3E),
+        fontSize: 19.sp,
+        fontWeight: FontWeight.w800,
+      ),
+    ),
+    bottom: PreferredSize(
+      preferredSize: Size.fromHeight(1.h),
+      child: Container(
+        height: 1.h,
+        color: const Color(0xFFE8EEEE),
+      ),
+    ),
+  );
+}
