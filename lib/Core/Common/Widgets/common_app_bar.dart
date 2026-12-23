@@ -27,6 +27,10 @@ PreferredSizeWidget profileSectionAppBar(String title) {
     automaticallyImplyLeading: true,
     leading: const BackButton(),
     leadingWidth: 52.w,
+    iconTheme: IconThemeData(
+      color: AppColors.primary,
+      size: 23.sp,
+    ),
     titleSpacing: 0,
     centerTitle: false,
     backgroundColor: AppColors.white,
