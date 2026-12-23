@@ -176,7 +176,6 @@ class ProfileScreen extends GetView<ProfileController> {
                 ),
               ),
               10.verticalSpace,
-              10.verticalSpace,
               _menuTile(
                 ImgPath.myVehicleIcon,
                 AppHeadings.myVehicles,
