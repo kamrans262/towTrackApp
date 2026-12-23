@@ -103,7 +103,7 @@ class TowTrackSheetShell extends StatelessWidget {
       top: false,
       child: Container(
         width: double.infinity,
-        padding: EdgeInsets.fromLTRB(20.w, 10.h, 20.w, 18.h),
+        padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 6.h),
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.vertical(top: Radius.circular(26.r)),
@@ -136,7 +136,7 @@ class TowTrackSheetShell extends StatelessWidget {
               icon: icon,
               onClose: onClose ?? () => Navigator.of(context).maybePop(),
             ),
-            SizedBox(height: 18.h),
+            SizedBox(height: 14.h),
             child,
           ],
         ),
