@@ -124,9 +124,9 @@ class MapPickerScreen extends GetView<HomeController> {
               "Pick Location",
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: const Color(0xFF102C3E),
-                fontSize: 19.sp,
-                fontWeight: FontWeight.w800,
+                color: AppColors.black,
+                fontSize: 18.sp,
+                fontWeight: FontWeight.w700,
                 letterSpacing: -0.2,
               ),
             ),
@@ -148,13 +148,6 @@ class MapPickerScreen extends GetView<HomeController> {
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.vertical(top: Radius.circular(30.r)),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x350C5157),
-            blurRadius: 24,
-            offset: Offset(0, -6),
-          ),
-        ],
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
