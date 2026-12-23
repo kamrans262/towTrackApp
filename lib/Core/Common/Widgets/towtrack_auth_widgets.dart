@@ -107,7 +107,7 @@ class TowTrackAuthHeader extends StatefulWidget {
 }
 
 class _TowTrackAuthHeaderState extends State<TowTrackAuthHeader>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _entranceController;
   late final AnimationController _pulseController;
   late final CurvedAnimation _headingFade;
