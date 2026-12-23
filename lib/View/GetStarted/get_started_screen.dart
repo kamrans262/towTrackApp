@@ -84,8 +84,8 @@ class _TowTruckAnimation extends StatefulWidget {
 class _TowTruckAnimationState extends State<_TowTruckAnimation>
     with SingleTickerProviderStateMixin {
   static const _frameCount = 16;
-  static const _loadDuration = 2880;
-  static const _travelDuration = 1200;
+  static const _loadDuration = 3600;
+  static const _travelDuration = 2000;
   static const _totalDuration = _loadDuration + (_travelDuration * 2);
   static const _imageAspectRatio = 312 / 114;
 
@@ -118,6 +118,18 @@ class _TowTruckAnimationState extends State<_TowTruckAnimation>
               child: AnimatedBuilder(
                 animation: _controller,
                 builder: (context, child) {
+                  if (_controller.isCompleted) {
+                    return SizedBox(
+                      width: constraints.maxWidth,
+                      height: constraints.maxHeight,
+                      child: Image.asset(
+                        ImgPath.towTruckFinal,
+                        fit: BoxFit.fill,
+                        filterQuality: FilterQuality.high,
+                      ),
+                    );
+                  }
+
                   final elapsed = _controller.value * _totalDuration;
                   final frame = elapsed < _loadDuration
                       ? (elapsed / (_loadDuration / _frameCount))
