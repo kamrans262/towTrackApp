@@ -5,8 +5,10 @@ import 'package:get_storage/get_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/toasts.dart';
+import 'package:towtrackwhiz/View/Auth/otp_screen.dart';
 
 import '../../Core/Constants/app_strings.dart';
+import '../../Core/Routes/app_route.dart';
 import '../../Core/Utils/log_util.dart';
 import 'auth_controller.dart';
 
@@ -57,25 +59,24 @@ class SignUpController extends GetxController {
         firebaseMessaging: firebaseMessaging,
       );
       _deviceToken = deviceToken;
-      final signUpResponse = await authController.signup(
+      final otpResponse = await authController.requestSignupOtp(
         name: name,
         email: email,
         password: password,
         confirmPassword: confirmPass,
-        deviceToken: _deviceToken ?? "",
       );
-      if (signUpResponse != null && signUpResponse.user?.id != null) {
-        // Get.back();
-        ToastAndDialog.showCustomSnackBar(
-          "${signUpResponse.user?.email} account has been created successfully",
+      if (otpResponse != null) {
+        Get.toNamed(
+          AppRoute.otpVerification,
+          arguments: {
+            'email': email,
+            'purpose': 'signup',
+            'name': name,
+            'password': password,
+            'confirmPassword': confirmPass,
+            'deviceToken': _deviceToken ?? '',
+          },
         );
-        if (isRememberMe.value) {
-          // await _storage!.write(GetStorageKeys.credentials,
-          //     email + AppInfo.splitSeparator + password);
-        } else {
-          await _storage!.write(GetStorageKeys.credentials, null);
-        }
-        await _storage!.write(GetStorageKeys.authInfo, signUpResponse.toJson());
       }
     }
   }
