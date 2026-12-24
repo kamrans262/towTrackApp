@@ -32,7 +32,7 @@ class DashboardScreen extends GetView<DashboardController> {
       child: Obx(() {
         final selectedIndex = controller.currentIndex.value;
         final overlaysScrollableContent =
-            selectedIndex == 1 || selectedIndex == 3 || selectedIndex == 4;
+            selectedIndex == 1 || selectedIndex == 3;
         final pagePadding =
             selectedIndex == 0 || selectedIndex == 4
                 ? EdgeInsets.zero
