@@ -210,7 +210,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             ),
           ),
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -457,40 +457,4 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
     );
   }
 
-}
-
-class _ParkingHeroClipper extends CustomClipper<Path> {
-  @override
-  Path getClip(Size size) {
-    final width = size.width;
-    final height = size.height;
-    return Path()
-      ..moveTo(0, 0)
-      ..lineTo(width, 0)
-      ..lineTo(width, height * 0.875)
-      ..cubicTo(
-        width * 0.86, height * 0.89,
-        width * 0.81, height * 0.94,
-        width * 0.70, height * 0.94,
-      )
-      ..cubicTo(
-        width * 0.57, height * 0.95,
-        width * 0.51, height * 0.92,
-        width * 0.43, height * 0.90,
-      )
-      ..cubicTo(
-        width * 0.33, height * 0.87,
-        width * 0.24, height * 0.85,
-        width * 0.16, height * 0.87,
-      )
-      ..cubicTo(
-        width * 0.10, height * 0.88,
-        width * 0.04, height * 0.91,
-        0, height * 0.925,
-      )
-      ..close();
-  }
-
-  @override
-  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
 }
