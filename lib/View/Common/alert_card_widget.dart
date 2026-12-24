@@ -43,162 +43,210 @@ class AlertCardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isVerified = status.toLowerCase() == "verified";
+
     return Container(
-      padding: EdgeInsets.all(10.w),
-      margin: EdgeInsets.symmetric(vertical: 3.w),
+      margin: EdgeInsets.symmetric(vertical: 7.h),
       decoration: BoxDecoration(
         color: tileColor ?? AppColors.white,
-        borderRadius: BorderRadius.circular(10.r),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 10.w,
-        children: [
-          CircleAvatar(
-            backgroundColor:
-                isVerified ? AppColors.greenColor : AppColors.lightRed,
-            child: Center(
-              child:
-                  isVerified
-                      ? Icon(Icons.check, color: AppColors.white, size: 20.w)
-                      : Image.asset(
-                        ImgPath.alertIcon,
-                        height: 20.w,
-                        width: 20.w,
-                      ),
-            ),
+        borderRadius: BorderRadius.circular(18.r),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.18)),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withValues(alpha: 0.09),
+            blurRadius: 16.r,
+            offset: Offset(0, 6.h),
           ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 5.w,
-              children: [
-                Container(
-                  padding: EdgeInsets.symmetric(
-                    vertical: 5.w,
-                    horizontal: 10.w,
-                  ),
-                  decoration: BoxDecoration(
-                    color:
-                        isVerified
-                            ? AppColors.lightGreenColor
-                            : AppColors.lightRed,
-                    borderRadius: BorderRadius.circular(20.r),
-                  ),
-                  child: Text(
-                    isVerified ? Strings.verified : Strings.emergency,
-                    style: Get.textTheme.bodyMedium?.copyWith(
-                      color:
-                          isVerified
-                              ? AppColors.greenColor
-                              : AppColors.redColor,
-                    ),
-                  ),
-                ),
-                Text(
-                  TowEventExtension.fromValue(title)!.label,
-                  style: Get.textTheme.labelLarge,
-                ),
-                GestureDetector(
-                  onTap: () {
-                    openMap(double.parse(latitude), double.parse(longitude));
-                  },
-                  child: Row(
-                    spacing: 5.w,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Flexible(
-                        child: Text(location, style: Get.textTheme.bodyMedium),
-                      ),
-                      Image.asset(
-                        ImgPath.locationIcon,
-                        height: 15.w,
-                        width: 15.w,
-                      ),
-                    ],
-                  ),
-                ),
-                Row(
-                  spacing: 10.w,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.start,
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(18.r),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(width: 5.w, color: AppColors.primary),
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(14.w, 13.h, 14.w, 12.h),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
-                      spacing: 3.w,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        GestureDetector(
-                          onTap: onTapUpVote,
-                          child: Icon(
-                            Icons.keyboard_arrow_up,
-                            color: AppColors.greenColor,
-                            size: 28.w,
+                        Container(
+                          width: 34.w,
+                          height: 34.w,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color:
+                                isVerified
+                                    ? AppColors.lightGreenColor
+                                    : AppColors.lightRed.withValues(alpha: 0.35),
+                            shape: BoxShape.circle,
+                          ),
+                          child:
+                              isVerified
+                                  ? Icon(
+                                    Icons.check_rounded,
+                                    color: AppColors.greenColor,
+                                    size: 21.w,
+                                  )
+                                  : Image.asset(
+                                    ImgPath.alertIcon,
+                                    height: 19.w,
+                                    width: 19.w,
+                                  ),
+                        ),
+                        SizedBox(width: 8.w),
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 11.w,
+                            vertical: 5.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color:
+                                isVerified
+                                    ? AppColors.lightGreenColor
+                                    : AppColors.lightRed.withValues(alpha: 0.28),
+                            borderRadius: BorderRadius.circular(20.r),
+                          ),
+                          child: Text(
+                            isVerified ? Strings.verified : Strings.emergency,
+                            style: Get.textTheme.bodyMedium?.copyWith(
+                              color:
+                                  isVerified
+                                      ? AppColors.greenColor
+                                      : AppColors.redColor,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
+                        const Spacer(),
                         Text(
-                          upVote,
-                          style: TextStyle(
-                            fontSize: 18.sp,
-                            color: Colors.black54,
+                          Helper.timeAgo(time),
+                          style: Get.textTheme.bodySmall?.copyWith(
+                            color: AppColors.greyColor,
                           ),
                         ),
                       ],
                     ),
-                    // Row(
-                    //   spacing: 3.w,
-                    //   crossAxisAlignment: CrossAxisAlignment.center,
-                    //   mainAxisAlignment: MainAxisAlignment.center,
-                    //   children: [
-                    //     GestureDetector(
-                    //       onTap: onTapDownVote,
-                    //       child: Icon(
-                    //         Icons.keyboard_arrow_down,
-                    //         color: AppColors.redColor,
-                    //         size: 28.w,
-                    //       ),
-                    //     ),
-                    //     Text(
-                    //       downVote,
-                    //       style: TextStyle(
-                    //         fontSize: 18.sp,
-                    //         color: Colors.black54,
-                    //       ),
-                    //     ),
-                    //   ],
-                    // ),
+                    SizedBox(height: 10.h),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                TowEventExtension.fromValue(title)?.label ??
+                                    title,
+                                style: Get.textTheme.titleMedium?.copyWith(
+                                  color: const Color(0xFF122536),
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              SizedBox(height: 3.h),
+                              GestureDetector(
+                                onTap: () {
+                                  openMap(
+                                    double.parse(latitude),
+                                    double.parse(longitude),
+                                  );
+                                },
+                                child: Text(
+                                  location,
+                                  style: Get.textTheme.bodyMedium?.copyWith(
+                                    color: const Color(0xFF344054),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(width: 10.w),
+                        if (imgUrl.isNotEmpty)
+                          GestureDetector(
+                            onTap: () {
+                              Get.to(() => EnlargeImageView(path: imgUrl));
+                            },
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(14.r),
+                              child: CommonCacheImage(
+                                imgUrl: imgUrl,
+                                height: 48.w,
+                                width: 48.w,
+                              ),
+                            ),
+                          )
+                        else
+                          Material(
+                            color: AppColors.lightPrimary,
+                            borderRadius: BorderRadius.circular(14.r),
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(14.r),
+                              onTap: () {
+                                openMap(
+                                  double.parse(latitude),
+                                  double.parse(longitude),
+                                );
+                              },
+                              child: SizedBox(
+                                height: 48.w,
+                                width: 48.w,
+                                child: Icon(
+                                  Icons.location_on_rounded,
+                                  color: AppColors.redColor,
+                                  size: 27.w,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    SizedBox(height: 12.h),
+                    Material(
+                      color: AppColors.lightPrimary,
+                      borderRadius: BorderRadius.circular(24.r),
+                      child: InkWell(
+                        onTap: onTapUpVote,
+                        borderRadius: BorderRadius.circular(24.r),
+                        child: Container(
+                          height: 40.h,
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(24.r),
+                            border: Border.all(
+                              color: AppColors.primary,
+                              width: 1.5.w,
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.thumb_up_alt_rounded,
+                                color: AppColors.primary,
+                                size: 19.w,
+                              ),
+                              SizedBox(width: 8.w),
+                              Text(
+                                upVote,
+                                style: Get.textTheme.titleSmall?.copyWith(
+                                  color: const Color(0xFF122536),
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                   ],
                 ),
-              ],
-            ),
-          ),
-          Column(
-            spacing: 10.w,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                Helper.timeAgo(time),
-                style: Get.textTheme.labelLarge?.copyWith(
-                  color: AppColors.greyColor.withValues(alpha: 0.9),
-                ),
               ),
-              if (imgUrl.isNotEmpty)
-                GestureDetector(
-                  onTap: () {
-                    Get.to(() => EnlargeImageView(path: imgUrl));
-                  },
-                  child: CommonCacheImage(
-                    imgUrl: imgUrl,
-                    height: 70.w,
-                    width: 70.w,
-                  ),
-                ),
-              // else
-              //   Image.asset(ImgPath.tow1Png, height: 70.w, width: 70.w),
-            ],
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }
