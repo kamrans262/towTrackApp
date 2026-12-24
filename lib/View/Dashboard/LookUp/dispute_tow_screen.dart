@@ -892,21 +892,6 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
         ),
       );
 
-  InputDecoration _fieldDecoration(String hint) => InputDecoration(
-        hintText: hint,
-        filled: true,
-        fillColor: AppColors.lightPrimary,
-        contentPadding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15.r),
-          borderSide: const BorderSide(color: Color(0xFFE0E8E9)),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15.r),
-          borderSide: BorderSide(color: AppColors.primary, width: 1.4.w),
-        ),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(15.r)),
-      );
 }
 
 class _StatePickerSheet extends StatelessWidget {
