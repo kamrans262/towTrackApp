@@ -60,11 +60,10 @@ class AlertCardWidget extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(18.r),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        child: Stack(
           children: [
-            Container(width: 5.w, color: AppColors.primary),
-            Expanded(
+            Padding(
+              padding: EdgeInsets.only(left: 5.w),
               child: Padding(
                 padding: EdgeInsets.fromLTRB(14.w, 13.h, 14.w, 12.h),
                 child: Column(
@@ -243,6 +242,15 @@ class AlertCardWidget extends StatelessWidget {
                     ),
                   ],
                 ),
+              ),
+            ),
+            Positioned(
+              left: 0,
+              top: 0,
+              bottom: 0,
+              width: 5.w,
+              child: const DecoratedBox(
+                decoration: BoxDecoration(color: AppColors.primary),
               ),
             ),
           ],
