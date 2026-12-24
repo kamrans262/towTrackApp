@@ -75,6 +75,13 @@ class HomeScreen extends GetView<HomeController> {
             right: 16.w,
             child: _buildMapSelection(),
           ),
+          if (homeTabController.selectedTabIndex.value == 1)
+            Positioned(
+              top: 76.h,
+              left: 16.w,
+              right: 16.w,
+              child: _buildPatternStatus(),
+            ),
           if (onReportTow != null)
             Positioned(
               bottom: 14.h,
@@ -83,6 +90,40 @@ class HomeScreen extends GetView<HomeController> {
               child: _buildActionDock(),
             ),
         ],
+      );
+    });
+  }
+
+  Widget _buildPatternStatus() {
+    return Obx(() {
+      final message = controller.observedPatternsError.value;
+      if (message.isEmpty || controller.isObservedPatternsLoading.value) {
+        return const SizedBox.shrink();
+      }
+      return Container(
+        padding: EdgeInsets.symmetric(horizontal: 13.w, vertical: 10.h),
+        decoration: BoxDecoration(
+          color: AppColors.white.withValues(alpha: 0.96),
+          borderRadius: BorderRadius.circular(14.r),
+          border: Border.all(color: const Color(0xFFD8E3E2)),
+          boxShadow: const [
+            BoxShadow(color: Color(0x180C5157), blurRadius: 10, offset: Offset(0, 3)),
+          ],
+        ),
+        child: Row(children: [
+          Expanded(
+            child: Text(
+              message,
+              style: TextStyle(color: const Color(0xFF536873), fontSize: 11.sp, height: 1.3),
+            ),
+          ),
+          IconButton(
+            visualDensity: VisualDensity.compact,
+            tooltip: 'Retry loading towing patterns',
+            onPressed: controller.loadObservedZones,
+            icon: Icon(Icons.refresh_rounded, color: AppColors.primary, size: 20.sp),
+          ),
+        ]),
       );
     });
   }
