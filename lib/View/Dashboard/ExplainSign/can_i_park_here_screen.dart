@@ -4,6 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/app_button.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/base_scaffold.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/common_app_bar.dart';
@@ -20,6 +22,8 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
   final _picker = ImagePicker();
   final _repo = DashboardRepo();
   final _city = TextEditingController();
+  final _followUp = TextEditingController();
+  int? _feedback;
   final List<XFile> _photos = [];
   int? _stayMinutes;
   bool _loading = false;
@@ -27,8 +31,26 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
   Map<String, dynamic>? _result;
 
   @override
+  void initState() {
+    super.initState();
+    _loadCity();
+  }
+
+  Future<void> _loadCity() async {
+    try {
+      final position = await Geolocator.getCurrentPosition();
+      final places = await placemarkFromCoordinates(position.latitude, position.longitude);
+      final place = places.isNotEmpty ? (places.first.locality ?? places.first.subAdministrativeArea) : null;
+      if (mounted && _city.text.isEmpty && place != null && place.trim().isNotEmpty) {
+        setState(() => _city.text = place.trim());
+      }
+    } catch (_) {}
+  }
+
+  @override
   void dispose() {
     _city.dispose();
+    _followUp.dispose();
     super.dispose();
   }
 
@@ -65,6 +87,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
           'city': _city.text.trim(),
           'observed_at': DateFormat('EEEE, MMMM d, yyyy h:mm a Z').format(DateTime.now()),
           'stay_minutes': _stayMinutes,
+          'question': _followUp.text.trim().isEmpty ? null : _followUp.text.trim(),
         },
         filePaths: {for (var i = 0; i < _photos.length; i++) 'images[$i]': _photos[i].path},
       );
@@ -205,6 +228,39 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                 SizedBox(height: 12.h),
                 Text(_result?['disclaimer']?.toString() ?? 'TowTrackWhiz helps explain parking signs. It is not a legal guarantee. Always check all nearby signs, curb markings, and posted notices.',
                     style: TextStyle(color: AppColors.hintColor, fontSize: 11.sp, height: 1.35)),
+                SizedBox(height: 14.h),
+                Row(children: [
+                  Text('Was this helpful?', style: TextStyle(color: AppColors.black, fontSize: 12.sp, fontWeight: FontWeight.w700)),
+                  const Spacer(),
+                  IconButton(
+                    tooltip: 'Helpful',
+                    onPressed: () => setState(() => _feedback = 1),
+                    icon: Icon(Icons.thumb_up_alt_outlined, color: _feedback == 1 ? AppColors.primary : AppColors.hintColor),
+                  ),
+                  IconButton(
+                    tooltip: 'Not helpful',
+                    onPressed: () => setState(() => _feedback = -1),
+                    icon: Icon(Icons.thumb_down_alt_outlined, color: _feedback == -1 ? AppColors.primary : AppColors.hintColor),
+                  ),
+                ]),
+                SizedBox(height: 8.h),
+                TextField(
+                  controller: _followUp,
+                  textInputAction: TextInputAction.send,
+                  onSubmitted: (_) {
+                    if (_followUp.text.trim().isNotEmpty) _check();
+                  },
+                  decoration: InputDecoration(
+                    hintText: 'Ask a follow-up question',
+                    filled: true,
+                    fillColor: AppColors.lightPrimary,
+                    suffixIcon: IconButton(
+                      onPressed: _loading || _followUp.text.trim().isEmpty ? null : _check,
+                      icon: Icon(Icons.send_rounded, color: AppColors.primary),
+                    ),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(14.r), borderSide: BorderSide.none),
+                  ),
+                ),
               ]),
             ),
           ],
