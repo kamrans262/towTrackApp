@@ -370,6 +370,16 @@ class TowTrackLegendSheet extends StatelessWidget {
             ),
             SizedBox(height: 8.h),
           ],
+          if (footerNote != null) ...[
+            SizedBox(height: 4.h),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                footerNote!,
+                style: TextStyle(color: AppColors.hintColor, fontSize: 11.sp, height: 1.35),
+              ),
+            ),
+          ],
         ],
       ),
     );
