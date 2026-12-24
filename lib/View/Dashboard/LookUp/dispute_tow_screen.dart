@@ -36,11 +36,13 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
   String? towType;
   int step = 0;
   int _transitionDirection = 1;
+  double _progressFrom = 0;
   final answers = <int, String>{};
 
   void _goToStep(int nextStep) {
     setState(() {
       _transitionDirection = nextStep >= step ? 1 : -1;
+      _progressFrom = step / questions.length;
       step = nextStep;
     });
   }
@@ -236,7 +238,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
             ClipRRect(
               borderRadius: BorderRadius.circular(8.r),
               child: TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0, end: step / questions.length),
+                tween: Tween(begin: _progressFrom, end: step / questions.length),
                 duration: const Duration(milliseconds: 380),
                 curve: Curves.easeOutCubic,
                 builder: (context, value, _) => LinearProgressIndicator(
