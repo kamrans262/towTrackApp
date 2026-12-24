@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -22,32 +20,17 @@ class ExplainSignController extends GetxController {
   DashboardRepo? dashboardRepo;
   Rx<ExplainSignModel> explainSignModel = ExplainSignModel().obs;
   Rx<ExplanationHistoryModel> explanationHistoryModel = ExplanationHistoryModel().obs;
+  final RxBool isHistoryLoading = true.obs;
+  final RxString historyError = ''.obs;
   Rx<SignExplanationUIModel?> currentExplanation = Rx<SignExplanationUIModel?>(null);
   RxBool isLoading = false.obs;
 
   RxString displayedText = "".obs;
   String fullResponse = "";
-  int _currentIndex = 0;
-  Timer? _typingTimer;
 
   void startTypingEffect() {
-    displayedText.value = "";
-    _currentIndex = 0;
-    fullResponse = currentExplanation.value?.explanation ?? "";
-
-    _typingTimer?.cancel();
-
-    _typingTimer = Timer.periodic(
-      const Duration(milliseconds: 25),
-          (timer) {
-        if (_currentIndex < fullResponse.length) {
-          displayedText.value += fullResponse[_currentIndex];
-          _currentIndex++;
-        } else {
-          timer.cancel();
-        }
-      },
-    );
+    fullResponse = currentExplanation.value?.explanation ?? '';
+    displayedText.value = fullResponse;
   }
 
   @override
@@ -59,20 +42,24 @@ class ExplainSignController extends GetxController {
 
   @override
   void onClose() {
-    _typingTimer?.cancel();
-    promptController.clear();
-    imagePath.value = Strings.attachFile;
+    promptController.dispose();
     super.onClose();
   }
 
   Future<void> getExplanationHistory() async {
+    isHistoryLoading.value = true;
+    historyError.value = '';
     try {
       final result = await dashboardRepo?.getExplanationHistory();
-
-      explanationHistoryModel.value = result!;
-
+      if (result == null) {
+        throw StateError('Explanation history response was empty');
+      }
+      explanationHistoryModel.value = result;
     } catch (e, s) {
-      Log.d("getExplanationHistory - ExplainSignController", '$e & $s');
+      historyError.value = 'Could not load explanations. Tap to try again.';
+      Log.d('getExplanationHistory - ExplainSignController', '$e & $s');
+    } finally {
+      isHistoryLoading.value = false;
     }
   }
 
@@ -121,11 +108,12 @@ class ExplainSignController extends GetxController {
         reqExplainSignModel.image = imagePath.value;
       }
       reqExplainSignModel.question = promptController.text.trim();
+      explainSignModel.value = ExplainSignModel();
       final result = await dashboardRepo?.explainSignApi(
         model: reqExplainSignModel,
       );
 
-      explainSignModel.value = result!;
+      explainSignModel.value = result ?? ExplainSignModel();
 
     } catch (e, s) {
       Log.d("explainSignData - ExplainSignController", '$e & $s');
