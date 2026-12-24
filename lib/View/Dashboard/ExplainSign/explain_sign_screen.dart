@@ -30,11 +30,11 @@ class ExplainSignScreen extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                'Your explanations',
+                'Your Explanations',
                 style: GoogleFonts.poppins(
                   color: const Color(0xFF102C3E),
                   fontSize: AppTypography.cardTitleSize.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
             ),
@@ -49,11 +49,11 @@ class ExplainSignScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20.r),
                 ),
                 child: Text(
-                  count == 1 ? '1 saved' : '$count saved',
-                  style: GoogleFonts.poppins(
+                  count == 1 ? '1 Saved' : '$count Saved',
+                  style: TextStyle(
                     color: const Color(0xFF087F87),
                     fontSize: AppTypography.eyebrowSize.sp,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: AppTypography.semibold,
                   ),
                 ),
               );
