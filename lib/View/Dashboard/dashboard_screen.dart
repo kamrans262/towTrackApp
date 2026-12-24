@@ -177,15 +177,23 @@ class DashboardScreen extends GetView<DashboardController> {
   Widget _buildBottomNavigationBar(DashboardController controller) {
     final selectedIndex = controller.currentIndex.value;
 
-    return ClipRRect(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppColors.scaffoldBgColor,
-          border: const Border(
-            top: BorderSide(color: Color(0xFFE8EEEE), width: 1),
-          ),
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.scaffoldBgColor,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+        border: const Border(
+          top: BorderSide(color: Color(0xFFE8EEEE), width: 1),
         ),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x1A0C5157),
+            blurRadius: 14,
+            offset: Offset(0, -4),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
         child: SafeArea(
         top: false,
         child: BottomNavigationBar(
