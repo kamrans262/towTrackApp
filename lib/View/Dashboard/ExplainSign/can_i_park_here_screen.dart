@@ -35,6 +35,9 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
   LatLng _mapCenter = const LatLng(52.850596, 7.075753);
   String _mapCityLabel = 'Ter Apel';
   Timer? _citySearchTimer;
+  int _citySearchRevision = 0;
+  int _reverseGeocodeRevision = 0;
+  bool _isCitySearchLoading = false;
 
   @override
   void initState() {
@@ -60,33 +63,50 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
   }
 
   Future<void> _selectMapLocation(LatLng location) async {
+    _citySearchTimer?.cancel();
+    _citySearchRevision++;
     _mapCenter = location;
     await _mapController?.animateCamera(CameraUpdate.newLatLng(location));
     await _updateCityFromMap();
   }
 
-  Future<void> _moveMapToCity(String city) async {
+  Future<void> _moveMapToCity(String city, {int? revision}) async {
     final query = city.trim();
     if (query.length < 2) return;
+    final requestRevision = revision ?? ++_citySearchRevision;
+    if (mounted) setState(() => _isCitySearchLoading = true);
     try {
       final matches = await locationFromAddress(query);
-      if (matches.isEmpty || !mounted) return;
+      if (matches.isEmpty || !mounted || requestRevision != _citySearchRevision) {
+        return;
+      }
       final location = LatLng(matches.first.latitude, matches.first.longitude);
       _mapCenter = location;
       await _mapController?.animateCamera(
         CameraUpdate.newLatLngZoom(location, 13),
       );
-      await _updateCityFromMap();
-    } catch (_) {}
+    } catch (_) {
+      if (mounted && requestRevision == _citySearchRevision) {
+        setState(() => _error = 'Could not find that city. Try another name.');
+      }
+    } finally {
+      if (mounted && requestRevision == _citySearchRevision) {
+        setState(() => _isCitySearchLoading = false);
+      }
+    }
   }
 
   Future<void> _updateCityFromMap() async {
+    final revision = ++_reverseGeocodeRevision;
+    final center = _mapCenter;
     try {
       final places = await placemarkFromCoordinates(
-        _mapCenter.latitude,
-        _mapCenter.longitude,
+        center.latitude,
+        center.longitude,
       );
-      if (!mounted || places.isEmpty) return;
+      if (!mounted || places.isEmpty || revision != _reverseGeocodeRevision) {
+        return;
+      }
       final place = places.first.locality ??
           places.first.subAdministrativeArea ??
           places.first.administrativeArea;
@@ -94,6 +114,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
       setState(() {
         _mapCityLabel = place.trim();
         _city.text = place.trim();
+        _error = null;
       });
     } catch (_) {}
   }
@@ -174,6 +195,9 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
         builder: (context, constraints) {
           final sheetHeight = constraints.maxHeight * 0.64;
           final maxSheetHeight = constraints.maxHeight * 0.75;
+          final visibleMapHeight = constraints.maxHeight - sheetHeight;
+          final markerTop =
+              (visibleMapHeight / 2 - 34.h).clamp(16.h, visibleMapHeight).toDouble();
           return Stack(
             fit: StackFit.expand,
             children: [
@@ -196,7 +220,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                 tiltGesturesEnabled: false,
               ),
               Positioned(
-                top: constraints.maxHeight * 0.12,
+                top: markerTop,
                 left: 0,
                 right: 0,
                 child: IgnorePointer(
@@ -211,7 +235,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                 ),
               ),
               Positioned(
-                top: constraints.maxHeight * 0.12 + 38.h,
+                top: markerTop + 38.h,
                 left: 0,
                 right: 0,
                 child: IgnorePointer(
@@ -250,6 +274,13 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                   border: const Border(
                     top: BorderSide(color: Color(0x220C5157), width: 1),
                   ),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x180C5157),
+                      blurRadius: 18,
+                      offset: Offset(0, -5),
+                    ),
+                  ],
                 ),
                 child: SingleChildScrollView(
                   padding: EdgeInsets.fromLTRB(16.w, 9.h, 16.w, 8.h),
@@ -331,12 +362,16 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             controller: _city,
             keyboardType: TextInputType.streetAddress,
             textInputAction: TextInputAction.search,
-            onSubmitted: _moveMapToCity,
+            onSubmitted: (value) {
+              _citySearchTimer?.cancel();
+              _moveMapToCity(value);
+            },
             onChanged: (value) {
               _citySearchTimer?.cancel();
+              final revision = ++_citySearchRevision;
               _citySearchTimer = Timer(
                 const Duration(milliseconds: 850),
-                () => _moveMapToCity(value),
+                () => _moveMapToCity(value, revision: revision),
               );
             },
             style: TextStyle(
@@ -347,7 +382,19 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             decoration: InputDecoration(
               hintText: 'Enter city',
               prefixIcon: Icon(Icons.location_on_rounded, color: AppColors.primary, size: 23.sp),
-              suffixIcon: Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.primary, size: 25.sp),
+              suffixIcon: _isCitySearchLoading
+                  ? Padding(
+                      padding: EdgeInsets.all(14.w),
+                      child: SizedBox(
+                        width: 16.w,
+                        height: 16.w,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    )
+                  : Icon(Icons.search_rounded, color: AppColors.primary, size: 22.sp),
               filled: true,
               fillColor: AppColors.white,
               contentPadding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
@@ -414,10 +461,38 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
               ],
             ),
           ),
-          if (_error != null) Padding(
-            padding: EdgeInsets.only(top: 9.h),
-            child: Text(_error!, style: TextStyle(color: AppColors.redColor, fontSize: 12.sp)),
-          ),
+          if (_error != null)
+            Padding(
+              padding: EdgeInsets.only(top: 9.h),
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 9.h),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFF0EF),
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.info_outline_rounded,
+                      color: AppColors.redColor,
+                      size: 16.sp,
+                    ),
+                    SizedBox(width: 7.w),
+                    Expanded(
+                      child: Text(
+                        _error!,
+                        style: TextStyle(
+                          color: AppColors.redColor,
+                          fontSize: 11.sp,
+                          height: 1.3,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           SizedBox(height: 12.h),
           if (_loading) const Center(child: CircularProgressIndicator()),
           if (_loading) SizedBox(height: 10.h),
@@ -484,6 +559,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                 TextField(
                   controller: _followUp,
                   textInputAction: TextInputAction.send,
+                  onChanged: (_) => setState(() {}),
                   onSubmitted: (_) {
                     if (_followUp.text.trim().isNotEmpty) _check();
                   },
