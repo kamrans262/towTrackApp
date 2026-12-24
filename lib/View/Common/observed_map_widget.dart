@@ -16,7 +16,7 @@ class ObservedMapWidget extends GetView<HomeController> {
     return Stack(
       children: [
         Obx(() => GoogleMap(
-          polygons: controller.observedPolygons.value,
+          polygons: controller.observedPolygons,
           markers: {}, // NO markers in observed view
           // initialCameraPosition: CameraPosition(
           //   target: LatLng(
