@@ -538,7 +538,6 @@ class ProfileController extends GetxController {
               onColorChanged: (color) {
                 selectedColor = color;
               },
-              showLabel: true,
               pickerAreaHeightPercent: 0.8,
             ),
           ),
@@ -559,7 +558,7 @@ class ProfileController extends GetxController {
               ),
               onPressed: () {
                 colorController.text =
-                    "#${selectedColor.value.toRadixString(16).substring(2).toUpperCase()}";
+                    "#${selectedColor.toARGB32().toRadixString(16).substring(2).toUpperCase()}";
                 Navigator.pop(ctx);
               },
             ),

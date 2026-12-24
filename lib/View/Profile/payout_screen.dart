@@ -434,7 +434,7 @@ class PayoutScreen extends GetView<ProfileController> {
           20.verticalSpace,
           DropdownButtonFormField<PayMethodListResModel>(
             dropdownColor: AppColors.white,
-            value: controller.selectedPayoutMethod.value,
+            initialValue: controller.selectedPayoutMethod.value,
             items:
                 controller.payMethodList.map((pay) {
                   return DropdownMenuItem(

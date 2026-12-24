@@ -290,16 +290,18 @@ String filterLabel(TaskFilter filter) {
   }
 }
 
-enum TowEvent { tow_truck_seen, car_being_towed
-  // , signage_posted
+enum TowEvent {
+  towTruckSeen,
+  carBeingTowed,
+  // signagePosted,
 }
 
 extension TowEventExtension on TowEvent {
   String get label {
     switch (this) {
-      case TowEvent.tow_truck_seen:
+      case TowEvent.towTruckSeen:
         return 'Tow truck seen';
-      case TowEvent.car_being_towed:
+      case TowEvent.carBeingTowed:
         return 'Car being towed';
       // case TowEvent.signage_posted:
       //   return 'Tow signage posted';
@@ -309,9 +311,9 @@ extension TowEventExtension on TowEvent {
   static TowEvent? fromValue(String value) {
     switch (value) {
       case 'tow_truck_seen':
-        return TowEvent.tow_truck_seen;
+        return TowEvent.towTruckSeen;
       case 'car_being_towed':
-        return TowEvent.car_being_towed;
+        return TowEvent.carBeingTowed;
       // case 'signage_posted':
       //   return TowEvent.signage_posted;
       default:
