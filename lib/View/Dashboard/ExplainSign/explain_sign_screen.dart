@@ -40,12 +40,19 @@ class ExplainSignScreen extends StatelessWidget {
               final count =
                   controller.explanationHistoryModel.value.data?.length ?? 0;
               if (count == 0) return const SizedBox.shrink();
-              return Text(
-                count == 1 ? '1 item' : '$count items',
-                style: TextStyle(
-                  color: AppColors.hintColor,
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w600,
+              return Container(
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+                decoration: BoxDecoration(
+                  color: AppColors.lightPrimary,
+                  borderRadius: BorderRadius.circular(20.r),
+                ),
+                child: Text(
+                  count == 1 ? '1 saved' : '$count saved',
+                  style: TextStyle(
+                    color: const Color(0xFF087F87),
+                    fontSize: 10.sp,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               );
             }),
@@ -103,6 +110,23 @@ class ExplainSignScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Container(
+                      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.18),
+                        borderRadius: BorderRadius.circular(20.r),
+                      ),
+                      child: Text(
+                        'PARKING ASSISTANT',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 8.sp,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.7,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 5.h),
                     Text(
                       'Can I Park Here?',
                       style: TextStyle(
@@ -140,7 +164,28 @@ class ExplainSignScreen extends StatelessWidget {
     return Obx(() {
       if (controller.isHistoryLoading.value) {
         return Center(
-          child: CircularProgressIndicator(color: AppColors.primary),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: 28.w,
+                height: 28.w,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  color: AppColors.primary,
+                ),
+              ),
+              SizedBox(height: 10.h),
+              Text(
+                'Loading your saved explanations…',
+                style: TextStyle(
+                  color: const Color(0xFF66747C),
+                  fontSize: 11.sp,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
         );
       }
 
@@ -171,6 +216,15 @@ class ExplainSignScreen extends StatelessWidget {
                       color: const Color(0xFF102C3E),
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  SizedBox(height: 5.h),
+                  Text(
+                    'Tap here to retry',
+                    style: TextStyle(
+                      color: const Color(0xFF087F87),
+                      fontSize: 10.sp,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ],
