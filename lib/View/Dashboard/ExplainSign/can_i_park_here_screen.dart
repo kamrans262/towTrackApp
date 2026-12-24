@@ -115,9 +115,11 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
 
     return BaseScaffold(
       appBar: profileSectionAppBar('Can I Park Here?'),
+      bodyPadding: EdgeInsets.zero,
       body: ListView(
-        padding: EdgeInsets.fromLTRB(36.w, 32.h, 36.w, 24.h),
+        padding: EdgeInsets.only(bottom: 24.h),
         children: [
+          SizedBox(height: 32.h),
           Container(
             height: 155.h,
             padding: EdgeInsets.all(20.w),
@@ -161,7 +163,12 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             ),
           ),
           SizedBox(height: 22.h),
-          Text('Parking signs', style: TextStyle(fontSize: 17.sp, fontWeight: FontWeight.w800, color: AppColors.black)),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Parking signs', style: TextStyle(fontSize: 17.sp, fontWeight: FontWeight.w800, color: AppColors.black)),
           SizedBox(height: 5.h),
           Text('Add up to 3 photos, including arrows and nearby signs.', style: TextStyle(fontSize: 12.sp, color: AppColors.hintColor)),
           SizedBox(height: 20.h),
@@ -346,10 +353,14 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
               ]),
             ),
           ],
+              ],
+            ),
+          ),
         ],
       ),
     );
   }
+
   Widget _photoActionCard({
     required IconData icon,
     required String title,
