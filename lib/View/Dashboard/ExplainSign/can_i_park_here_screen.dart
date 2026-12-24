@@ -119,7 +119,6 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
       body: ListView(
         padding: EdgeInsets.only(bottom: 24.h),
         children: [
-          SizedBox(height: 32.h),
           Container(
             height: 155.h,
             padding: EdgeInsets.all(20.w),
@@ -129,7 +128,6 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
-              borderRadius: BorderRadius.circular(16.r),
             ),
             child: Row(
               children: [
