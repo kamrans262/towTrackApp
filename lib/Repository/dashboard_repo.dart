@@ -365,9 +365,9 @@ class DashboardRepo extends ApiClient {
     }
   }
 
-  Future<TowingPatternsModel?> getAllTowingPatterns() async {
+  Future<TowingPatternsModel?> getAllTowingPatterns({String? city}) async {
     try {
-      var response = await get("towing-patterns");
+      var response = await get("towing-patterns${city == null || city.isEmpty ? "" : "?city=${Uri.encodeQueryComponent(city)}"}");
 
       TowingPatternsModel? towingPatternsModel;
       if (response.data != null) {
@@ -383,9 +383,9 @@ class DashboardRepo extends ApiClient {
     }
   }
 
-  Future<TowingPatternStatModel?> getTowingPatternsStats() async {
+  Future<TowingPatternStatModel?> getTowingPatternsStats({String? city}) async {
     try {
-      var response = await get("towing-patterns/stats");
+      var response = await get("towing-patterns/stats${city == null || city.isEmpty ? "" : "?city=${Uri.encodeQueryComponent(city)}"}");
 
       TowingPatternStatModel? towingPatternStatModel;
       if (response.data != null) {
