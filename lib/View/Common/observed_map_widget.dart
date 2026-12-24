@@ -29,10 +29,11 @@ class ObservedMapWidget extends GetView<HomeController> {
             target: LatLng(29.7604, -95.3698), // Houston
             zoom: controller.zoom.value,
           ),
-          onMapCreated: (c) {
-            if (!controller.observedMapControllerCompleter.isCompleted) {
-              controller.observedMapControllerCompleter.complete(c);
-            }
+          onMapCreated: (mapController) {
+            controller.observedMapController = mapController;
+          },
+          onCameraMove: (position) {
+            controller.observedMapCameraZoom = position.zoom;
           },
           compassEnabled: false,
           zoomControlsEnabled: false,
@@ -46,9 +47,7 @@ class ObservedMapWidget extends GetView<HomeController> {
             children: [
               FloatingActionButton.small(
                 heroTag: 'zoomInObserved',
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14.r),
-                ),
+                shape: const CircleBorder(),
                 backgroundColor: AppColors.white,
                 elevation: 4,
                 onPressed: controller.zoomInObserved,
@@ -61,9 +60,7 @@ class ObservedMapWidget extends GetView<HomeController> {
               SizedBox(height: 8.h),
               FloatingActionButton.small(
                 heroTag: 'zoomOutObserved',
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14.r),
-                ),
+                shape: const CircleBorder(),
                 backgroundColor: AppColors.white,
                 elevation: 4,
                 onPressed: controller.zoomOutObserved,
