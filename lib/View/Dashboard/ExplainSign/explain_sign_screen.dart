@@ -33,7 +33,7 @@ class ExplainSignScreen extends StatelessWidget {
                 style: TextStyle(
                   color: const Color(0xFF102C3E),
                   fontSize: AppTypography.cardTitleSize.sp,
-                  fontWeight: AppTypography.bold,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
             ),
@@ -133,7 +133,7 @@ class ExplainSignScreen extends StatelessWidget {
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: AppTypography.cardTitleSize.sp,
-                        fontWeight: AppTypography.bold,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
                     SizedBox(height: 3.h),
