@@ -15,31 +15,30 @@ class ObservedMapWidget extends GetView<HomeController> {
 
     return Stack(
       children: [
-        Obx(() => GoogleMap(
-          polygons: controller.observedPolygons,
-          markers: {}, // NO markers in observed view
-          // initialCameraPosition: CameraPosition(
-          //   target: LatLng(
-          //     controller.initialLat.value,
-          //     controller.initialLong.value,
-          //   ),
-          //   zoom: 12,
-          // ),
-          initialCameraPosition: CameraPosition(
-            target: LatLng(29.7604, -95.3698), // Houston
-            zoom: controller.zoom.value,
-          ),
-          onMapCreated: (mapController) {
-            controller.observedMapController = mapController;
-          },
-          onCameraMove: (position) {
-            controller.observedMapCameraZoom = position.zoom;
-          },
-          compassEnabled: false,
-          zoomControlsEnabled: false,
-          myLocationEnabled: true,
-          myLocationButtonEnabled: false,
-        )),
+        Obx(() {
+          final currentLocation = controller.currentMarker.value;
+          final initialLocation = currentLocation ??
+              LatLng(controller.initialLat.value, controller.initialLong.value);
+          return GoogleMap(
+            polygons: controller.observedPolygons,
+            markers: {}, // NO markers in observed view
+            initialCameraPosition: CameraPosition(
+              target: initialLocation,
+              zoom: controller.zoom.value,
+            ),
+            onMapCreated: (mapController) {
+              controller.observedMapController = mapController;
+              mapController.moveCamera(CameraUpdate.newLatLng(initialLocation));
+            },
+            onCameraMove: (position) {
+              controller.observedMapCameraZoom = position.zoom;
+            },
+            compassEnabled: false,
+            zoomControlsEnabled: false,
+            myLocationEnabled: true,
+            myLocationButtonEnabled: false,
+          );
+        }),
         Positioned(
           top: 132.w,
           right: 10.w,
