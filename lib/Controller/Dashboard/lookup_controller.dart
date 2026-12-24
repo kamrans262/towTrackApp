@@ -24,6 +24,7 @@ class LookupController extends GetxController {
   @override
   void onInit() {
     dashboardRepo = DashboardRepo();
+    lookupList.assignAll([defaultCity]);
     selectedCity.value = defaultCity;
     getLookupData();
     super.onInit();
@@ -32,10 +33,9 @@ class LookupController extends GetxController {
   Future<void> getLookupData() async {
     try {
       isLookupLoading.value = true;
-      lookupList.clear();
       final result = await dashboardRepo?.getLookups() ?? [];
+      lookupList.assignAll([defaultCity, ...result]);
       if (result.isNotEmpty) {
-        lookupList.assignAll([defaultCity, ...result]);
 
         final currentName = selectedCity.value?.cityName?.trim().toLowerCase();
         final currentSelection = currentName == null ||
@@ -66,6 +66,8 @@ class LookupController extends GetxController {
           }
         }
         selectedCity.value = matchingCity ?? result.first;
+      } else {
+        selectedCity.value = defaultCity;
       }
     } catch (e, s) {
       Log.e("getLookupData - LookupController", "$e\n$s");
