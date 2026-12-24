@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:towtrackwhiz/Controller/Dashboard/explain_sign_controller.dart';
+import 'package:towtrackwhiz/View/Dashboard/ExplainSign/can_i_park_here_screen.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/toasts.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 
@@ -20,6 +21,54 @@ class ExplainSignScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 15.w,
       children: [
+        Padding(
+          padding: EdgeInsets.fromLTRB(18.w, 8.h, 18.w, 0),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(18),
+            onTap: () => Get.to(() => const CanIParkHereScreen()),
+            child: Container(
+              padding: EdgeInsets.all(15.w),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF0AD1DB), Color(0xFF12B7C2)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(18),
+                boxShadow: const [
+                  BoxShadow(color: Color(0x2200AEB8), blurRadius: 14, offset: Offset(0, 5)),
+                ],
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 44.w,
+                    height: 44.w,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Icon(Icons.local_parking_rounded, color: Colors.white, size: 24.sp),
+                  ),
+                  SizedBox(width: 12.w),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Can I Park Here?',
+                          style: TextStyle(color: Colors.white, fontSize: 15.sp, fontWeight: FontWeight.w800)),
+                        SizedBox(height: 3.h),
+                        Text('Scan nearby signs for a right-now answer',
+                          style: TextStyle(color: Colors.white.withValues(alpha: 0.92), fontSize: 11.sp)),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.arrow_forward_ios_rounded, color: Colors.white, size: 17.sp),
+                ],
+              ),
+            ),
+          ),
+        ),
         Obx(() {
           final history = controller.explanationHistoryModel.value.data;
 
