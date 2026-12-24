@@ -606,7 +606,7 @@ class HomeController extends GetxController {
                     "${zone.score} activity points",
                     style: TextStyle(
                       color: AppColors.black,
-                      fontSize: 14.sp,
+                      fontSize: AppTypography.bodySize.sp,
                       fontWeight: AppTypography.semibold,
                     ),
                   ),
@@ -615,7 +615,7 @@ class HomeController extends GetxController {
                   "${zone.alertCount} alerts",
                   style: TextStyle(
                     color: AppColors.black,
-                    fontSize: 13.sp,
+                    fontSize: AppTypography.bodySize.sp,
                     fontWeight: AppTypography.semibold,
                   ),
                 ),
@@ -639,7 +639,7 @@ class HomeController extends GetxController {
             "Patterns based on past reports and public data. Not real-time.",
             style: TextStyle(
               color: AppColors.hintColor,
-              fontSize: 11.sp,
+              fontSize: AppTypography.captionSize.sp,
               height: 1.35,
             ),
           ),
@@ -670,7 +670,7 @@ class HomeController extends GetxController {
             label,
             style: TextStyle(
               color: AppColors.hintColor,
-              fontSize: 12.sp,
+              fontSize: AppTypography.supportingSize.sp,
               fontWeight: AppTypography.semibold,
             ),
           ),
@@ -680,7 +680,7 @@ class HomeController extends GetxController {
           textAlign: TextAlign.right,
           style: TextStyle(
             color: AppColors.black,
-            fontSize: 13.sp,
+            fontSize: AppTypography.bodySize.sp,
             fontWeight: AppTypography.semibold,
           ),
         ),
@@ -1299,7 +1299,7 @@ class HomeController extends GetxController {
                     fillColor: AppColors.scaffoldBgColor,
                     hintStyle: TextStyle(
                       color: AppColors.hintColor,
-                      fontSize: 13.sp,
+                      fontSize: AppTypography.bodySize.sp,
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(14.r),
@@ -1331,7 +1331,7 @@ class HomeController extends GetxController {
                         "Private spot",
                         style: TextStyle(
                           color: AppColors.black,
-                          fontSize: 14.sp,
+                          fontSize: AppTypography.bodySize.sp,
                           fontWeight: AppTypography.semibold,
                         ),
                       ),
@@ -1339,7 +1339,7 @@ class HomeController extends GetxController {
                         "Only you can view this saved location",
                         style: TextStyle(
                           color: AppColors.hintColor,
-                          fontSize: 11.sp,
+                          fontSize: AppTypography.captionSize.sp,
                         ),
                       ),
                       onChanged: (value) {

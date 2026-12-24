@@ -142,7 +142,7 @@ class AlertCardWidget extends StatelessWidget {
                                     title,
                                 style: Get.textTheme.titleMedium?.copyWith(
                                   color: const Color(0xFF122536),
-                                  fontWeight: AppTypography.semibold,
+                                  fontWeight: AppTypography.bold,
                                 ),
                               ),
                               SizedBox(height: 3.h),

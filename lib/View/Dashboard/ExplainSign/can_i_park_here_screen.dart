@@ -258,7 +258,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                         _mapCityLabel,
                         style: TextStyle(
                           color: const Color(0xFF102C3E),
-                          fontSize: 11.sp,
+                          fontSize: AppTypography.captionSize.sp,
                           fontWeight: AppTypography.semibold,
                         ),
                       ),
@@ -311,7 +311,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                         'Photograph every sign that applies to this spot.',
                         style: TextStyle(
                           color: const Color(0xFF102C3E),
-                          fontSize: 21.sp,
+                          fontSize: AppTypography.pageTitleSize.sp,
                           height: 1.1,
                           fontWeight: AppTypography.bold,
                         ),
@@ -322,9 +322,9 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                   ],
                 ),
                 SizedBox(height: 12.h),
-                Text('Parking signs', style: TextStyle(fontSize: 16.sp, fontWeight: AppTypography.semibold, color: const Color(0xFF102C3E))),
+                Text('Parking signs', style: TextStyle(fontSize: AppTypography.cardTitleSize.sp, fontWeight: AppTypography.bold, color: const Color(0xFF102C3E))),
           SizedBox(height: 4.h),
-          Text('Add up to 3 photos, including arrows and nearby signs.', style: TextStyle(fontSize: 12.sp, color: AppColors.hintColor)),
+          Text('Add up to 3 photos, including arrows and nearby signs.', style: TextStyle(fontSize: AppTypography.supportingSize.sp, color: AppColors.hintColor)),
           SizedBox(height: 9.h),
           Container(
             decoration: BoxDecoration(
@@ -387,8 +387,8 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             },
             style: TextStyle(
               color: const Color(0xFF102C3E),
-              fontSize: 15.sp,
-              fontWeight: AppTypography.semibold,
+              fontSize: AppTypography.cardTitleSize.sp,
+              fontWeight: AppTypography.bold,
             ),
             decoration: InputDecoration(
               hintText: 'Enter city',
@@ -420,7 +420,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             ),
           ),
           SizedBox(height: 10.h),
-          Text('How long do you plan to stay?', style: TextStyle(fontSize: 16.sp, fontWeight: AppTypography.semibold, color: const Color(0xFF102C3E))),
+          Text('How long do you plan to stay?', style: TextStyle(fontSize: AppTypography.cardTitleSize.sp, fontWeight: AppTypography.bold, color: const Color(0xFF102C3E))),
           SizedBox(height: 6.h),
           Container(
             height: 42.h,
@@ -462,7 +462,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                             color: _stayMinutes == option.key
                                 ? Colors.white
                                 : AppColors.black,
-                            fontSize: 13.sp,
+                            fontSize: AppTypography.bodySize.sp,
                             fontWeight: AppTypography.semibold,
                           ),
                         ),
@@ -495,7 +495,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                         _error!,
                         style: TextStyle(
                           color: AppColors.redColor,
-                          fontSize: 11.sp,
+                          fontSize: AppTypography.captionSize.sp,
                           height: 1.3,
                         ),
                       ),
@@ -512,7 +512,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             onPressed: _loading ? null : _check,
             height: 44.h,
             cornerRadius: 999.r,
-            fontSize: 14.sp,
+            fontSize: AppTypography.buttonSize.sp,
             fitText: false,
           ),
           if (_result != null) ...[
@@ -529,12 +529,12 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
                   decoration: BoxDecoration(color: color.withValues(alpha: .11), borderRadius: BorderRadius.circular(20.r)),
-                  child: Text(label, style: TextStyle(color: color, fontWeight: AppTypography.semibold, fontSize: 13.sp)),
+                  child: Text(label, style: TextStyle(color: color, fontWeight: AppTypography.bold, fontSize: AppTypography.bodySize.sp)),
                 ),
                 SizedBox(height: 12.h),
-                Text(_result?['right_now']?.toString() ?? '', style: TextStyle(color: AppColors.black, fontSize: 15.sp, height: 1.45, fontWeight: AppTypography.regular)),
+                Text(_result?['right_now']?.toString() ?? '', style: TextStyle(color: AppColors.black, fontSize: AppTypography.cardTitleSize.sp, height: 1.45, fontWeight: AppTypography.regular)),
                 if (_result?['valid_until'] != null)
-                  Padding(padding: EdgeInsets.only(top: 7.h), child: Text('Status changes: ${_result!['valid_until']}', style: TextStyle(color: AppColors.hintColor, fontSize: 12.sp))),
+                  Padding(padding: EdgeInsets.only(top: 7.h), child: Text('Status changes: ${_result!['valid_until']}', style: TextStyle(color: AppColors.hintColor, fontSize: AppTypography.supportingSize.sp))),
                 if (_result?['signs'] is List)
                   for (final sign in _result!['signs'] as List)
                     if (sign is Map)
@@ -545,15 +545,15 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                         decoration: BoxDecoration(color: AppColors.lightPrimary, borderRadius: BorderRadius.circular(12.r)),
                         child: Text(
                           [sign['text'], sign['meaning'], sign['arrow']].where((v) => v != null && v.toString().isNotEmpty).join('\n'),
-                          style: TextStyle(color: AppColors.black, fontSize: 12.sp, height: 1.4),
+                          style: TextStyle(color: AppColors.black, fontSize: AppTypography.supportingSize.sp, height: 1.4),
                         ),
                       ),
                 SizedBox(height: 12.h),
                 Text(_result?['disclaimer']?.toString() ?? 'TowTrackWhiz helps explain parking signs. It is not a legal guarantee. Always check all nearby signs, curb markings, and posted notices.',
-                    style: TextStyle(color: AppColors.hintColor, fontSize: 11.sp, height: 1.35)),
+                    style: TextStyle(color: AppColors.hintColor, fontSize: AppTypography.captionSize.sp, height: 1.35)),
                 SizedBox(height: 14.h),
                 Row(children: [
-                  Text('Was this helpful?', style: TextStyle(color: AppColors.black, fontSize: 12.sp, fontWeight: AppTypography.semibold)),
+                  Text('Was this helpful?', style: TextStyle(color: AppColors.black, fontSize: AppTypography.supportingSize.sp, fontWeight: AppTypography.bold)),
                   const Spacer(),
                   IconButton(
                     tooltip: 'Helpful',
@@ -631,8 +631,8 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                     title,
                     style: TextStyle(
                       color: const Color(0xFF102C3E),
-                      fontSize: 14.sp,
-                      fontWeight: AppTypography.semibold,
+                      fontSize: AppTypography.bodySize.sp,
+                      fontWeight: AppTypography.bold,
                     ),
                   ),
                 ),

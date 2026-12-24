@@ -30,7 +30,7 @@ class GetStartedScreen extends StatelessWidget {
               AppHeadings.letGetStarted,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 29.sp,
+                fontSize: AppTypography.displayMediumSize.sp,
                 letterSpacing: -0.8,
                 fontWeight: AppTypography.bold,
                 color: TowTrackAuthStyle.ink,

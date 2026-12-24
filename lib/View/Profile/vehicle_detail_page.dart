@@ -26,9 +26,9 @@ class VehicleDetailPage extends GetView<ProfileController> {
             children: [
               Text(
                 "$title: ",
-                style: TextStyle(fontSize: 14.sp, fontWeight: AppTypography.bold),
+                style: TextStyle(fontSize: AppTypography.bodySize.sp, fontWeight: AppTypography.bold),
               ),
-              Expanded(child: Text(value, style: TextStyle(fontSize: 14.sp))),
+              Expanded(child: Text(value, style: TextStyle(fontSize: AppTypography.bodySize.sp))),
             ],
           ),
         )
@@ -64,7 +64,7 @@ class VehicleDetailPage extends GetView<ProfileController> {
                   Text(
                     "Color:  ",
                     style: TextStyle(
-                      fontSize: 14.sp,
+                      fontSize: AppTypography.bodySize.sp,
                       fontWeight: AppTypography.bold,
                     ),
                   ),

@@ -67,7 +67,7 @@ class ProfileScreen extends GetView<ProfileController> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: AppColors.white,
-                    fontSize: 22.sp,
+                    fontSize: AppTypography.pageTitleSize.sp,
                     fontWeight: AppTypography.bold,
                   ),
                 ),
@@ -76,7 +76,7 @@ class ProfileScreen extends GetView<ProfileController> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: AppColors.white.withValues(alpha: 0.84),
-                    fontSize: 13.sp,
+                    fontSize: AppTypography.bodySize.sp,
                     fontWeight: AppTypography.regular,
                   ),
                 ),
@@ -84,7 +84,7 @@ class ProfileScreen extends GetView<ProfileController> {
                   "${Strings.memberSince} ${DateFormat("MMM yyyy").format(DateTime.parse(controller.currentUser.value.createdAt!))}",
                   style: TextStyle(
                     color: AppColors.white.withValues(alpha: 0.7),
-                    fontSize: 11.sp,
+                    fontSize: AppTypography.captionSize.sp,
                     fontWeight: AppTypography.regular,
                   ),
                 ),
@@ -160,15 +160,15 @@ class ProfileScreen extends GetView<ProfileController> {
                                         "New Whiz",
                                     style: TextStyle(
                                       color: const Color(0xFF102C3E),
-                                      fontSize: 15.sp,
-                                      fontWeight: AppTypography.semibold,
+                                      fontSize: AppTypography.cardTitleSize.sp,
+                                      fontWeight: AppTypography.bold,
                                     ),
                                   ),
                                   Text(
                                     "${Strings.youHaveHelpedVerify} ${int.parse(controller.currentUser.value.totalVerifiedCount ?? "0") > 0 ? controller.currentUser.value.totalVerifiedCount : 0} ${Strings.communityAlerts}",
                                     style: TextStyle(
                                       color: AppColors.hintColor,
-                                      fontSize: 10.sp,
+                                      fontSize: AppTypography.eyebrowSize.sp,
                                       fontWeight: AppTypography.regular,
                                     ),
                                   ),
@@ -187,7 +187,7 @@ class ProfileScreen extends GetView<ProfileController> {
                                 "${Strings.level} ${(controller.currentUser.value.verifiedLevel ?? "New Whiz").levelVerificationCount}",
                                 style: TextStyle(
                                   color: const Color(0xFF8A5A00),
-                                  fontSize: 13.sp,
+                                  fontSize: AppTypography.bodySize.sp,
                                   fontWeight: AppTypography.semibold,
                                 ),
                               ),
@@ -290,8 +290,8 @@ class ProfileScreen extends GetView<ProfileController> {
                       color: isDestructive
                           ? Colors.red
                           : const Color(0xFF102C3E),
-                      fontSize: 14.sp,
-                      fontWeight: AppTypography.semibold,
+                      fontSize: AppTypography.bodySize.sp,
+                      fontWeight: AppTypography.bold,
                     ),
                   ),
                 ),
@@ -350,16 +350,16 @@ class SelectionCard extends StatelessWidget {
                 value,
                 style: TextStyle(
                   color: const Color(0xFF102C3E),
-                  fontSize: 18.sp,
-                  fontWeight: AppTypography.semibold,
+                  fontSize: AppTypography.sectionTitleSize.sp,
+                  fontWeight: AppTypography.bold,
                 ),
               ),
               Text(
                 title,
                 style: TextStyle(
                   color: const Color(0xFF536873),
-                  fontSize: 11.sp,
-                  fontWeight: AppTypography.semibold,
+                  fontSize: AppTypography.captionSize.sp,
+                  fontWeight: AppTypography.bold,
                 ),
               ),
             ],

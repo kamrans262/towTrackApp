@@ -26,6 +26,7 @@ import '../../Model/Profile/submit_payout_request_model.dart';
 import '../../Model/Vehicle/vehicle_list_model.dart';
 import '../../Model/earning_res_model.dart';
 import '../../View/Profile/payout_screen.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class ProfileController extends GetxController {
   var selectedIndex = 0.obs;
@@ -503,7 +504,7 @@ class ProfileController extends GetxController {
                       (index) => Center(
                         child: Text(
                           (startYear + index).toString(),
-                          style: const TextStyle(fontSize: 20),
+                          style: TextStyle(fontSize: AppTypography.pageTitleSize.sp),
                         ),
                       ),
                     ),

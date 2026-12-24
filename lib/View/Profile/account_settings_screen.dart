@@ -117,7 +117,7 @@ class AccountSettingsScreen extends GetView<ProfileController> {
                   cornerRadius: 16.r,
                   btnColor: AppColors.primary,
                   textColor: const Color(0xFF102C3E),
-                  fontSize: 15.sp,
+                  fontSize: AppTypography.buttonSize.sp,
                   onPressed:
                       !controller.isChanged.value
                           ? null
@@ -132,7 +132,7 @@ class AccountSettingsScreen extends GetView<ProfileController> {
                   cornerRadius: 16.r,
                   btnColor: AppColors.redColor,
                   textColor: AppColors.white,
-                  fontSize: 15.sp,
+                  fontSize: AppTypography.buttonSize.sp,
                   onPressed: controller.deleteUserProfile,
                 ),
               ],
@@ -234,7 +234,7 @@ class _AccountAuthField extends StatelessWidget {
               keyboardType: textInputType,
               cursorColor: AppColors.primary,
               style: TextStyle(
-                fontSize: 15.sp,
+                fontSize: AppTypography.cardTitleSize.sp,
                 color: const Color(0xFF102C3E),
               ),
               decoration: InputDecoration(
@@ -243,13 +243,13 @@ class _AccountAuthField extends StatelessWidget {
                 labelText: heading,
                 floatingLabelBehavior: FloatingLabelBehavior.always,
                 labelStyle: TextStyle(
-                  fontSize: 13.sp,
-                  fontWeight: AppTypography.semibold,
+                  fontSize: AppTypography.bodySize.sp,
+                  fontWeight: AppTypography.bold,
                   color: const Color(0xFF102C3E),
                 ),
                 floatingLabelStyle: TextStyle(
-                  fontSize: 13.sp,
-                  fontWeight: AppTypography.semibold,
+                  fontSize: AppTypography.bodySize.sp,
+                  fontWeight: AppTypography.bold,
                   color: const Color(0xFF102C3E),
                 ),
                 border: InputBorder.none,

@@ -5,6 +5,7 @@ import 'package:towtrackwhiz/Controller/Auth/sign_up_controller.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/towtrack_auth_widgets.dart';
 import 'package:towtrackwhiz/Core/Common/validation_helper.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class SignUpScreen extends GetView<SignUpController> {
   const SignUpScreen({super.key});
@@ -77,7 +78,7 @@ class SignUpScreen extends GetView<SignUpController> {
             const Expanded(child: Divider()),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 12.w),
-              child: Text(Strings.orContinueWithText, style: TextStyle(fontSize: 12.sp)),
+              child: Text(Strings.orContinueWithText, style: TextStyle(fontSize: AppTypography.supportingSize.sp)),
             ),
             const Expanded(child: Divider()),
           ],

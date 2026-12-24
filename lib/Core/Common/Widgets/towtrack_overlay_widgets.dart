@@ -41,8 +41,8 @@ class TowTrackPanelHeader extends StatelessWidget {
                 title,
                 style: TextStyle(
                   color: AppColors.black,
-                  fontSize: 19.sp,
-                  fontWeight: AppTypography.semibold,
+                  fontSize: AppTypography.pageTitleSize.sp,
+                  fontWeight: AppTypography.bold,
                   letterSpacing: -0.2,
                 ),
               ),
@@ -52,7 +52,7 @@ class TowTrackPanelHeader extends StatelessWidget {
                   subtitle!,
                   style: TextStyle(
                     color: AppColors.hintColor,
-                    fontSize: 12.sp,
+                    fontSize: AppTypography.supportingSize.sp,
                     height: 1.25,
                   ),
                 ),
@@ -170,8 +170,8 @@ class TowTrackFieldLabel extends StatelessWidget {
           label,
           style: TextStyle(
             color: AppColors.black,
-            fontSize: 14.sp,
-            fontWeight: AppTypography.semibold,
+            fontSize: AppTypography.bodySize.sp,
+            fontWeight: AppTypography.bold,
           ),
         ),
         if (optional) ...[
@@ -180,7 +180,7 @@ class TowTrackFieldLabel extends StatelessWidget {
             "Optional",
             style: TextStyle(
               color: AppColors.hintColor,
-              fontSize: 11.sp,
+              fontSize: AppTypography.captionSize.sp,
               fontWeight: AppTypography.regular,
             ),
           ),
@@ -225,8 +225,8 @@ class TowTrackSectionCard extends StatelessWidget {
                 title,
                 style: TextStyle(
                   color: const Color(0xFF102C3E),
-                  fontSize: 16.sp,
-                  fontWeight: AppTypography.semibold,
+                  fontSize: AppTypography.cardTitleSize.sp,
+                  fontWeight: AppTypography.bold,
                 ),
               ),
             ],
@@ -274,8 +274,8 @@ class TowTrackActionTile extends StatelessWidget {
           title,
           style: TextStyle(
             color: AppColors.black,
-            fontSize: 14.sp,
-            fontWeight: AppTypography.semibold,
+            fontSize: AppTypography.cardTitleSize.sp,
+            fontWeight: AppTypography.bold,
           ),
         ),
         subtitle: subtitle == null
@@ -284,7 +284,7 @@ class TowTrackActionTile extends StatelessWidget {
                 subtitle!,
                 style: TextStyle(
                   color: AppColors.hintColor,
-                  fontSize: 11.sp,
+                  fontSize: AppTypography.captionSize.sp,
                 ),
               ),
         trailing: Icon(
@@ -353,8 +353,8 @@ class TowTrackLegendSheet extends StatelessWidget {
                       entry.label,
                       style: TextStyle(
                         color: AppColors.black,
-                        fontSize: 13.sp,
-                        fontWeight: AppTypography.semibold,
+                        fontSize: AppTypography.bodySize.sp,
+                        fontWeight: AppTypography.bold,
                       ),
                     ),
                   ),
@@ -362,7 +362,7 @@ class TowTrackLegendSheet extends StatelessWidget {
                     entry.value,
                     style: TextStyle(
                       color: AppColors.black,
-                      fontSize: 14.sp,
+                      fontSize: AppTypography.bodySize.sp,
                       fontWeight: AppTypography.semibold,
                     ),
                   ),
@@ -377,7 +377,7 @@ class TowTrackLegendSheet extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Text(
                 footerNote!,
-                style: TextStyle(color: AppColors.hintColor, fontSize: 11.sp, height: 1.35),
+                style: TextStyle(color: AppColors.hintColor, fontSize: AppTypography.captionSize.sp, height: 1.35),
               ),
             ),
           ],

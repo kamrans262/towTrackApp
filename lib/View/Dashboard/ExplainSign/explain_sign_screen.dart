@@ -32,8 +32,8 @@ class ExplainSignScreen extends StatelessWidget {
                 'Your explanations',
                 style: TextStyle(
                   color: const Color(0xFF102C3E),
-                  fontSize: 16.sp,
-                  fontWeight: AppTypography.semibold,
+                  fontSize: AppTypography.cardTitleSize.sp,
+                  fontWeight: AppTypography.bold,
                 ),
               ),
             ),
@@ -51,7 +51,7 @@ class ExplainSignScreen extends StatelessWidget {
                   count == 1 ? '1 saved' : '$count saved',
                   style: TextStyle(
                     color: const Color(0xFF087F87),
-                    fontSize: 10.sp,
+                    fontSize: AppTypography.eyebrowSize.sp,
                     fontWeight: AppTypography.semibold,
                   ),
                 ),
@@ -121,7 +121,7 @@ class ExplainSignScreen extends StatelessWidget {
                         'PARKING ASSISTANT',
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 8.sp,
+                          fontSize: AppTypography.eyebrowSize.sp,
                           fontWeight: AppTypography.semibold,
                           letterSpacing: 0.7,
                         ),
@@ -132,8 +132,8 @@ class ExplainSignScreen extends StatelessWidget {
                       'Can I Park Here?',
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 15.sp,
-                        fontWeight: AppTypography.semibold,
+                        fontSize: AppTypography.cardTitleSize.sp,
+                        fontWeight: AppTypography.bold,
                       ),
                     ),
                     SizedBox(height: 3.h),
@@ -141,7 +141,7 @@ class ExplainSignScreen extends StatelessWidget {
                       'Check nearby signs for a right-now answer',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.94),
-                        fontSize: 11.sp,
+                        fontSize: AppTypography.captionSize.sp,
                         height: 1.25,
                       ),
                     ),
@@ -181,7 +181,7 @@ class ExplainSignScreen extends StatelessWidget {
                 'Loading your saved explanations…',
                 style: TextStyle(
                   color: const Color(0xFF66747C),
-                  fontSize: 11.sp,
+                  fontSize: AppTypography.captionSize.sp,
                   fontWeight: AppTypography.regular,
                 ),
               ),
@@ -215,7 +215,7 @@ class ExplainSignScreen extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: const Color(0xFF102C3E),
-                      fontSize: 12.sp,
+                      fontSize: AppTypography.supportingSize.sp,
                       fontWeight: AppTypography.regular,
                     ),
                   ),
@@ -224,7 +224,7 @@ class ExplainSignScreen extends StatelessWidget {
                     'Tap here to retry',
                     style: TextStyle(
                       color: const Color(0xFF087F87),
-                      fontSize: 10.sp,
+                      fontSize: AppTypography.eyebrowSize.sp,
                       fontWeight: AppTypography.semibold,
                     ),
                   ),
@@ -260,8 +260,8 @@ class ExplainSignScreen extends StatelessWidget {
                 'No explanations yet',
                 style: TextStyle(
                   color: const Color(0xFF102C3E),
-                  fontSize: 14.sp,
-                  fontWeight: AppTypography.semibold,
+                  fontSize: AppTypography.bodySize.sp,
+                  fontWeight: AppTypography.bold,
                 ),
               ),
               SizedBox(height: 4.h),
@@ -270,7 +270,7 @@ class ExplainSignScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: AppColors.hintColor,
-                  fontSize: 11.sp,
+                  fontSize: AppTypography.captionSize.sp,
                 ),
               ),
             ],
@@ -333,9 +333,9 @@ class ExplainSignScreen extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: const Color(0xFF102C3E),
-                        fontSize: 12.sp,
+                        fontSize: AppTypography.cardTitleSize.sp,
                         height: 1.25,
-                        fontWeight: AppTypography.semibold,
+                        fontWeight: AppTypography.bold,
                       ),
                     ),
                     if (explanation?.isNotEmpty == true) ...[
@@ -346,7 +346,7 @@ class ExplainSignScreen extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: AppColors.hintColor,
-                          fontSize: 10.sp,
+                          fontSize: AppTypography.eyebrowSize.sp,
                         ),
                       ),
                     ],
@@ -355,7 +355,7 @@ class ExplainSignScreen extends StatelessWidget {
                       _formatDate(item.createdAt),
                       style: TextStyle(
                         color: AppColors.hintColor,
-                        fontSize: 9.sp,
+                        fontSize: AppTypography.eyebrowSize.sp,
                         fontWeight: AppTypography.regular,
                       ),
                     ),
@@ -501,13 +501,13 @@ class ExplainSignScreen extends StatelessWidget {
                     },
                     style: TextStyle(
                       color: const Color(0xFF102C3E),
-                      fontSize: 13.sp,
+                      fontSize: AppTypography.bodySize.sp,
                     ),
                     decoration: InputDecoration(
                       hintText: 'Ask about a sign…',
                       hintStyle: TextStyle(
                         color: AppColors.hintColor,
-                        fontSize: 13.sp,
+                        fontSize: AppTypography.bodySize.sp,
                       ),
                       border: InputBorder.none,
                       enabledBorder: InputBorder.none,
@@ -586,7 +586,7 @@ class ExplainSignScreen extends StatelessWidget {
               'Sign photo added',
               style: TextStyle(
                 color: const Color(0xFF102C3E),
-                fontSize: 10.sp,
+                fontSize: AppTypography.eyebrowSize.sp,
                 fontWeight: AppTypography.semibold,
               ),
             ),

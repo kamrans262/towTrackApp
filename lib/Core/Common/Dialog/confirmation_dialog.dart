@@ -50,9 +50,9 @@ class ConfirmationDialog extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 15),
           child: Text(
             "$message",
-            style: const TextStyle(
+            style: TextStyle(
               color: Colors.black,
-              fontSize: 16,
+              fontSize: AppTypography.cardTitleSize.sp,
               fontWeight: AppTypography.regular,
             ),
             textAlign: TextAlign.center,

@@ -40,7 +40,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               "No notifications yet",
               style: TextStyle(
                 color: AppColors.hintColor,
-                fontSize: 15.sp,
+                fontSize: AppTypography.cardTitleSize.sp,
               ),
             ),
           );
@@ -79,8 +79,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   item.title,
                   style: TextStyle(
                     color: AppColors.black,
-                    fontSize: 14.sp,
-                    fontWeight: AppTypography.semibold,
+                    fontSize: AppTypography.bodySize.sp,
+                    fontWeight: AppTypography.bold,
                   ),
                 ),
                 subtitle: Padding(
@@ -89,7 +89,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     "${item.body}\n${DateFormat('MMM d, h:mm a').format(item.receivedAt)}",
                     style: TextStyle(
                       color: AppColors.hintColor,
-                      fontSize: 12.sp,
+                      fontSize: AppTypography.supportingSize.sp,
                       height: 1.35,
                     ),
                   ),

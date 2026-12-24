@@ -55,8 +55,8 @@ class NotificationSettingScreen extends GetView<ProfileController> {
                           AppHeadings.notificationSetting,
                           style: TextStyle(
                             color: const Color(0xFF102C3E),
-                            fontSize: 15.sp,
-                            fontWeight: AppTypography.semibold,
+                            fontSize: AppTypography.cardTitleSize.sp,
+                            fontWeight: AppTypography.bold,
                           ),
                         ),
                         4.verticalSpace,
@@ -64,7 +64,7 @@ class NotificationSettingScreen extends GetView<ProfileController> {
                           Strings.availabilityOfNotification,
                           style: TextStyle(
                             color: const Color(0xFF536873),
-                            fontSize: 11.sp,
+                            fontSize: AppTypography.captionSize.sp,
                             fontWeight: AppTypography.regular,
                           ),
                         ),

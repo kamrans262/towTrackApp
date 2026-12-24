@@ -101,7 +101,7 @@ class ToastAndDialog {
                     fontWeight: AppTypography.semibold,
                   ),
                 ),
-              Text(message, style: TextStyle(color: textColor, fontSize: 14)),
+              Text(message, style: TextStyle(color: textColor, fontSize: AppTypography.bodySize.sp)),
             ],
           ),
           behavior: SnackBarBehavior.fixed,

@@ -101,7 +101,7 @@ class SignExplanationScreen extends StatelessWidget {
                 'Sign photo could not be loaded',
                 style: TextStyle(
                   color: AppColors.hintColor,
-                  fontSize: 11.sp,
+                  fontSize: AppTypography.captionSize.sp,
                 ),
               ),
             ],
@@ -144,8 +144,8 @@ class SignExplanationScreen extends StatelessWidget {
                   Strings.question,
                   style: TextStyle(
                     color: const Color(0xFF087F87),
-                    fontSize: 10.sp,
-                    fontWeight: AppTypography.semibold,
+                    fontSize: AppTypography.eyebrowSize.sp,
+                    fontWeight: AppTypography.bold,
                   ),
                 ),
                 SizedBox(height: 3.h),
@@ -155,9 +155,9 @@ class SignExplanationScreen extends StatelessWidget {
                       : 'Parking sign explanation',
                   style: TextStyle(
                     color: const Color(0xFF102C3E),
-                    fontSize: 13.sp,
+                    fontSize: AppTypography.bodySize.sp,
                     height: 1.35,
-                    fontWeight: AppTypography.semibold,
+                    fontWeight: AppTypography.bold,
                   ),
                 ),
               ],
@@ -207,8 +207,8 @@ class SignExplanationScreen extends StatelessWidget {
                   'What the sign means',
                   style: TextStyle(
                     color: const Color(0xFF102C3E),
-                    fontSize: 15.sp,
-                    fontWeight: AppTypography.semibold,
+                    fontSize: AppTypography.cardTitleSize.sp,
+                    fontWeight: AppTypography.bold,
                   ),
                 ),
               ),
@@ -220,7 +220,7 @@ class SignExplanationScreen extends StatelessWidget {
               'No explanation was returned. Please try again.',
               style: TextStyle(
                 color: AppColors.hintColor,
-                fontSize: 13.sp,
+                fontSize: AppTypography.bodySize.sp,
               ),
             )
           else
@@ -292,7 +292,7 @@ class SignExplanationScreen extends StatelessWidget {
                 numberMatch.group(1)!,
                 style: TextStyle(
                   color: const Color(0xFF087F87),
-                  fontSize: 9.sp,
+                  fontSize: AppTypography.eyebrowSize.sp,
                   fontWeight: AppTypography.semibold,
                 ),
               ),
@@ -315,7 +315,7 @@ class SignExplanationScreen extends StatelessWidget {
       value,
       style: TextStyle(
         color: const Color(0xFF243A45),
-        fontSize: 13.sp,
+        fontSize: AppTypography.bodySize.sp,
         height: 1.5,
       ),
     );
@@ -346,7 +346,7 @@ class SignExplanationScreen extends StatelessWidget {
               text,
               style: TextStyle(
                 color: const Color(0xFF725C2F),
-                fontSize: 11.sp,
+                fontSize: AppTypography.captionSize.sp,
                 height: 1.4,
               ),
             ),
@@ -373,7 +373,7 @@ class SignExplanationScreen extends StatelessWidget {
           DateFormat('MMM d, yyyy • h:mm a').format(date.toLocal()),
           style: TextStyle(
             color: AppColors.hintColor,
-            fontSize: 10.sp,
+            fontSize: AppTypography.eyebrowSize.sp,
           ),
         ),
       ],
@@ -400,8 +400,8 @@ class SignExplanationScreen extends StatelessWidget {
             title,
             style: TextStyle(
               color: const Color(0xFF102C3E),
-              fontSize: 15.sp,
-              fontWeight: AppTypography.semibold,
+              fontSize: AppTypography.cardTitleSize.sp,
+              fontWeight: AppTypography.bold,
             ),
           ),
           SizedBox(height: 4.h),
@@ -410,7 +410,7 @@ class SignExplanationScreen extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               color: AppColors.hintColor,
-              fontSize: 11.sp,
+              fontSize: AppTypography.captionSize.sp,
               height: 1.35,
             ),
           ),

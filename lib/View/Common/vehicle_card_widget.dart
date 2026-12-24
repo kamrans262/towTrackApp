@@ -39,19 +39,19 @@ class VehicleCard extends StatelessWidget {
                   Text(
                     title,
                     style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: AppTypography.semibold,
+                      fontSize: AppTypography.bodySize.sp,
+                      fontWeight: AppTypography.bold,
                     ),
                   ),
                   SizedBox(height: 4.h),
                   Text(
                     "${Strings.licensePlate}: $licensePlate",
-                    style: TextStyle(fontSize: 12.sp, color: Colors.grey[600]),
+                    style: TextStyle(fontSize: AppTypography.supportingSize.sp, color: Colors.grey[600]),
                   ),
                   SizedBox(height: 2.h),
                   Text(
                     "${Strings.model}:$model",
-                    style: TextStyle(fontSize: 12.sp, color: Colors.grey[600]),
+                    style: TextStyle(fontSize: AppTypography.supportingSize.sp, color: Colors.grey[600]),
                   ),
                 ],
               ),

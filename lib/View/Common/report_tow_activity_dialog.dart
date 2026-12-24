@@ -73,7 +73,7 @@ class ReportTowActivityDialog extends GetView<HomeController> {
                 cornerRadius: 25.r,
                 btnColor: AppColors.primary,
                 textColor: AppColors.white,
-                fontSize: 16.sp,
+                fontSize: AppTypography.buttonSize.sp,
               ),
             ],
           ),
@@ -111,7 +111,7 @@ class ReportTowActivityDialog extends GetView<HomeController> {
                 Strings.selectType,
                 style: TextStyle(
                   color: AppColors.hintColor,
-                  fontSize: 14.sp,
+                  fontSize: AppTypography.bodySize.sp,
                 ),
               ),
               isExpanded: true,
@@ -128,7 +128,7 @@ class ReportTowActivityDialog extends GetView<HomeController> {
                     event.label,
                     style: TextStyle(
                       color: AppColors.black,
-                      fontSize: 14.sp,
+                      fontSize: AppTypography.bodySize.sp,
                       fontWeight: AppTypography.semibold,
                     ),
                   ),
@@ -189,7 +189,7 @@ class ReportTowActivityDialog extends GetView<HomeController> {
                                 Strings.chooseOnMap
                             ? AppColors.hintColor
                             : AppColors.black,
-                        fontSize: 14.sp,
+                        fontSize: AppTypography.bodySize.sp,
                       ),
                     ),
                   ),
@@ -234,13 +234,13 @@ class ReportTowActivityDialog extends GetView<HomeController> {
             cursorColor: AppColors.primary,
             style: TextStyle(
               color: TowTrackAuthStyle.ink,
-              fontSize: 14.sp,
+              fontSize: AppTypography.bodySize.sp,
             ),
             decoration: InputDecoration(
               hintText: Strings.typeComment,
               hintStyle: TextStyle(
                 color: AppColors.hintColor,
-                fontSize: 14.sp,
+                fontSize: AppTypography.bodySize.sp,
               ),
               border: InputBorder.none,
               contentPadding: EdgeInsets.symmetric(
@@ -293,7 +293,7 @@ class ReportTowActivityDialog extends GetView<HomeController> {
                           color: hasImage
                               ? AppColors.black
                               : AppColors.hintColor,
-                          fontSize: 14.sp,
+                          fontSize: AppTypography.bodySize.sp,
                         ),
                       );
                     }),

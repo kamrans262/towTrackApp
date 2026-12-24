@@ -69,8 +69,8 @@ class VehicleCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: const Color(0xFF102C3E),
-                        fontSize: 15.sp,
-                        fontWeight: AppTypography.semibold,
+                        fontSize: AppTypography.cardTitleSize.sp,
+                        fontWeight: AppTypography.bold,
                       ),
                     ),
                     3.verticalSpace,
@@ -78,7 +78,7 @@ class VehicleCard extends StatelessWidget {
                       "${Strings.licensePlate}: $plate",
                       style: TextStyle(
                         color: const Color(0xFF536873),
-                        fontSize: 11.sp,
+                        fontSize: AppTypography.captionSize.sp,
                         fontWeight: AppTypography.regular,
                       ),
                     ),
@@ -86,7 +86,7 @@ class VehicleCard extends StatelessWidget {
                       "${Strings.model}: $model",
                       style: TextStyle(
                         color: const Color(0xFF536873),
-                        fontSize: 11.sp,
+                        fontSize: AppTypography.captionSize.sp,
                         fontWeight: AppTypography.regular,
                       ),
                     ),

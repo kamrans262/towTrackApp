@@ -41,7 +41,7 @@ PreferredSizeWidget profileSectionAppBar(String title) {
       title,
       style: TextStyle(
         color: AppColors.black,
-        fontSize: 18.sp,
+        fontSize: AppTypography.sectionTitleSize.sp,
         fontWeight: AppTypography.bold,
         letterSpacing: -0.2,
       ),

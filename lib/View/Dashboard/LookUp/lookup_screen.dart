@@ -62,10 +62,10 @@ class LookupScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text('Dispute a Tow', style: TextStyle(
-                              color: const Color(0xFF102C3E), fontSize: 16.sp, fontWeight: AppTypography.semibold)),
+                              color: const Color(0xFF102C3E), fontSize: AppTypography.cardTitleSize.sp, fontWeight: AppTypography.bold)),
                             SizedBox(height: 3.h),
                             Text('Answer a few questions and organize your next steps.',
-                              style: TextStyle(color: const Color(0xFF536873), fontSize: 12.sp, height: 1.3)),
+                              style: TextStyle(color: const Color(0xFF536873), fontSize: AppTypography.supportingSize.sp, height: 1.3)),
                           ],
                         )),
                         Icon(Icons.arrow_forward_ios_rounded, color: AppColors.primary, size: 17.sp),
@@ -120,8 +120,8 @@ class LookupScreen extends StatelessWidget {
                       "Search Official Towed Car Database",
                       style: TextStyle(
                         color: const Color(0xFF102C3E),
-                        fontSize: 17.sp,
-                        fontWeight: AppTypography.semibold,
+                        fontSize: AppTypography.cardTitleSize.sp,
+                        fontWeight: AppTypography.bold,
                       ),
                     ),
                     SizedBox(height: 3.h),
@@ -129,7 +129,7 @@ class LookupScreen extends StatelessWidget {
                       "Select your city to be redirected to the official towing website",
                       style: TextStyle(
                         color: const Color(0xFF536873),
-                        fontSize: 12.sp,
+                        fontSize: AppTypography.supportingSize.sp,
                         height: 1.25,
                       ),
                     ),
@@ -143,7 +143,7 @@ class LookupScreen extends StatelessWidget {
             "Select Your City",
             style: TextStyle(
               color: const Color(0xFF102C3E),
-              fontSize: 14.sp,
+              fontSize: AppTypography.bodySize.sp,
               fontWeight: AppTypography.semibold,
             ),
           ),
@@ -166,7 +166,7 @@ class LookupScreen extends StatelessWidget {
                     "${city.cityName} ${city.cityCode != null && city.cityCode!.isNotEmpty ? "(${city.cityCode})" : ""}",
                     style: TextStyle(
                       color: const Color(0xFF102C3E),
-                      fontSize: 14.sp,
+                      fontSize: AppTypography.bodySize.sp,
                       fontWeight: AppTypography.semibold,
                     ),
                   ),
@@ -231,8 +231,8 @@ class LookupScreen extends StatelessWidget {
                   "Have this information ready:",
                   style: TextStyle(
                     color: const Color(0xFF102C3E),
-                    fontSize: 17.sp,
-                    fontWeight: AppTypography.semibold,
+                    fontSize: AppTypography.cardTitleSize.sp,
+                    fontWeight: AppTypography.bold,
                   ),
                 ),
               ),
@@ -273,7 +273,7 @@ class LookupScreen extends StatelessWidget {
       cornerRadius: 25.r,
       btnColor: AppColors.primary,
       textColor: AppColors.white,
-      fontSize: 15.sp,
+      fontSize: AppTypography.cardTitleSize.sp,
     );
   }
 
@@ -302,8 +302,8 @@ class LookupScreen extends StatelessWidget {
                 "Important Notes",
                 style: TextStyle(
                   color: const Color(0xFF9C6500),
-                  fontSize: 17.sp,
-                  fontWeight: AppTypography.semibold,
+                  fontSize: AppTypography.cardTitleSize.sp,
+                  fontWeight: AppTypography.bold,
                 ),
               ),
             ],
@@ -342,8 +342,8 @@ class LookupScreen extends StatelessWidget {
                       "Other Quick Ways to Find Your Car",
                       style: TextStyle(
                         color: const Color(0xFF102C3E),
-                        fontSize: 17.sp,
-                        fontWeight: AppTypography.semibold,
+                        fontSize: AppTypography.cardTitleSize.sp,
+                        fontWeight: AppTypography.bold,
                       ),
                     ),
                     SizedBox(height: 3.h),
@@ -351,7 +351,7 @@ class LookupScreen extends StatelessWidget {
                       "Don't want to go through the site? Try this instead:",
                       style: TextStyle(
                         color: const Color(0xFF536873),
-                        fontSize: 12.sp,
+                        fontSize: AppTypography.supportingSize.sp,
                       ),
                     ),
                   ],

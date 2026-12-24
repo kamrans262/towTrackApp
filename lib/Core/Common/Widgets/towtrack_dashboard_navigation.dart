@@ -48,7 +48,7 @@ class TowTrackDashboardHeader extends StatelessWidget
         overflow: TextOverflow.ellipsis,
         style: Get.textTheme.titleLarge?.copyWith(
           color: AppColors.black,
-          fontSize: 18.sp,
+          fontSize: AppTypography.sectionTitleSize.sp,
           fontWeight: AppTypography.bold,
           letterSpacing: -0.2,
         ),
@@ -131,7 +131,7 @@ class TowTrackDashboardHeader extends StatelessWidget
                           label,
                           style: TextStyle(
                             color: AppColors.white,
-                            fontSize: 9.sp,
+                            fontSize: AppTypography.eyebrowSize.sp,
                             fontWeight: AppTypography.semibold,
                           ),
                         ),
@@ -186,8 +186,8 @@ class TowTrackBottomNavigationBar extends StatelessWidget {
           selectedItemColor: AppColors.primary,
           unselectedItemColor: AppColors.greyColor,
           backgroundColor: AppColors.white,
-          selectedFontSize: 11,
-          unselectedFontSize: 11,
+          selectedFontSize: AppTypography.captionSize.sp,
+          unselectedFontSize: AppTypography.captionSize.sp,
           selectedLabelStyle: const TextStyle(fontWeight: AppTypography.semibold),
           unselectedLabelStyle: const TextStyle(fontWeight: AppTypography.medium),
           items: [

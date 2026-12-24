@@ -64,8 +64,8 @@ class ErrorDialogBody extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: const Color(0xFF102C3E),
-                  fontSize: 19.sp,
-                  fontWeight: AppTypography.semibold,
+                  fontSize: AppTypography.pageTitleSize.sp,
+                  fontWeight: AppTypography.bold,
                   height: 1.2,
                 ),
               ),
@@ -77,7 +77,7 @@ class ErrorDialogBody extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: const Color(0xFF66747C),
-                  fontSize: 13.sp,
+                  fontSize: AppTypography.bodySize.sp,
                   height: 1.45,
                 ),
               ),
@@ -101,7 +101,7 @@ class ErrorDialogBody extends StatelessWidget {
                   child: Text(
                     'OK',
                     style: TextStyle(
-                      fontSize: 14.sp,
+                      fontSize: AppTypography.bodySize.sp,
                       fontWeight: AppTypography.semibold,
                     ),
                   ),

@@ -187,7 +187,7 @@ class TabSwitchScreen extends GetView<ProfileController> {
                                   controller.selectedIndex.value == 0
                                       ? AppColors.white
                                       : const Color(0xFF102C3E),
-                              fontSize: 14.sp,
+                              fontSize: AppTypography.bodySize.sp,
                               fontWeight: AppTypography.semibold,
                             ),
                           ),
@@ -215,7 +215,7 @@ class TabSwitchScreen extends GetView<ProfileController> {
                                   controller.selectedIndex.value == 1
                                       ? AppColors.white
                                       : const Color(0xFF102C3E),
-                              fontSize: 14.sp,
+                              fontSize: AppTypography.bodySize.sp,
                               fontWeight: AppTypography.semibold,
                             ),
                           ),

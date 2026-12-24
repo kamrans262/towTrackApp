@@ -24,7 +24,7 @@ class AppTheme {
       titleTextStyle: TextStyle(
         color: Colors.white,
         fontWeight: AppTypography.bold,
-        fontSize: 20.sp,
+        fontSize: AppTypography.pageTitleSize.sp,
       ),
       // systemOverlayStyle: SystemUiOverlayStyle(
       //   statusBarColor: AppColors.primary,
@@ -39,25 +39,25 @@ class AppTheme {
     // Text Theme
     textTheme: GoogleFonts.poppinsTextTheme(
       TextTheme(
-        displayLarge: TextStyle(fontSize: 32.sp, fontWeight: AppTypography.bold),
-        displayMedium: TextStyle(fontSize: 28.sp, fontWeight: AppTypography.bold),
-        displaySmall: TextStyle(fontSize: 24.sp, fontWeight: AppTypography.semibold),
+        displayLarge: TextStyle(fontSize: AppTypography.displayLargeSize.sp, fontWeight: AppTypography.bold),
+        displayMedium: TextStyle(fontSize: AppTypography.displayMediumSize.sp, fontWeight: AppTypography.bold),
+        displaySmall: TextStyle(fontSize: AppTypography.displaySmallSize.sp, fontWeight: AppTypography.bold),
 
-        headlineLarge: TextStyle(fontSize: 22.sp, fontWeight: AppTypography.semibold),
-        headlineMedium: TextStyle(fontSize: 20.sp, fontWeight: AppTypography.semibold),
-        headlineSmall: TextStyle(fontSize: 18.sp, fontWeight: AppTypography.semibold),
+        headlineLarge: TextStyle(fontSize: AppTypography.pageTitleSize.sp, fontWeight: AppTypography.bold),
+        headlineMedium: TextStyle(fontSize: AppTypography.sectionTitleSize.sp, fontWeight: AppTypography.bold),
+        headlineSmall: TextStyle(fontSize: AppTypography.cardTitleSize.sp, fontWeight: AppTypography.bold),
 
-        titleLarge: TextStyle(fontSize: 16.sp, fontWeight: AppTypography.medium),
-        titleMedium: TextStyle(fontSize: 15.sp, fontWeight: AppTypography.medium),
-        titleSmall: TextStyle(fontSize: 14.sp, fontWeight: AppTypography.medium),
+        titleLarge: TextStyle(fontSize: AppTypography.cardTitleSize.sp, fontWeight: AppTypography.bold),
+        titleMedium: TextStyle(fontSize: AppTypography.bodySize.sp, fontWeight: AppTypography.bold),
+        titleSmall: TextStyle(fontSize: AppTypography.bodySize.sp, fontWeight: AppTypography.bold),
 
-        bodyLarge: TextStyle(fontSize: 16.sp, fontWeight: AppTypography.regular),
-        bodyMedium: TextStyle(fontSize: 14.sp, fontWeight: AppTypography.regular),
-        bodySmall: TextStyle(fontSize: 12.sp, fontWeight: AppTypography.regular),
+        bodyLarge: TextStyle(fontSize: AppTypography.bodySize.sp, fontWeight: AppTypography.regular),
+        bodyMedium: TextStyle(fontSize: AppTypography.bodySize.sp, fontWeight: AppTypography.regular),
+        bodySmall: TextStyle(fontSize: AppTypography.supportingSize.sp, fontWeight: AppTypography.regular),
 
-        labelLarge: TextStyle(fontSize: 14.sp, fontWeight: AppTypography.medium),
-        labelMedium: TextStyle(fontSize: 12.sp, fontWeight: AppTypography.medium),
-        labelSmall: TextStyle(fontSize: 10.sp, fontWeight: AppTypography.regular),
+        labelLarge: TextStyle(fontSize: AppTypography.bodySize.sp, fontWeight: AppTypography.bold),
+        labelMedium: TextStyle(fontSize: AppTypography.supportingSize.sp, fontWeight: AppTypography.bold),
+        labelSmall: TextStyle(fontSize: AppTypography.eyebrowSize.sp, fontWeight: AppTypography.bold),
       ),
     ),
     // Elevated Button
@@ -68,7 +68,7 @@ class AppTheme {
         foregroundColor: Colors.white,
         padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 15.w),
         textStyle: TextStyle(
-          fontSize: 18.sp,
+          fontSize: AppTypography.buttonSize.sp,
           fontWeight: AppTypography.semibold,
           color: Colors.white,
         ),
@@ -87,7 +87,7 @@ class AppTheme {
         surfaceTintColor: AppColors.primary,
         foregroundColor: AppColors.primary,
         textStyle: TextStyle(
-          fontSize: 18.sp,
+          fontSize: AppTypography.buttonSize.sp,
           fontWeight: AppTypography.semibold,
           color: AppColors.primary,
         ),
@@ -104,7 +104,7 @@ class AppTheme {
         foregroundColor: AppColors.primary,
         surfaceTintColor: AppColors.primary,
         textStyle: TextStyle(
-          fontSize: 14.sp,
+          fontSize: AppTypography.buttonSize.sp,
           fontWeight: AppTypography.semibold,
           color: AppColors.primary,
         ),
@@ -121,14 +121,14 @@ class AppTheme {
     inputDecorationTheme: InputDecorationTheme(
       contentPadding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 3.w),
       labelStyle: TextStyle(
-        fontSize: 20.sp,
+        fontSize: AppTypography.bodySize.sp,
         color: AppColors.primary,
-        fontWeight: AppTypography.semibold,
+        fontWeight: AppTypography.bold,
       ),
       floatingLabelStyle: TextStyle(
-        fontSize: 20.sp,
+        fontSize: AppTypography.bodySize.sp,
         color: AppColors.primary,
-        fontWeight: AppTypography.semibold,
+        fontWeight: AppTypography.bold,
       ),
       floatingLabelBehavior: FloatingLabelBehavior.always,
       focusedBorder: OutlineInputBorder(

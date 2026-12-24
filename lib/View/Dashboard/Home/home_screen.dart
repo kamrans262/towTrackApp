@@ -122,7 +122,7 @@ class HomeScreen extends GetView<HomeController> {
           Expanded(
             child: Text(
               loading ? 'Loading towing patterns for ${controller.observedCity.value}…' : message,
-              style: TextStyle(color: const Color(0xFF536873), fontSize: 11.sp, height: 1.3),
+              style: TextStyle(color: const Color(0xFF536873), fontSize: AppTypography.captionSize.sp, height: 1.3),
             ),
           ),
           if (!loading)
@@ -176,7 +176,7 @@ class HomeScreen extends GetView<HomeController> {
                 SizedBox(width: 7.w),
                 Text(
                   Strings.liveCommunityAlerts,
-                  style: TextStyle(fontSize: 12.sp, fontWeight: AppTypography.semibold),
+                  style: TextStyle(fontSize: AppTypography.supportingSize.sp, fontWeight: AppTypography.bold),
                 ),
               ],
             ),
@@ -189,7 +189,7 @@ class HomeScreen extends GetView<HomeController> {
                 SizedBox(width: 7.w),
                 Text(
                   Strings.observedTowingPatterns,
-                  style: TextStyle(fontSize: 12.sp, fontWeight: AppTypography.semibold),
+                  style: TextStyle(fontSize: AppTypography.supportingSize.sp, fontWeight: AppTypography.bold),
                 ),
               ],
             ),
@@ -273,7 +273,7 @@ class HomeScreen extends GetView<HomeController> {
                 Strings.reportTow,
                 style: TextStyle(
                   color: AppColors.white,
-                  fontSize: 15.sp,
+                  fontSize: AppTypography.buttonSize.sp,
                   fontWeight: AppTypography.semibold,
                 ),
               ),

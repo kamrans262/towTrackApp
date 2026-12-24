@@ -50,8 +50,8 @@ class EarningProgressCard extends GetView<ProfileController> {
                     "Payout Balance",
                     style: TextStyle(
                       color: AppColors.white,
-                      fontSize: 15.sp,
-                      fontWeight: AppTypography.semibold,
+                      fontSize: AppTypography.cardTitleSize.sp,
+                      fontWeight: AppTypography.bold,
                       height: 1.1,
                     ),
                   ),
@@ -60,7 +60,7 @@ class EarningProgressCard extends GetView<ProfileController> {
                     'Next payout at \$10',
                     style: TextStyle(
                       color: AppColors.white.withValues(alpha: 0.86),
-                      fontSize: 10.sp,
+                      fontSize: AppTypography.eyebrowSize.sp,
                       fontWeight: AppTypography.regular,
                       height: 1.1,
                     ),
@@ -80,7 +80,7 @@ class EarningProgressCard extends GetView<ProfileController> {
                 amount,
                 style: TextStyle(
                   color: const Color(0xFF102C3E),
-                  fontSize: 13.sp,
+                  fontSize: AppTypography.bodySize.sp,
                   fontWeight: AppTypography.semibold,
                 ),
               ),

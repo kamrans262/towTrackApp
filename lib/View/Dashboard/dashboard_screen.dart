@@ -100,7 +100,7 @@ class DashboardScreen extends GetView<DashboardController> {
         overflow: TextOverflow.ellipsis,
         style: Get.textTheme.titleLarge?.copyWith(
           color: AppColors.black,
-          fontSize: 18.sp,
+          fontSize: AppTypography.sectionTitleSize.sp,
           fontWeight: AppTypography.bold,
           letterSpacing: -0.2,
         ),
@@ -181,7 +181,7 @@ class DashboardScreen extends GetView<DashboardController> {
                           label,
                           style: TextStyle(
                             color: AppColors.white,
-                            fontSize: 9.sp,
+                            fontSize: AppTypography.eyebrowSize.sp,
                             fontWeight: AppTypography.semibold,
                           ),
                         ),
@@ -250,8 +250,8 @@ class DashboardScreen extends GetView<DashboardController> {
           selectedItemColor: AppColors.primary,
           unselectedItemColor: AppColors.greyColor,
           backgroundColor: AppColors.white,
-          selectedFontSize: 11.sp,
-          unselectedFontSize: 11.sp,
+          selectedFontSize: AppTypography.captionSize.sp,
+          unselectedFontSize: AppTypography.captionSize.sp,
           selectedLabelStyle: const TextStyle(fontWeight: AppTypography.semibold),
           unselectedLabelStyle: const TextStyle(fontWeight: AppTypography.medium),
           items: [

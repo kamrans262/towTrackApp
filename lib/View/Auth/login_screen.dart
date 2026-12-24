@@ -7,6 +7,7 @@ import 'package:towtrackwhiz/Core/Common/validation_helper.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:towtrackwhiz/Core/Routes/app_route.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class LoginScreen extends GetView<LoginController> {
   const LoginScreen({super.key});
@@ -67,7 +68,7 @@ class LoginScreen extends GetView<LoginController> {
               padding: EdgeInsets.symmetric(horizontal: 12.w),
               child: Text(
                 Strings.orContinueWithText,
-                style: TextStyle(fontSize: 12.sp, color: AppColors.hintColor),
+                style: TextStyle(fontSize: AppTypography.supportingSize.sp, color: AppColors.hintColor),
               ),
             ),
             const Expanded(child: Divider(color: AppColors.lightGreyColor)),

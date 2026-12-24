@@ -41,7 +41,7 @@ class OtpScreen extends GetView<OtpController> {
                     'Resend code in ${controller.secondsRemaining.value}s',
                     style: TextStyle(
                       color: TowTrackAuthStyle.ink,
-                      fontSize: 13.sp,
+                      fontSize: AppTypography.bodySize.sp,
                     ),
                   )
                 : TextButton(
@@ -51,7 +51,7 @@ class OtpScreen extends GetView<OtpController> {
                       style: TextStyle(
                         color: TowTrackAuthStyle.ink,
                         fontWeight: AppTypography.semibold,
-                        fontSize: 13.sp,
+                        fontSize: AppTypography.bodySize.sp,
                       ),
                     ),
                   ),

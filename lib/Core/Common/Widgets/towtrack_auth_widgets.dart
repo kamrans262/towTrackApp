@@ -169,7 +169,7 @@ class _TowTrackAuthHeaderState extends State<TowTrackAuthHeader>
   Widget build(BuildContext context) {
     final lines = widget.title.split('\n');
     final headingStyle = TextStyle(
-      fontSize: 27.sp,
+      fontSize: AppTypography.displayMediumSize.sp,
       height: 1.12,
       letterSpacing: -0.8,
       fontWeight: AppTypography.bold,
@@ -245,7 +245,7 @@ class _TowTrackAuthHeaderState extends State<TowTrackAuthHeader>
                         child: Text(
                           lines.skip(1).join(' '),
                           style: TextStyle(
-                            fontSize: 14.sp,
+                            fontSize: AppTypography.bodySize.sp,
                             height: 1.35,
                             color: TowTrackAuthStyle.ink,
                           ),
@@ -445,7 +445,7 @@ class TowTrackAuthField extends StatelessWidget {
               maxLines: maxLines,
               inputFormatters: inputFormatters,
               cursorColor: AppColors.primary,
-              style: TextStyle(fontSize: 15.sp, color: TowTrackAuthStyle.ink),
+              style: TextStyle(fontSize: AppTypography.cardTitleSize.sp, color: TowTrackAuthStyle.ink),
               decoration: InputDecoration(
                 isDense: true,
                 filled: false,
@@ -453,17 +453,17 @@ class TowTrackAuthField extends StatelessWidget {
                 labelText: heading,
                 floatingLabelBehavior: FloatingLabelBehavior.always,
                 labelStyle: TextStyle(
-                  fontSize: 13.sp,
-                  fontWeight: AppTypography.semibold,
+                  fontSize: AppTypography.bodySize.sp,
+                  fontWeight: AppTypography.bold,
                   color: TowTrackAuthStyle.ink,
                 ),
                 floatingLabelStyle: TextStyle(
-                  fontSize: 13.sp,
-                  fontWeight: AppTypography.semibold,
+                  fontSize: AppTypography.bodySize.sp,
+                  fontWeight: AppTypography.bold,
                   color: TowTrackAuthStyle.ink,
                 ),
                 hintText: hintText,
-                hintStyle: TextStyle(fontSize: 14.sp, color: AppColors.hintColor),
+                hintStyle: TextStyle(fontSize: AppTypography.bodySize.sp, color: AppColors.hintColor),
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
@@ -575,7 +575,7 @@ class _SocialButton extends StatelessWidget {
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 14.sp, fontWeight: AppTypography.semibold),
+            style: TextStyle(fontSize: AppTypography.bodySize.sp, fontWeight: AppTypography.bold),
           ),
         ),
       ],
@@ -601,14 +601,14 @@ class TowTrackAuthSwitch extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       alignment: WrapAlignment.center,
       children: [
-        Text(prompt, style: TextStyle(fontSize: 13.sp, color: TowTrackAuthStyle.ink)),
+        Text(prompt, style: TextStyle(fontSize: AppTypography.bodySize.sp, color: TowTrackAuthStyle.ink)),
         TextButton(
           onPressed: onTap,
           style: TextButton.styleFrom(
             padding: EdgeInsets.symmetric(horizontal: 3.w),
             minimumSize: const Size(0, 44),
           ),
-          child: Text(action, style: TextStyle(fontSize: 13.sp, fontWeight: AppTypography.semibold)),
+          child: Text(action, style: TextStyle(fontSize: AppTypography.bodySize.sp, fontWeight: AppTypography.semibold)),
         ),
       ],
     ),

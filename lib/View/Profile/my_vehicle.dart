@@ -63,8 +63,8 @@ class VehicleScreen extends GetView<ProfileController> {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: const Color(0xFF102C3E),
-                            fontSize: 16.sp,
-                            fontWeight: AppTypography.semibold,
+                            fontSize: AppTypography.cardTitleSize.sp,
+                            fontWeight: AppTypography.bold,
                           ),
                         ),
                         5.verticalSpace,
@@ -73,7 +73,7 @@ class VehicleScreen extends GetView<ProfileController> {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: const Color(0xFF536873),
-                            fontSize: 12.sp,
+                            fontSize: AppTypography.supportingSize.sp,
                           ),
                         ),
                       ],

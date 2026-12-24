@@ -177,13 +177,13 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
                     textInputAction: TextInputAction.search,
                     style: TextStyle(
                       color: const Color(0xFF102C3E),
-                      fontSize: 16.sp,
+                      fontSize: AppTypography.cardTitleSize.sp,
                     ),
                     decoration: InputDecoration(
                       hintText: "Search a location",
                       hintStyle: TextStyle(
                         color: AppColors.hintColor,
-                        fontSize: 15.sp,
+                        fontSize: AppTypography.cardTitleSize.sp,
                       ),
                       border: InputBorder.none,
                       isDense: true,
@@ -194,8 +194,8 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: AppColors.black,
-                      fontSize: 18.sp,
-                      fontWeight: AppTypography.semibold,
+                      fontSize: AppTypography.sectionTitleSize.sp,
+                      fontWeight: AppTypography.bold,
                       letterSpacing: -0.2,
                     ),
                   ),
@@ -272,7 +272,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: const Color(0xFF102C3E),
-                  fontSize: 13.sp,
+                  fontSize: AppTypography.bodySize.sp,
                   fontWeight: AppTypography.semibold,
                 ),
               ),
@@ -464,7 +464,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
                       "Selected location",
                       style: TextStyle(
                         color: AppColors.black,
-                        fontSize: 14.sp,
+                        fontSize: AppTypography.bodySize.sp,
                         fontWeight: AppTypography.medium,
                       ),
                     ),
@@ -475,9 +475,9 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: const Color(0xFF102C3E),
-                        fontSize: 16.sp,
+                        fontSize: AppTypography.cardTitleSize.sp,
                         height: 1.22,
-                        fontWeight: AppTypography.semibold,
+                        fontWeight: AppTypography.bold,
                       ),
                     ),
                   ],
@@ -497,7 +497,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
             cornerRadius: 24.r,
             btnColor: AppColors.primary,
             textColor: AppColors.white,
-            fontSize: 16.sp,
+            fontSize: AppTypography.cardTitleSize.sp,
           ),
         ],
       ),
