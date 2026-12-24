@@ -93,7 +93,6 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
           SizedBox(height: 10.h),
           _stateField(),
           SizedBox(height: 22.h),
-          _sectionTitle('Who arranged the tow?',          SizedBox(height: 22.h),
           _sectionTitle('Who arranged the tow?', icon: Icons.local_shipping_outlined),
           SizedBox(height: 10.h),
           Row(
