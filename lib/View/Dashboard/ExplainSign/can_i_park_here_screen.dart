@@ -277,7 +277,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                           color: const Color(0xFF102C3E),
                           fontSize: 21.sp,
                           height: 1.1,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
