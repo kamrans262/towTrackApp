@@ -27,6 +27,7 @@ class ProfileScreen extends GetView<ProfileController> {
           }
           return SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
+            padding: EdgeInsets.only(bottom: 100.h),
             child: Column(
               children: [
                 24.verticalSpace,
