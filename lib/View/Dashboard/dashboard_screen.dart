@@ -177,14 +177,16 @@ class DashboardScreen extends GetView<DashboardController> {
   Widget _buildBottomNavigationBar(DashboardController controller) {
     final selectedIndex = controller.currentIndex.value;
 
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.scaffoldBgColor,
-        border: Border(
-          top: BorderSide(color: Color(0xFFE8EEEE), width: 1),
+    return ClipRRect(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.scaffoldBgColor,
+          border: const Border(
+            top: BorderSide(color: Color(0xFFE8EEEE), width: 1),
+          ),
         ),
-      ),
-      child: SafeArea(
+        child: SafeArea(
         top: false,
         child: BottomNavigationBar(
           currentIndex: selectedIndex,
@@ -249,6 +251,7 @@ class DashboardScreen extends GetView<DashboardController> {
               label: AppHeadings.profile,
             ),
           ],
+        ),
         ),
       ),
     );
