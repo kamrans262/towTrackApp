@@ -122,7 +122,7 @@ class HomeScreen extends GetView<HomeController> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.sensors_rounded, color: AppColors.primary, size: 18.sp),
+                Icon(Icons.wifi_tethering_rounded, color: AppColors.primary, size: 18.sp),
                 SizedBox(width: 7.w),
                 Text(
                   Strings.liveCommunityAlerts,
