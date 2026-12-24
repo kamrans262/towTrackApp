@@ -12,6 +12,7 @@ import 'package:towtrackwhiz/View/Profile/vehicle_detail_page.dart';
 
 import '../../Core/Common/Widgets/toasts.dart';
 import '../Common/vehicle_card.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class VehicleScreen extends GetView<ProfileController> {
   const VehicleScreen({super.key});
@@ -63,7 +64,7 @@ class VehicleScreen extends GetView<ProfileController> {
                           style: TextStyle(
                             color: const Color(0xFF102C3E),
                             fontSize: 16.sp,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: AppTypography.semibold,
                           ),
                         ),
                         5.verticalSpace,

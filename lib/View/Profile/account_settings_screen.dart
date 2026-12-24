@@ -13,6 +13,7 @@ import '../../Core/Common/Widgets/common_app_bar.dart';
 import '../../Core/Common/Widgets/towtrack_overlay_widgets.dart';
 import '../../Core/Common/validation_helper.dart';
 import '../../core/Utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class AccountSettingsScreen extends GetView<ProfileController> {
   const AccountSettingsScreen({super.key});
@@ -243,12 +244,12 @@ class _AccountAuthField extends StatelessWidget {
                 floatingLabelBehavior: FloatingLabelBehavior.always,
                 labelStyle: TextStyle(
                   fontSize: 13.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppTypography.semibold,
                   color: const Color(0xFF102C3E),
                 ),
                 floatingLabelStyle: TextStyle(
                   fontSize: 13.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppTypography.semibold,
                   color: const Color(0xFF102C3E),
                 ),
                 border: InputBorder.none,

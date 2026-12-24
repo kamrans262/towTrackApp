@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class VehicleCard extends StatelessWidget {
   final String title;
@@ -39,7 +40,7 @@ class VehicleCard extends StatelessWidget {
                     title,
                     style: TextStyle(
                       fontSize: 14.sp,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: AppTypography.semibold,
                     ),
                   ),
                   SizedBox(height: 4.h),

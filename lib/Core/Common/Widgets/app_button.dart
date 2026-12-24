@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:towtrackwhiz/Controller/Other/connectivity_controller.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class AppButton extends StatelessWidget {
   final Function()? onPressed;
@@ -57,7 +58,7 @@ class AppButton extends StatelessWidget {
                             : WidgetStatePropertyAll(
                               TextStyle(
                                 fontSize: fontSize,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: AppTypography.semibold,
                               ),
                             ),
                     shape: WidgetStatePropertyAll(
@@ -87,7 +88,7 @@ class AppButton extends StatelessWidget {
                             : WidgetStatePropertyAll(
                               TextStyle(
                                 fontSize: fontSize,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: AppTypography.semibold,
                               ),
                             ),
                     shape: WidgetStatePropertyAll(

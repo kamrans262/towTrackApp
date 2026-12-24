@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 
 import '../../../core/Constants/app_strings.dart';
 import '../../../core/Utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class ConfirmationDialog extends StatelessWidget {
   const ConfirmationDialog({
@@ -33,7 +34,7 @@ class ConfirmationDialog extends StatelessWidget {
                   title!,
                   style: const TextStyle(
                     color: Colors.black,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: AppTypography.semibold,
                   ),
                   textAlign: TextAlign.center,
                 )
@@ -52,7 +53,7 @@ class ConfirmationDialog extends StatelessWidget {
             style: const TextStyle(
               color: Colors.black,
               fontSize: 16,
-              fontWeight: FontWeight.w500,
+              fontWeight: AppTypography.regular,
             ),
             textAlign: TextAlign.center,
           ),

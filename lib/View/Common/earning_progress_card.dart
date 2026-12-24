@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:towtrackwhiz/Controller/Dashboard/profile_controller.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class EarningProgressCard extends GetView<ProfileController> {
   const EarningProgressCard({super.key});
@@ -50,7 +51,7 @@ class EarningProgressCard extends GetView<ProfileController> {
                     style: TextStyle(
                       color: AppColors.white,
                       fontSize: 15.sp,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: AppTypography.semibold,
                       height: 1.1,
                     ),
                   ),
@@ -60,7 +61,7 @@ class EarningProgressCard extends GetView<ProfileController> {
                     style: TextStyle(
                       color: AppColors.white.withValues(alpha: 0.86),
                       fontSize: 10.sp,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: AppTypography.regular,
                       height: 1.1,
                     ),
                   ),
@@ -80,7 +81,7 @@ class EarningProgressCard extends GetView<ProfileController> {
                 style: TextStyle(
                   color: const Color(0xFF102C3E),
                   fontSize: 13.sp,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: AppTypography.semibold,
                 ),
               ),
             ),

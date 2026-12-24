@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../Utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class ErrorDialogBody extends StatelessWidget {
   final Function? ok;
@@ -64,7 +65,7 @@ class ErrorDialogBody extends StatelessWidget {
                 style: TextStyle(
                   color: const Color(0xFF102C3E),
                   fontSize: 19.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppTypography.semibold,
                   height: 1.2,
                 ),
               ),
@@ -101,7 +102,7 @@ class ErrorDialogBody extends StatelessWidget {
                     'OK',
                     style: TextStyle(
                       fontSize: 14.sp,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: AppTypography.semibold,
                     ),
                   ),
                 ),

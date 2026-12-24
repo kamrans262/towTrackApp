@@ -9,6 +9,7 @@ import 'package:towtrackwhiz/Core/Common/Widgets/towtrack_auth_widgets.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/towtrack_overlay_widgets.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class ReportTowActivityDialog extends GetView<HomeController> {
   const ReportTowActivityDialog({super.key});
@@ -128,7 +129,7 @@ class ReportTowActivityDialog extends GetView<HomeController> {
                     style: TextStyle(
                       color: AppColors.black,
                       fontSize: 14.sp,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: AppTypography.semibold,
                     ),
                   ),
                 );

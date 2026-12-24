@@ -9,6 +9,7 @@ import 'package:towtrackwhiz/View/Dashboard/LookUp/dispute_tow_screen.dart';
 
 import '../../../Controller/Dashboard/lookup_controller.dart';
 import '../../../Core/Common/Widgets/app_web_view.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class LookupScreen extends StatelessWidget {
   const LookupScreen({super.key});
@@ -61,7 +62,7 @@ class LookupScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text('Dispute a Tow', style: TextStyle(
-                              color: const Color(0xFF102C3E), fontSize: 16.sp, fontWeight: FontWeight.w800)),
+                              color: const Color(0xFF102C3E), fontSize: 16.sp, fontWeight: AppTypography.semibold)),
                             SizedBox(height: 3.h),
                             Text('Answer a few questions and organize your next steps.',
                               style: TextStyle(color: const Color(0xFF536873), fontSize: 12.sp, height: 1.3)),
@@ -120,7 +121,7 @@ class LookupScreen extends StatelessWidget {
                       style: TextStyle(
                         color: const Color(0xFF102C3E),
                         fontSize: 17.sp,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: AppTypography.semibold,
                       ),
                     ),
                     SizedBox(height: 3.h),
@@ -143,7 +144,7 @@ class LookupScreen extends StatelessWidget {
             style: TextStyle(
               color: const Color(0xFF102C3E),
               fontSize: 14.sp,
-              fontWeight: FontWeight.w800,
+              fontWeight: AppTypography.semibold,
             ),
           ),
           SizedBox(height: 7.h),
@@ -166,7 +167,7 @@ class LookupScreen extends StatelessWidget {
                     style: TextStyle(
                       color: const Color(0xFF102C3E),
                       fontSize: 14.sp,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: AppTypography.semibold,
                     ),
                   ),
                 );
@@ -231,7 +232,7 @@ class LookupScreen extends StatelessWidget {
                   style: TextStyle(
                     color: const Color(0xFF102C3E),
                     fontSize: 17.sp,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: AppTypography.semibold,
                   ),
                 ),
               ),
@@ -302,7 +303,7 @@ class LookupScreen extends StatelessWidget {
                 style: TextStyle(
                   color: const Color(0xFF9C6500),
                   fontSize: 17.sp,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: AppTypography.semibold,
                 ),
               ),
             ],
@@ -342,7 +343,7 @@ class LookupScreen extends StatelessWidget {
                       style: TextStyle(
                         color: const Color(0xFF102C3E),
                         fontSize: 17.sp,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: AppTypography.semibold,
                       ),
                     ),
                     SizedBox(height: 3.h),
@@ -432,7 +433,7 @@ class LookupScreen extends StatelessWidget {
               color: const Color(0xFF102C3E),
               fontSize: compact ? 12.sp : 13.sp,
               height: 1.22,
-              fontWeight: compact ? FontWeight.w600 : FontWeight.w500,
+              fontWeight: AppTypography.regular,
             ),
           ),
         ),

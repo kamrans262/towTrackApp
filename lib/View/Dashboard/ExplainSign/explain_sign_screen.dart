@@ -10,6 +10,7 @@ import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 import 'package:towtrackwhiz/Model/phase2/ExplainSign/explanation_history_model.dart';
 import 'package:towtrackwhiz/View/Dashboard/ExplainSign/can_i_park_here_screen.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class ExplainSignScreen extends StatelessWidget {
   ExplainSignScreen({super.key});
@@ -32,7 +33,7 @@ class ExplainSignScreen extends StatelessWidget {
                 style: TextStyle(
                   color: const Color(0xFF102C3E),
                   fontSize: 16.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppTypography.semibold,
                 ),
               ),
             ),
@@ -51,7 +52,7 @@ class ExplainSignScreen extends StatelessWidget {
                   style: TextStyle(
                     color: const Color(0xFF087F87),
                     fontSize: 10.sp,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: AppTypography.semibold,
                   ),
                 ),
               );
@@ -121,7 +122,7 @@ class ExplainSignScreen extends StatelessWidget {
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 8.sp,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: AppTypography.semibold,
                           letterSpacing: 0.7,
                         ),
                       ),
@@ -132,7 +133,7 @@ class ExplainSignScreen extends StatelessWidget {
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 15.sp,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: AppTypography.semibold,
                       ),
                     ),
                     SizedBox(height: 3.h),
@@ -181,7 +182,7 @@ class ExplainSignScreen extends StatelessWidget {
                 style: TextStyle(
                   color: const Color(0xFF66747C),
                   fontSize: 11.sp,
-                  fontWeight: FontWeight.w500,
+                  fontWeight: AppTypography.regular,
                 ),
               ),
             ],
@@ -215,7 +216,7 @@ class ExplainSignScreen extends StatelessWidget {
                     style: TextStyle(
                       color: const Color(0xFF102C3E),
                       fontSize: 12.sp,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: AppTypography.regular,
                     ),
                   ),
                   SizedBox(height: 5.h),
@@ -224,7 +225,7 @@ class ExplainSignScreen extends StatelessWidget {
                     style: TextStyle(
                       color: const Color(0xFF087F87),
                       fontSize: 10.sp,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: AppTypography.semibold,
                     ),
                   ),
                 ],
@@ -260,7 +261,7 @@ class ExplainSignScreen extends StatelessWidget {
                 style: TextStyle(
                   color: const Color(0xFF102C3E),
                   fontSize: 14.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppTypography.semibold,
                 ),
               ),
               SizedBox(height: 4.h),
@@ -334,7 +335,7 @@ class ExplainSignScreen extends StatelessWidget {
                         color: const Color(0xFF102C3E),
                         fontSize: 12.sp,
                         height: 1.25,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: AppTypography.semibold,
                       ),
                     ),
                     if (explanation?.isNotEmpty == true) ...[
@@ -355,7 +356,7 @@ class ExplainSignScreen extends StatelessWidget {
                       style: TextStyle(
                         color: AppColors.hintColor,
                         fontSize: 9.sp,
-                        fontWeight: FontWeight.w500,
+                        fontWeight: AppTypography.regular,
                       ),
                     ),
                   ],
@@ -586,7 +587,7 @@ class ExplainSignScreen extends StatelessWidget {
               style: TextStyle(
                 color: const Color(0xFF102C3E),
                 fontSize: 10.sp,
-                fontWeight: FontWeight.w600,
+                fontWeight: AppTypography.semibold,
               ),
             ),
             IconButton(

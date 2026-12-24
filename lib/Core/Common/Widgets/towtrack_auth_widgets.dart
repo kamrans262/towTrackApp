@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/app_button.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 /// Reusable pieces of the TowTrackWhiz light authentication design.
 class TowTrackAuthStyle {
@@ -171,7 +172,7 @@ class _TowTrackAuthHeaderState extends State<TowTrackAuthHeader>
       fontSize: 27.sp,
       height: 1.12,
       letterSpacing: -0.8,
-      fontWeight: FontWeight.w800,
+      fontWeight: AppTypography.bold,
       color: TowTrackAuthStyle.ink,
     );
     final heading = lines.first;
@@ -453,12 +454,12 @@ class TowTrackAuthField extends StatelessWidget {
                 floatingLabelBehavior: FloatingLabelBehavior.always,
                 labelStyle: TextStyle(
                   fontSize: 13.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppTypography.semibold,
                   color: TowTrackAuthStyle.ink,
                 ),
                 floatingLabelStyle: TextStyle(
                   fontSize: 13.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppTypography.semibold,
                   color: TowTrackAuthStyle.ink,
                 ),
                 hintText: hintText,
@@ -574,7 +575,7 @@ class _SocialButton extends StatelessWidget {
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600),
+            style: TextStyle(fontSize: 14.sp, fontWeight: AppTypography.semibold),
           ),
         ),
       ],
@@ -607,7 +608,7 @@ class TowTrackAuthSwitch extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 3.w),
             minimumSize: const Size(0, 44),
           ),
-          child: Text(action, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700)),
+          child: Text(action, style: TextStyle(fontSize: 13.sp, fontWeight: AppTypography.semibold)),
         ),
       ],
     ),

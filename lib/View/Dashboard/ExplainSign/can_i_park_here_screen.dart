@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:geolocator/geolocator.dart';
@@ -13,6 +12,7 @@ import 'package:towtrackwhiz/Core/Common/Widgets/base_scaffold.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/common_app_bar.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 import 'package:towtrackwhiz/Repository/dashboard_repo.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class CanIParkHereScreen extends StatefulWidget {
   const CanIParkHereScreen({super.key});
@@ -259,7 +259,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                         style: TextStyle(
                           color: const Color(0xFF102C3E),
                           fontSize: 11.sp,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: AppTypography.semibold,
                         ),
                       ),
                     ),
@@ -309,11 +309,11 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                     Expanded(
                       child: Text(
                         'Photograph every sign that applies to this spot.',
-                        style: GoogleFonts.poppins(
+                        style: TextStyle(
                           color: const Color(0xFF102C3E),
                           fontSize: 21.sp,
                           height: 1.1,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: AppTypography.bold,
                         ),
                       ),
                     ),
@@ -322,7 +322,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                   ],
                 ),
                 SizedBox(height: 12.h),
-                Text('Parking signs', style: GoogleFonts.poppins(fontSize: 16.sp, fontWeight: FontWeight.w700, color: const Color(0xFF102C3E))),
+                Text('Parking signs', style: TextStyle(fontSize: 16.sp, fontWeight: AppTypography.semibold, color: const Color(0xFF102C3E))),
           SizedBox(height: 4.h),
           Text('Add up to 3 photos, including arrows and nearby signs.', style: TextStyle(fontSize: 12.sp, color: AppColors.hintColor)),
           SizedBox(height: 9.h),
@@ -388,7 +388,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             style: TextStyle(
               color: const Color(0xFF102C3E),
               fontSize: 15.sp,
-              fontWeight: FontWeight.w700,
+              fontWeight: AppTypography.semibold,
             ),
             decoration: InputDecoration(
               hintText: 'Enter city',
@@ -420,7 +420,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             ),
           ),
           SizedBox(height: 10.h),
-          Text('How long do you plan to stay?', style: GoogleFonts.poppins(fontSize: 16.sp, fontWeight: FontWeight.w700, color: const Color(0xFF102C3E))),
+          Text('How long do you plan to stay?', style: TextStyle(fontSize: 16.sp, fontWeight: AppTypography.semibold, color: const Color(0xFF102C3E))),
           SizedBox(height: 6.h),
           Container(
             height: 42.h,
@@ -463,7 +463,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                                 ? Colors.white
                                 : AppColors.black,
                             fontSize: 13.sp,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: AppTypography.semibold,
                           ),
                         ),
                       ),
@@ -529,10 +529,10 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
                   decoration: BoxDecoration(color: color.withValues(alpha: .11), borderRadius: BorderRadius.circular(20.r)),
-                  child: Text(label, style: TextStyle(color: color, fontWeight: FontWeight.w800, fontSize: 13.sp)),
+                  child: Text(label, style: TextStyle(color: color, fontWeight: AppTypography.semibold, fontSize: 13.sp)),
                 ),
                 SizedBox(height: 12.h),
-                Text(_result?['right_now']?.toString() ?? '', style: TextStyle(color: AppColors.black, fontSize: 15.sp, height: 1.45, fontWeight: FontWeight.w600)),
+                Text(_result?['right_now']?.toString() ?? '', style: TextStyle(color: AppColors.black, fontSize: 15.sp, height: 1.45, fontWeight: AppTypography.regular)),
                 if (_result?['valid_until'] != null)
                   Padding(padding: EdgeInsets.only(top: 7.h), child: Text('Status changes: ${_result!['valid_until']}', style: TextStyle(color: AppColors.hintColor, fontSize: 12.sp))),
                 if (_result?['signs'] is List)
@@ -553,7 +553,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                     style: TextStyle(color: AppColors.hintColor, fontSize: 11.sp, height: 1.35)),
                 SizedBox(height: 14.h),
                 Row(children: [
-                  Text('Was this helpful?', style: TextStyle(color: AppColors.black, fontSize: 12.sp, fontWeight: FontWeight.w700)),
+                  Text('Was this helpful?', style: TextStyle(color: AppColors.black, fontSize: 12.sp, fontWeight: AppTypography.semibold)),
                   const Spacer(),
                   IconButton(
                     tooltip: 'Helpful',
@@ -632,7 +632,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                     style: TextStyle(
                       color: const Color(0xFF102C3E),
                       fontSize: 14.sp,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: AppTypography.semibold,
                     ),
                   ),
                 ),

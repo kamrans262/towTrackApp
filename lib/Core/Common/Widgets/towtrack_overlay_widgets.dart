@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../Utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class TowTrackPanelHeader extends StatelessWidget {
   const TowTrackPanelHeader({
@@ -41,7 +42,7 @@ class TowTrackPanelHeader extends StatelessWidget {
                 style: TextStyle(
                   color: AppColors.black,
                   fontSize: 19.sp,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: AppTypography.semibold,
                   letterSpacing: -0.2,
                 ),
               ),
@@ -170,7 +171,7 @@ class TowTrackFieldLabel extends StatelessWidget {
           style: TextStyle(
             color: AppColors.black,
             fontSize: 14.sp,
-            fontWeight: FontWeight.w700,
+            fontWeight: AppTypography.semibold,
           ),
         ),
         if (optional) ...[
@@ -180,7 +181,7 @@ class TowTrackFieldLabel extends StatelessWidget {
             style: TextStyle(
               color: AppColors.hintColor,
               fontSize: 11.sp,
-              fontWeight: FontWeight.w500,
+              fontWeight: AppTypography.regular,
             ),
           ),
         ],
@@ -225,7 +226,7 @@ class TowTrackSectionCard extends StatelessWidget {
                 style: TextStyle(
                   color: const Color(0xFF102C3E),
                   fontSize: 16.sp,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: AppTypography.semibold,
                 ),
               ),
             ],
@@ -274,7 +275,7 @@ class TowTrackActionTile extends StatelessWidget {
           style: TextStyle(
             color: AppColors.black,
             fontSize: 14.sp,
-            fontWeight: FontWeight.w700,
+            fontWeight: AppTypography.semibold,
           ),
         ),
         subtitle: subtitle == null
@@ -353,7 +354,7 @@ class TowTrackLegendSheet extends StatelessWidget {
                       style: TextStyle(
                         color: AppColors.black,
                         fontSize: 13.sp,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: AppTypography.semibold,
                       ),
                     ),
                   ),
@@ -362,7 +363,7 @@ class TowTrackLegendSheet extends StatelessWidget {
                     style: TextStyle(
                       color: AppColors.black,
                       fontSize: 14.sp,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: AppTypography.semibold,
                     ),
                   ),
                 ],

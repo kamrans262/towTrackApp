@@ -32,6 +32,7 @@ import '../../Model/Alerts/community_alert_res_model.dart';
 import '../../Model/Alerts/map_picker_screen.dart';
 import '../../Model/Alerts/report_tow_req_model.dart';
 import '../../Model/Vehicle/vehicle_list_model.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class HomeController extends GetxController {
   final TextEditingController commentController = TextEditingController();
@@ -606,7 +607,7 @@ class HomeController extends GetxController {
                     style: TextStyle(
                       color: AppColors.black,
                       fontSize: 14.sp,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: AppTypography.semibold,
                     ),
                   ),
                 ),
@@ -615,7 +616,7 @@ class HomeController extends GetxController {
                   style: TextStyle(
                     color: AppColors.black,
                     fontSize: 13.sp,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: AppTypography.semibold,
                   ),
                 ),
               ],
@@ -670,7 +671,7 @@ class HomeController extends GetxController {
             style: TextStyle(
               color: AppColors.hintColor,
               fontSize: 12.sp,
-              fontWeight: FontWeight.w600,
+              fontWeight: AppTypography.semibold,
             ),
           ),
         ),
@@ -680,7 +681,7 @@ class HomeController extends GetxController {
           style: TextStyle(
             color: AppColors.black,
             fontSize: 13.sp,
-            fontWeight: FontWeight.w700,
+            fontWeight: AppTypography.semibold,
           ),
         ),
       ],
@@ -1331,7 +1332,7 @@ class HomeController extends GetxController {
                         style: TextStyle(
                           color: AppColors.black,
                           fontSize: 14.sp,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: AppTypography.semibold,
                         ),
                       ),
                       subtitle: Text(
@@ -1924,7 +1925,7 @@ class HeatZone {
 //               const SizedBox(width: 8),
 //               Text(
 //                 '${zone.colorCategory.toUpperCase()} • ${zone.score} pts',
-//                 style: const TextStyle(fontWeight: FontWeight.bold),
+//                 style: const TextStyle(fontWeight: AppTypography.bold),
 //               ),
 //             ],
 //           ),

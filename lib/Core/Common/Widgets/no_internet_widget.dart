@@ -2,6 +2,7 @@ import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class NoInternetWidget extends StatelessWidget {
   const NoInternetWidget({super.key});
@@ -29,7 +30,7 @@ class NoInternetWidget extends StatelessWidget {
             ToastMsg.noInternetConnection,
             style: Get.textTheme.titleMedium?.copyWith(
               color: Colors.white,
-              fontWeight: FontWeight.w600,
+              fontWeight: AppTypography.semibold,
             ),
             textAlign: TextAlign.center,
           ),

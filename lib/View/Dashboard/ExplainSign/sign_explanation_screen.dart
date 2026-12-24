@@ -7,6 +7,7 @@ import 'package:towtrackwhiz/Core/Common/Widgets/base_scaffold.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/common_app_bar.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class SignExplanationScreen extends StatelessWidget {
   SignExplanationScreen({super.key});
@@ -144,7 +145,7 @@ class SignExplanationScreen extends StatelessWidget {
                   style: TextStyle(
                     color: const Color(0xFF087F87),
                     fontSize: 10.sp,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: AppTypography.semibold,
                   ),
                 ),
                 SizedBox(height: 3.h),
@@ -156,7 +157,7 @@ class SignExplanationScreen extends StatelessWidget {
                     color: const Color(0xFF102C3E),
                     fontSize: 13.sp,
                     height: 1.35,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: AppTypography.semibold,
                   ),
                 ),
               ],
@@ -207,7 +208,7 @@ class SignExplanationScreen extends StatelessWidget {
                   style: TextStyle(
                     color: const Color(0xFF102C3E),
                     fontSize: 15.sp,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: AppTypography.semibold,
                   ),
                 ),
               ),
@@ -292,7 +293,7 @@ class SignExplanationScreen extends StatelessWidget {
                 style: TextStyle(
                   color: const Color(0xFF087F87),
                   fontSize: 9.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppTypography.semibold,
                 ),
               ),
             ),
@@ -400,7 +401,7 @@ class SignExplanationScreen extends StatelessWidget {
             style: TextStyle(
               color: const Color(0xFF102C3E),
               fontSize: 15.sp,
-              fontWeight: FontWeight.w700,
+              fontWeight: AppTypography.semibold,
             ),
           ),
           SizedBox(height: 4.h),

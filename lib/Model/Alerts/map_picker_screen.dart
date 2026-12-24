@@ -10,6 +10,7 @@ import 'package:towtrackwhiz/Controller/Dashboard/home_controller.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/app_button.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/base_scaffold.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class MapPickerScreen extends StatefulWidget {
   final CameraPosition? initialCameraPos;
@@ -194,7 +195,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
                     style: TextStyle(
                       color: AppColors.black,
                       fontSize: 18.sp,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: AppTypography.semibold,
                       letterSpacing: -0.2,
                     ),
                   ),
@@ -272,7 +273,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
                 style: TextStyle(
                   color: const Color(0xFF102C3E),
                   fontSize: 13.sp,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: AppTypography.semibold,
                 ),
               ),
               onTap: () => _selectSuggestion(suggestion),
@@ -464,7 +465,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
                       style: TextStyle(
                         color: AppColors.black,
                         fontSize: 14.sp,
-                        fontWeight: FontWeight.w500,
+                        fontWeight: AppTypography.medium,
                       ),
                     ),
                     SizedBox(height: 4.h),
@@ -476,7 +477,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
                         color: const Color(0xFF102C3E),
                         fontSize: 16.sp,
                         height: 1.22,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: AppTypography.semibold,
                       ),
                     ),
                   ],

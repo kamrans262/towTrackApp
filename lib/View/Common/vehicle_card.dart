@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../Core/Constants/app_strings.dart';
 import '../../Core/Utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class VehicleCard extends StatelessWidget {
   final String name;
@@ -69,7 +70,7 @@ class VehicleCard extends StatelessWidget {
                       style: TextStyle(
                         color: const Color(0xFF102C3E),
                         fontSize: 15.sp,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: AppTypography.semibold,
                       ),
                     ),
                     3.verticalSpace,
@@ -78,7 +79,7 @@ class VehicleCard extends StatelessWidget {
                       style: TextStyle(
                         color: const Color(0xFF536873),
                         fontSize: 11.sp,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: AppTypography.regular,
                       ),
                     ),
                     Text(
@@ -86,7 +87,7 @@ class VehicleCard extends StatelessWidget {
                       style: TextStyle(
                         color: const Color(0xFF536873),
                         fontSize: 11.sp,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: AppTypography.regular,
                       ),
                     ),
                   ],

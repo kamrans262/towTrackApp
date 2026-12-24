@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:towtrackwhiz/Controller/Auth/otp_controller.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/towtrack_auth_widgets.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class OtpScreen extends GetView<OtpController> {
   const OtpScreen({super.key});
@@ -49,7 +50,7 @@ class OtpScreen extends GetView<OtpController> {
                       controller.isResending.value ? 'Sending…' : 'Resend code',
                       style: TextStyle(
                         color: TowTrackAuthStyle.ink,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: AppTypography.semibold,
                         fontSize: 13.sp,
                       ),
                     ),

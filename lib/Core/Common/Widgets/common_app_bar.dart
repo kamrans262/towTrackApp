@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/Constants/app_strings.dart';
 import '../../../core/Utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 AppBar? get commonAppBar {
   return AppBar(
@@ -41,7 +42,7 @@ PreferredSizeWidget profileSectionAppBar(String title) {
       style: TextStyle(
         color: AppColors.black,
         fontSize: 18.sp,
-        fontWeight: FontWeight.w700,
+        fontWeight: AppTypography.bold,
         letterSpacing: -0.2,
       ),
     ),

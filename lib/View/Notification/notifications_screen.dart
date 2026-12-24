@@ -6,6 +6,7 @@ import 'package:towtrackwhiz/Core/Common/Widgets/base_scaffold.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/common_app_bar.dart';
 import 'package:towtrackwhiz/Core/Notify/notification_service.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -79,7 +80,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   style: TextStyle(
                     color: AppColors.black,
                     fontSize: 14.sp,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: AppTypography.semibold,
                   ),
                 ),
                 subtitle: Padding(

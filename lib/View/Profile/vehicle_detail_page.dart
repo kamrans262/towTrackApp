@@ -10,6 +10,7 @@ import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 
 import '../../Model/Vehicle/vehicle_list_model.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class VehicleDetailPage extends GetView<ProfileController> {
   final VehiclesListModel vehicle;
@@ -25,7 +26,7 @@ class VehicleDetailPage extends GetView<ProfileController> {
             children: [
               Text(
                 "$title: ",
-                style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold),
+                style: TextStyle(fontSize: 14.sp, fontWeight: AppTypography.bold),
               ),
               Expanded(child: Text(value, style: TextStyle(fontSize: 14.sp))),
             ],
@@ -64,7 +65,7 @@ class VehicleDetailPage extends GetView<ProfileController> {
                     "Color:  ",
                     style: TextStyle(
                       fontSize: 14.sp,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: AppTypography.bold,
                     ),
                   ),
                   Container(

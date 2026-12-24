@@ -60,7 +60,7 @@
 //                 //             child: Text(
 //                 //               "\$${amount.toStringAsFixed(0)}",
 //                 //               style: context.textTheme.titleLarge?.copyWith(
-//                 //                 fontWeight: FontWeight.bold,
+//                 //                 fontWeight: AppTypography.bold,
 //                 //                 color: Colors.black,
 //                 //               ),
 //                 //             ),
@@ -138,6 +138,7 @@ import '../../Controller/Dashboard/profile_controller.dart';
 import '../../Core/Common/Widgets/app_heading_text_field.dart';
 import '../../Core/Common/validation_helper.dart';
 import '../../core/Utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class TabSwitchScreen extends GetView<ProfileController> {
   const TabSwitchScreen({super.key});
@@ -187,7 +188,7 @@ class TabSwitchScreen extends GetView<ProfileController> {
                                       ? AppColors.white
                                       : const Color(0xFF102C3E),
                               fontSize: 14.sp,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: AppTypography.semibold,
                             ),
                           ),
                         ),
@@ -215,7 +216,7 @@ class TabSwitchScreen extends GetView<ProfileController> {
                                       ? AppColors.white
                                       : const Color(0xFF102C3E),
                               fontSize: 14.sp,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: AppTypography.semibold,
                             ),
                           ),
                         ),
@@ -287,7 +288,7 @@ class PayoutScreen extends GetView<ProfileController> {
                 "You're in ${Helper.getOrdinal(earnings.rank ?? 0)} place to earn the \$10 payout!",
                 textAlign: TextAlign.center,
                 style: context.textTheme.bodyLarge?.copyWith(
-                  fontWeight: FontWeight.w600,
+                  fontWeight: AppTypography.semibold,
                 ),
               ),
             ),
@@ -350,7 +351,7 @@ class PayoutScreen extends GetView<ProfileController> {
               child: Text(
                 "\$${amount.toStringAsFixed(2)}",
                 style: context.textTheme.headlineLarge?.copyWith(
-                  fontWeight: FontWeight.bold,
+                  fontWeight: AppTypography.bold,
                 ),
               ),
             ),
@@ -419,7 +420,7 @@ class PayoutScreen extends GetView<ProfileController> {
         Text(title, style: Get.textTheme.bodyLarge),
         Text(
           value,
-          style: Get.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
+          style: Get.textTheme.bodyLarge?.copyWith(fontWeight: AppTypography.bold),
         ),
       ],
     );

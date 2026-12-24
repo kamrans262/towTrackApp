@@ -7,6 +7,7 @@ import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:towtrackwhiz/Core/Routes/app_route.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 import 'package:towtrackwhiz/View/Common/earning_progress_card.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class ProfileScreen extends GetView<ProfileController> {
   const ProfileScreen({super.key});
@@ -67,7 +68,7 @@ class ProfileScreen extends GetView<ProfileController> {
                   style: TextStyle(
                     color: AppColors.white,
                     fontSize: 22.sp,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: AppTypography.bold,
                   ),
                 ),
                 Text(
@@ -76,7 +77,7 @@ class ProfileScreen extends GetView<ProfileController> {
                   style: TextStyle(
                     color: AppColors.white.withValues(alpha: 0.84),
                     fontSize: 13.sp,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: AppTypography.regular,
                   ),
                 ),
                 Text(
@@ -84,7 +85,7 @@ class ProfileScreen extends GetView<ProfileController> {
                   style: TextStyle(
                     color: AppColors.white.withValues(alpha: 0.7),
                     fontSize: 11.sp,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: AppTypography.regular,
                   ),
                 ),
                 24.verticalSpace,
@@ -160,7 +161,7 @@ class ProfileScreen extends GetView<ProfileController> {
                                     style: TextStyle(
                                       color: const Color(0xFF102C3E),
                                       fontSize: 15.sp,
-                                      fontWeight: FontWeight.w800,
+                                      fontWeight: AppTypography.semibold,
                                     ),
                                   ),
                                   Text(
@@ -168,7 +169,7 @@ class ProfileScreen extends GetView<ProfileController> {
                                     style: TextStyle(
                                       color: AppColors.hintColor,
                                       fontSize: 10.sp,
-                                      fontWeight: FontWeight.w500,
+                                      fontWeight: AppTypography.regular,
                                     ),
                                   ),
                                 ],
@@ -187,7 +188,7 @@ class ProfileScreen extends GetView<ProfileController> {
                                 style: TextStyle(
                                   color: const Color(0xFF8A5A00),
                                   fontSize: 13.sp,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: AppTypography.semibold,
                                 ),
                               ),
                             ),
@@ -290,7 +291,7 @@ class ProfileScreen extends GetView<ProfileController> {
                           ? Colors.red
                           : const Color(0xFF102C3E),
                       fontSize: 14.sp,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: AppTypography.semibold,
                     ),
                   ),
                 ),
@@ -350,7 +351,7 @@ class SelectionCard extends StatelessWidget {
                 style: TextStyle(
                   color: const Color(0xFF102C3E),
                   fontSize: 18.sp,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: AppTypography.semibold,
                 ),
               ),
               Text(
@@ -358,7 +359,7 @@ class SelectionCard extends StatelessWidget {
                 style: TextStyle(
                   color: const Color(0xFF536873),
                   fontSize: 11.sp,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: AppTypography.semibold,
                 ),
               ),
             ],

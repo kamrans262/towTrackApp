@@ -9,6 +9,7 @@ import 'package:towtrackwhiz/Core/Common/helper.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class AlertCardWidget extends StatelessWidget {
   final String status;
@@ -115,7 +116,7 @@ class AlertCardWidget extends StatelessWidget {
                                   isVerified
                                       ? AppColors.greenColor
                                       : AppColors.redColor,
-                              fontWeight: FontWeight.w600,
+                              fontWeight: AppTypography.semibold,
                             ),
                           ),
                         ),
@@ -141,7 +142,7 @@ class AlertCardWidget extends StatelessWidget {
                                     title,
                                 style: Get.textTheme.titleMedium?.copyWith(
                                   color: const Color(0xFF122536),
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: AppTypography.semibold,
                                 ),
                               ),
                               SizedBox(height: 3.h),
@@ -232,7 +233,7 @@ class AlertCardWidget extends StatelessWidget {
                                 upVote,
                                 style: Get.textTheme.titleSmall?.copyWith(
                                   color: const Color(0xFF122536),
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: AppTypography.semibold,
                                 ),
                               ),
                             ],

@@ -6,6 +6,7 @@ import 'package:towtrackwhiz/Core/Common/Widgets/towtrack_auth_widgets.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:towtrackwhiz/Core/Routes/app_route.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class GetStartedScreen extends StatelessWidget {
   const GetStartedScreen({super.key});
@@ -31,7 +32,7 @@ class GetStartedScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: 29.sp,
                 letterSpacing: -0.8,
-                fontWeight: FontWeight.w800,
+                fontWeight: AppTypography.bold,
                 color: TowTrackAuthStyle.ink,
               ),
             ),

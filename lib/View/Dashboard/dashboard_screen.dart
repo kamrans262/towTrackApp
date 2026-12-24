@@ -11,6 +11,7 @@ import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 import '../../Controller/Dashboard/dashboard_controller.dart';
 import '../../Core/Common/Widgets/toasts.dart';
 import '../../Core/Routes/app_route.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class DashboardScreen extends GetView<DashboardController> {
   const DashboardScreen({super.key});
@@ -100,7 +101,7 @@ class DashboardScreen extends GetView<DashboardController> {
         style: Get.textTheme.titleLarge?.copyWith(
           color: AppColors.black,
           fontSize: 18.sp,
-          fontWeight: FontWeight.w700,
+          fontWeight: AppTypography.bold,
           letterSpacing: -0.2,
         ),
       ),
@@ -181,7 +182,7 @@ class DashboardScreen extends GetView<DashboardController> {
                           style: TextStyle(
                             color: AppColors.white,
                             fontSize: 9.sp,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: AppTypography.semibold,
                           ),
                         ),
                       ),
@@ -251,8 +252,8 @@ class DashboardScreen extends GetView<DashboardController> {
           backgroundColor: AppColors.white,
           selectedFontSize: 11.sp,
           unselectedFontSize: 11.sp,
-          selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w700),
-          unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500),
+          selectedLabelStyle: const TextStyle(fontWeight: AppTypography.semibold),
+          unselectedLabelStyle: const TextStyle(fontWeight: AppTypography.medium),
           items: [
             BottomNavigationBarItem(
               icon: _navigationIcon(

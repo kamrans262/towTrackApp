@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class AppTheme {
   static ThemeData lightTheme = ThemeData(
@@ -22,7 +23,7 @@ class AppTheme {
       surfaceTintColor: AppColors.primary,
       titleTextStyle: TextStyle(
         color: Colors.white,
-        fontWeight: FontWeight.w600,
+        fontWeight: AppTypography.bold,
         fontSize: 20.sp,
       ),
       // systemOverlayStyle: SystemUiOverlayStyle(
@@ -36,26 +37,28 @@ class AppTheme {
     ),
 
     // Text Theme
-    textTheme: TextTheme(
-      displayLarge: TextStyle(fontSize: 32.sp, fontWeight: FontWeight.bold),
-      displayMedium: TextStyle(fontSize: 28.sp, fontWeight: FontWeight.bold),
-      displaySmall: TextStyle(fontSize: 24.sp, fontWeight: FontWeight.w600),
+    textTheme: GoogleFonts.poppinsTextTheme(
+      TextTheme(
+        displayLarge: TextStyle(fontSize: 32.sp, fontWeight: AppTypography.bold),
+        displayMedium: TextStyle(fontSize: 28.sp, fontWeight: AppTypography.bold),
+        displaySmall: TextStyle(fontSize: 24.sp, fontWeight: AppTypography.semibold),
 
-      headlineLarge: TextStyle(fontSize: 22.sp, fontWeight: FontWeight.w600),
-      headlineMedium: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.w500),
-      headlineSmall: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w500),
+        headlineLarge: TextStyle(fontSize: 22.sp, fontWeight: AppTypography.semibold),
+        headlineMedium: TextStyle(fontSize: 20.sp, fontWeight: AppTypography.semibold),
+        headlineSmall: TextStyle(fontSize: 18.sp, fontWeight: AppTypography.semibold),
 
-      titleLarge: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w500),
-      titleMedium: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w500),
-      titleSmall: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w500),
+        titleLarge: TextStyle(fontSize: 16.sp, fontWeight: AppTypography.medium),
+        titleMedium: TextStyle(fontSize: 15.sp, fontWeight: AppTypography.medium),
+        titleSmall: TextStyle(fontSize: 14.sp, fontWeight: AppTypography.medium),
 
-      bodyLarge: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w400),
-      bodyMedium: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w400),
-      bodySmall: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w400),
+        bodyLarge: TextStyle(fontSize: 16.sp, fontWeight: AppTypography.regular),
+        bodyMedium: TextStyle(fontSize: 14.sp, fontWeight: AppTypography.regular),
+        bodySmall: TextStyle(fontSize: 12.sp, fontWeight: AppTypography.regular),
 
-      labelLarge: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w500),
-      labelMedium: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w500),
-      labelSmall: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.w400),
+        labelLarge: TextStyle(fontSize: 14.sp, fontWeight: AppTypography.medium),
+        labelMedium: TextStyle(fontSize: 12.sp, fontWeight: AppTypography.medium),
+        labelSmall: TextStyle(fontSize: 10.sp, fontWeight: AppTypography.regular),
+      ),
     ),
     // Elevated Button
     elevatedButtonTheme: ElevatedButtonThemeData(
@@ -66,7 +69,7 @@ class AppTheme {
         padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 15.w),
         textStyle: TextStyle(
           fontSize: 18.sp,
-          fontWeight: FontWeight.w700,
+          fontWeight: AppTypography.semibold,
           color: Colors.white,
         ),
         shape: RoundedRectangleBorder(
@@ -85,7 +88,7 @@ class AppTheme {
         foregroundColor: AppColors.primary,
         textStyle: TextStyle(
           fontSize: 18.sp,
-          fontWeight: FontWeight.w700,
+          fontWeight: AppTypography.semibold,
           color: AppColors.primary,
         ),
         shape: RoundedRectangleBorder(
@@ -102,7 +105,7 @@ class AppTheme {
         surfaceTintColor: AppColors.primary,
         textStyle: TextStyle(
           fontSize: 14.sp,
-          fontWeight: FontWeight.w600,
+          fontWeight: AppTypography.semibold,
           color: AppColors.primary,
         ),
       ),
@@ -120,12 +123,12 @@ class AppTheme {
       labelStyle: TextStyle(
         fontSize: 20.sp,
         color: AppColors.primary,
-        fontWeight: FontWeight.w600,
+        fontWeight: AppTypography.semibold,
       ),
       floatingLabelStyle: TextStyle(
         fontSize: 20.sp,
         color: AppColors.primary,
-        fontWeight: FontWeight.w600,
+        fontWeight: AppTypography.semibold,
       ),
       floatingLabelBehavior: FloatingLabelBehavior.always,
       focusedBorder: OutlineInputBorder(

@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import '../../Utils/app_colors.dart';
 import '../Dialog/confirmation_dialog.dart';
 import '../Dialog/error_dialoge.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class ToastAndDialog {
   static progressIndicator({RxString? text}) {
@@ -97,7 +98,7 @@ class ToastAndDialog {
                   title,
                   style: TextStyle(
                     color: textColor,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: AppTypography.semibold,
                   ),
                 ),
               Text(message, style: TextStyle(color: textColor, fontSize: 14)),

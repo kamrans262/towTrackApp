@@ -5,6 +5,7 @@ import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:towtrackwhiz/Core/Notify/notification_service.dart';
 import 'package:towtrackwhiz/Core/Routes/app_route.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class TowTrackDashboardHeader extends StatelessWidget
     implements PreferredSizeWidget {
@@ -48,7 +49,7 @@ class TowTrackDashboardHeader extends StatelessWidget
         style: Get.textTheme.titleLarge?.copyWith(
           color: AppColors.black,
           fontSize: 18.sp,
-          fontWeight: FontWeight.w700,
+          fontWeight: AppTypography.bold,
           letterSpacing: -0.2,
         ),
       ),
@@ -131,7 +132,7 @@ class TowTrackDashboardHeader extends StatelessWidget
                           style: TextStyle(
                             color: AppColors.white,
                             fontSize: 9.sp,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: AppTypography.semibold,
                           ),
                         ),
                       ),
@@ -187,8 +188,8 @@ class TowTrackBottomNavigationBar extends StatelessWidget {
           backgroundColor: AppColors.white,
           selectedFontSize: 11,
           unselectedFontSize: 11,
-          selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w700),
-          unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500),
+          selectedLabelStyle: const TextStyle(fontWeight: AppTypography.semibold),
+          unselectedLabelStyle: const TextStyle(fontWeight: AppTypography.medium),
           items: [
             BottomNavigationBarItem(
               icon: _navigationIcon(

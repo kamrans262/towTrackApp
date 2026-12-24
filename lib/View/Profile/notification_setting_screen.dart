@@ -6,6 +6,7 @@ import 'package:towtrackwhiz/Core/Common/Widgets/base_scaffold.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/common_app_bar.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class NotificationSettingScreen extends GetView<ProfileController> {
   const NotificationSettingScreen({super.key});
@@ -55,7 +56,7 @@ class NotificationSettingScreen extends GetView<ProfileController> {
                           style: TextStyle(
                             color: const Color(0xFF102C3E),
                             fontSize: 15.sp,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: AppTypography.semibold,
                           ),
                         ),
                         4.verticalSpace,
@@ -64,7 +65,7 @@ class NotificationSettingScreen extends GetView<ProfileController> {
                           style: TextStyle(
                             color: const Color(0xFF536873),
                             fontSize: 11.sp,
-                            fontWeight: FontWeight.w600,
+                            fontWeight: AppTypography.regular,
                           ),
                         ),
                       ],

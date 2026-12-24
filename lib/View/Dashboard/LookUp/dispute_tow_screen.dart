@@ -6,6 +6,7 @@ import 'package:towtrackwhiz/Core/Common/Widgets/app_button.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/base_scaffold.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/common_app_bar.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class DisputeTowScreen extends StatefulWidget {
   const DisputeTowScreen({super.key});
@@ -196,7 +197,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                         style: TextStyle(
                           color: const Color(0xFF087F87),
                           fontSize: 9.sp,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: AppTypography.semibold,
                           letterSpacing: 0.6,
                         ),
                       ),
@@ -208,7 +209,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                         style: TextStyle(
                           color: stateName == null ? AppColors.hintColor : const Color(0xFF102C3E),
                           fontSize: 13.sp,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: AppTypography.semibold,
                         ),
                       ),
                     ],
@@ -282,7 +283,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 9.sp,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: AppTypography.semibold,
                             letterSpacing: 0.7,
                           ),
                         ),
@@ -294,7 +295,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                           color: Colors.white,
                           fontSize: 16.sp,
                           height: 1.2,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: AppTypography.semibold,
                         ),
                       ),
                       SizedBox(height: 5.h),
@@ -313,14 +314,14 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                           SizedBox(width: 5.w),
                           Text(
                             '6 quick checks',
-                            style: TextStyle(color: Colors.white, fontSize: 10.sp, fontWeight: FontWeight.w700),
+                            style: TextStyle(color: Colors.white, fontSize: 10.sp, fontWeight: AppTypography.semibold),
                           ),
                           SizedBox(width: 12.w),
                           Icon(Icons.schedule_rounded, color: const Color(0xFFB9F36B), size: 14.sp),
                           SizedBox(width: 4.w),
                           Text(
                             'about 2 min',
-                            style: TextStyle(color: Colors.white, fontSize: 10.sp, fontWeight: FontWeight.w700),
+                            style: TextStyle(color: Colors.white, fontSize: 10.sp, fontWeight: AppTypography.semibold),
                           ),
                         ],
                       ),
@@ -351,7 +352,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 10.sp,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: AppTypography.semibold,
                       letterSpacing: 0.7,
                     ),
                   ),
@@ -362,7 +363,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                   style: TextStyle(
                     color: AppColors.hintColor,
                     fontSize: 11.sp,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: AppTypography.semibold,
                     letterSpacing: 0.3,
                   ),
                 ),
@@ -425,7 +426,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                     style: TextStyle(
                       color: AppColors.hintColor,
                       fontSize: 10.sp,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: AppTypography.semibold,
                       letterSpacing: 0.8,
                     ),
                   ),
@@ -438,7 +439,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                   color: const Color(0xFF102C3E),
                   fontSize: 18.sp,
                   height: 1.28,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: AppTypography.semibold,
                 ),
               ),
             ],
@@ -461,7 +462,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
               child: OutlinedButton.icon(
                 onPressed: () => _goToStep(step - 1),
                 icon: Icon(Icons.arrow_back_rounded, size: 17.sp),
-                label: Text('Back', style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700)),
+                label: Text('Back', style: TextStyle(fontSize: 13.sp, fontWeight: AppTypography.semibold)),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: const Color(0xFF102C3E),
                   side: const BorderSide(color: Color(0xFFBDEDEF)),
@@ -543,7 +544,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                     style: TextStyle(
                       color: const Color(0xFF102C3E),
                       fontSize: 14.sp,
-                      fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                      fontWeight: AppTypography.semibold,
                     ),
                   ),
                 ),
@@ -596,7 +597,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                     style: TextStyle(
                       color: const Color(0xFF102C3E),
                       fontSize: 18.sp,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: AppTypography.semibold,
                     ),
                   ),
                   SizedBox(height: 3.h),
@@ -665,7 +666,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                     padding: EdgeInsets.symmetric(vertical: 13.h),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999.r)),
                   ),
-                  child: Text('Edit answers', style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700)),
+                  child: Text('Edit answers', style: TextStyle(fontSize: 12.sp, fontWeight: AppTypography.semibold)),
                 ),
               ),
               SizedBox(width: 10.w),
@@ -710,7 +711,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                     color: const Color(0xFF102C3E),
                     fontSize: 11.sp,
                     height: 1.3,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: AppTypography.regular,
                   ),
                 ),
                 SizedBox(height: 6.h),
@@ -719,7 +720,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                   decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(20.r)),
                   child: Text(
                     answer,
-                    style: TextStyle(color: accent, fontSize: 11.sp, fontWeight: FontWeight.w800),
+                    style: TextStyle(color: accent, fontSize: 11.sp, fontWeight: AppTypography.semibold),
                   ),
                 ),
               ],
@@ -764,7 +765,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
             decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(9.r)),
             child: Text(
               '$number',
-              style: TextStyle(color: accent, fontSize: 11.sp, fontWeight: FontWeight.w800),
+              style: TextStyle(color: accent, fontSize: 11.sp, fontWeight: AppTypography.semibold),
             ),
           ),
           SizedBox(width: 10.w),
@@ -835,7 +836,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                   style: TextStyle(
                     color: const Color(0xFF102C3E),
                     fontSize: 13.sp,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: AppTypography.semibold,
                   ),
                 ),
                 SizedBox(height: 3.h),
@@ -862,7 +863,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
               style: TextStyle(
                 color: const Color(0xFF102C3E),
                 fontSize: 16.sp,
-                fontWeight: FontWeight.w800,
+                fontWeight: AppTypography.semibold,
               ),
             ),
           ),
@@ -950,7 +951,7 @@ class _StatePickerSheet extends StatelessWidget {
                               style: TextStyle(
                                 color: const Color(0xFF102C3E),
                                 fontSize: 17.sp,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: AppTypography.semibold,
                               ),
                             ),
                             SizedBox(height: 3.h),
@@ -1021,7 +1022,7 @@ class _StatePickerSheet extends StatelessWidget {
                                       style: TextStyle(
                                         color: const Color(0xFF102C3E),
                                         fontSize: 14.sp,
-                                        fontWeight: FontWeight.w700,
+                                        fontWeight: AppTypography.semibold,
                                       ),
                                     ),
                                   ),

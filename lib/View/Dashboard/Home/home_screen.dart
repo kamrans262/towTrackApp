@@ -11,6 +11,7 @@ import '../../../Core/Common/Widgets/towtrack_overlay_widgets.dart';
 import '../../../Core/Common/permission_manager.dart';
 import '../../../Core/Utils/app_colors.dart';
 import '../../Common/heat_zone_class.dart';
+import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
 
 class HomeScreen extends GetView<HomeController> {
   HomeScreen({super.key, this.onReportTow});
@@ -175,7 +176,7 @@ class HomeScreen extends GetView<HomeController> {
                 SizedBox(width: 7.w),
                 Text(
                   Strings.liveCommunityAlerts,
-                  style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700),
+                  style: TextStyle(fontSize: 12.sp, fontWeight: AppTypography.semibold),
                 ),
               ],
             ),
@@ -188,7 +189,7 @@ class HomeScreen extends GetView<HomeController> {
                 SizedBox(width: 7.w),
                 Text(
                   Strings.observedTowingPatterns,
-                  style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700),
+                  style: TextStyle(fontSize: 12.sp, fontWeight: AppTypography.semibold),
                 ),
               ],
             ),
@@ -273,7 +274,7 @@ class HomeScreen extends GetView<HomeController> {
                 style: TextStyle(
                   color: AppColors.white,
                   fontSize: 15.sp,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: AppTypography.semibold,
                 ),
               ),
             ],
