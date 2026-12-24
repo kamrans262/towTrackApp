@@ -103,7 +103,7 @@ class TowTrackSheetShell extends StatelessWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(26.r)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(30.r)),
         boxShadow: const [
           BoxShadow(
             color: Color(0x300C5157),
