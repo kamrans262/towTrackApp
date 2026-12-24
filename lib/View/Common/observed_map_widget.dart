@@ -41,27 +41,37 @@ class ObservedMapWidget extends GetView<HomeController> {
         )),
         Positioned(
           top: 132.w,
-          left: 10.w,
+          right: 10.w,
           child: Column(
             children: [
               FloatingActionButton.small(
                 heroTag: 'zoomInObserved',
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10.r),
+                  borderRadius: BorderRadius.circular(14.r),
                 ),
-                backgroundColor: AppColors.primary,
+                backgroundColor: AppColors.white,
+                elevation: 4,
                 onPressed: controller.zoomInObserved,
-                child: const Icon(Icons.add, color: AppColors.white),
+                child: Icon(
+                  Icons.add_rounded,
+                  color: AppColors.primary,
+                  size: 24.sp,
+                ),
               ),
-              SizedBox(height: 3.w),
+              SizedBox(height: 8.h),
               FloatingActionButton.small(
                 heroTag: 'zoomOutObserved',
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10.r),
+                  borderRadius: BorderRadius.circular(14.r),
                 ),
-                backgroundColor: AppColors.primary,
+                backgroundColor: AppColors.white,
+                elevation: 4,
                 onPressed: controller.zoomOutObserved,
-                child: const Icon(Icons.remove, color: AppColors.white),
+                child: Icon(
+                  Icons.remove_rounded,
+                  color: AppColors.primary,
+                  size: 24.sp,
+                ),
               ),
             ],
           ),
