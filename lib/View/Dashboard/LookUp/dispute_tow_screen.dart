@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:towtrackwhiz/Controller/Auth/auth_controller.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/app_button.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/base_scaffold.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/common_app_bar.dart';
@@ -32,12 +33,29 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
     'California',
   ];
 
-  String? stateName;
+  late String? stateName = _defaultTowLocation();
   String? towType;
   int step = 0;
   int _transitionDirection = 1;
   double _progressFrom = 0;
   final answers = <int, String>{};
+
+  String _defaultTowLocation() {
+    final user = Get.isRegistered<AuthController>()
+        ? Get.find<AuthController>().authInfo?.user
+        : null;
+    final locations = <String>[
+      user?.location?.toString() ?? '',
+      user?.streetAddress?.toString() ?? '',
+    ].map((value) => value.trim().toLowerCase()).where((value) => value.isNotEmpty);
+
+    for (final location in locations) {
+      for (final option in states) {
+        if (location.contains(option.toLowerCase())) return option;
+      }
+    }
+    return states.first;
+  }
 
   void _goToStep(int nextStep) {
     setState(() {
@@ -81,7 +99,6 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
             ),
           ],
         ),
-        bottomNavigationBar: _bottomActions(),
       );
 
   Widget _start() => Column(
@@ -118,8 +135,16 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
               ),
             ],
           ),
-          SizedBox(height: 18.h),
+          SizedBox(height: 16.h),
           _disclaimer(),
+          SizedBox(height: 16.h),
+          AppButton(
+            title: 'Start questions',
+            onPressed: towType == null ? null : () => _goToStep(1),
+            height: 50.h,
+            cornerRadius: 999.r,
+            fontSize: 15.sp,
+          ),
         ],
       );
 
@@ -200,89 +225,6 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
           ),
         ),
       );
-
-  Widget _bottomActions() {
-    Widget content;
-    if (step == 0) {
-      content = AppButton(
-        title: 'Start questions',
-        onPressed: stateName == null || towType == null ? null : () => _goToStep(1),
-        height: 50.h,
-        cornerRadius: 999.r,
-        fontSize: 15.sp,
-      );
-    } else if (step <= questions.length) {
-      final index = step - 1;
-      content = Row(
-        children: [
-          Expanded(
-            child: OutlinedButton.icon(
-              onPressed: () => _goToStep(step - 1),
-              icon: Icon(Icons.arrow_back_rounded, size: 17.sp),
-              label: Text('Back', style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700)),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: const Color(0xFF102C3E),
-                side: const BorderSide(color: Color(0xFFBDEDEF)),
-                backgroundColor: AppColors.white,
-                padding: EdgeInsets.symmetric(vertical: 13.h),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999.r)),
-              ),
-            ),
-          ),
-          SizedBox(width: 10.w),
-          Expanded(
-            child: AppButton(
-              title: index == questions.length - 1 ? 'Review answers' : 'Continue',
-              onPressed: answers.containsKey(index) ? () => _goToStep(step + 1) : null,
-              height: 48.h,
-              cornerRadius: 999.r,
-              fontSize: 13.sp,
-            ),
-          ),
-        ],
-      );
-    } else {
-      content = Row(
-        children: [
-          Expanded(
-            child: OutlinedButton(
-              onPressed: () => _goToStep(1),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: const Color(0xFF087F87),
-                side: const BorderSide(color: Color(0xFFBDEDEF)),
-                backgroundColor: AppColors.white,
-                padding: EdgeInsets.symmetric(vertical: 13.h),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999.r)),
-              ),
-              child: Text('Edit answers', style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700)),
-            ),
-          ),
-          SizedBox(width: 10.w),
-          Expanded(
-            child: AppButton(
-              title: 'Done',
-              onPressed: () => Get.back(),
-              height: 48.h,
-              cornerRadius: 999.r,
-              fontSize: 14.sp,
-            ),
-          ),
-        ],
-      );
-    }
-
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.scaffoldBgColor,
-        border: const Border(top: BorderSide(color: Color(0xFFE5EEEE))),
-        boxShadow: const [
-          BoxShadow(color: Color(0x120E2735), blurRadius: 12, offset: Offset(0, -4)),
-        ],
-      ),
-      padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 10.h),
-      child: content,
-    );
-  }
 
   Widget _heroCard() => Container(
         padding: EdgeInsets.all(17.w),
@@ -496,7 +438,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                   color: const Color(0xFF102C3E),
                   fontSize: 18.sp,
                   height: 1.28,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
             ],
@@ -512,7 +454,36 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
               onTap: () => setState(() => answers[index] = option),
             ),
           ),
-        SizedBox(height: 16.h),
+        SizedBox(height: 18.h),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: () => _goToStep(step - 1),
+                icon: Icon(Icons.arrow_back_rounded, size: 17.sp),
+                label: Text('Back', style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700)),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: const Color(0xFF102C3E),
+                  side: const BorderSide(color: Color(0xFFBDEDEF)),
+                  backgroundColor: AppColors.white,
+                  padding: EdgeInsets.symmetric(vertical: 13.h),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999.r)),
+                ),
+              ),
+            ),
+            SizedBox(width: 10.w),
+            Expanded(
+              child: AppButton(
+                title: index == questions.length - 1 ? 'Review answers' : 'Continue',
+                onPressed: answers.containsKey(index) ? () => _goToStep(step + 1) : null,
+                height: 48.h,
+                cornerRadius: 999.r,
+                fontSize: 13.sp,
+              ),
+            ),
+          ],
+        ),
+        SizedBox(height: 14.h),
         _disclaimer(),
       ],
     );
@@ -681,7 +652,34 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
           _nextStep('Check official ${stateName ?? 'local'} rules and deadlines before filing.', 4),
           SizedBox(height: 8.h),
           _disclaimer(),
-
+          SizedBox(height: 18.h),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => _goToStep(1),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: const Color(0xFF087F87),
+                    side: const BorderSide(color: Color(0xFFBDEDEF)),
+                    backgroundColor: AppColors.white,
+                    padding: EdgeInsets.symmetric(vertical: 13.h),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999.r)),
+                  ),
+                  child: Text('Edit answers', style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700)),
+                ),
+              ),
+              SizedBox(width: 10.w),
+              Expanded(
+                child: AppButton(
+                  title: 'Done',
+                  onPressed: () => Get.back(),
+                  height: 48.h,
+                  cornerRadius: 999.r,
+                  fontSize: 14.sp,
+                ),
+              ),
+            ],
+          ),
         ],
       );
 
@@ -836,8 +834,8 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: const Color(0xFF102C3E),
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
                 SizedBox(height: 3.h),
@@ -863,8 +861,8 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
               title,
               style: TextStyle(
                 color: const Color(0xFF102C3E),
-                fontSize: 15.sp,
-                fontWeight: FontWeight.w700,
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w800,
               ),
             ),
           ),
