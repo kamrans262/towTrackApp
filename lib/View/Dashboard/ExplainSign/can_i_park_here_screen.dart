@@ -1,18 +1,16 @@
-import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/app_button.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/base_scaffold.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/common_app_bar.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/towtrack_auth_widgets.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
-import 'package:towtrackwhiz/Core/Constants/parking_hero_image.dart';
 import 'package:towtrackwhiz/Repository/dashboard_repo.dart';
 
 class CanIParkHereScreen extends StatefulWidget {
@@ -23,7 +21,6 @@ class CanIParkHereScreen extends StatefulWidget {
 
 class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
   final _picker = ImagePicker();
-  late final Uint8List _heroBytes = base64Decode(parkingHeroImageBase64);
   final _repo = DashboardRepo();
   final _city = TextEditingController();
   final _followUp = TextEditingController();
@@ -33,6 +30,9 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
   bool _loading = false;
   String? _error;
   Map<String, dynamic>? _result;
+  GoogleMapController? _mapController;
+  LatLng _mapCenter = const LatLng(52.850596, 7.075753);
+  String _mapCityLabel = 'Ter Apel';
 
   @override
   void initState() {
@@ -45,9 +45,33 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
       final position = await Geolocator.getCurrentPosition();
       final places = await placemarkFromCoordinates(position.latitude, position.longitude);
       final place = places.isNotEmpty ? (places.first.locality ?? places.first.subAdministrativeArea) : null;
-      if (mounted && _city.text.isEmpty && place != null && place.trim().isNotEmpty) {
-        setState(() => _city.text = place.trim());
-      }
+      if (!mounted) return;
+      setState(() {
+        _mapCenter = LatLng(position.latitude, position.longitude);
+        if (place != null && place.trim().isNotEmpty) {
+          _mapCityLabel = place.trim();
+          if (_city.text.isEmpty) _city.text = place.trim();
+        }
+      });
+      await _mapController?.animateCamera(CameraUpdate.newLatLng(_mapCenter));
+    } catch (_) {}
+  }
+
+  Future<void> _updateCityFromMap() async {
+    try {
+      final places = await placemarkFromCoordinates(
+        _mapCenter.latitude,
+        _mapCenter.longitude,
+      );
+      if (!mounted || places.isEmpty) return;
+      final place = places.first.locality ??
+          places.first.subAdministrativeArea ??
+          places.first.administrativeArea;
+      if (place == null || place.trim().isEmpty) return;
+      setState(() {
+        _mapCityLabel = place.trim();
+        _city.text = place.trim();
+      });
     } catch (_) {}
   }
 
@@ -124,37 +148,65 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
       body: ListView(
         padding: EdgeInsets.only(bottom: 24.h),
         children: [
-          Align(
-            alignment: Alignment.topCenter,
-            heightFactor: 0.95,
-            child: AspectRatio(
-              aspectRatio: 2,
-            child: ClipPath(
-              clipper: _ParkingHeroClipper(),
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  Image.memory(_heroBytes, fit: BoxFit.cover),
-                  Positioned(
-                    left: 28.w,
-                    top: 0,
-                    bottom: 16.h,
-                    right: MediaQuery.of(context).size.width * 0.42,
-                    child: Center(
-                      child: Text(
-                        'Photograph every sign that applies to this spot. We’ll explain the rules for right now.',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 18.sp,
-                          height: 1.2,
-                          fontWeight: FontWeight.w700,
-                        ),
+          SizedBox(
+            height: 255.h,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                GoogleMap(
+                  initialCameraPosition: CameraPosition(
+                    target: _mapCenter,
+                    zoom: 14,
+                  ),
+                  onMapCreated: (controller) {
+                    _mapController = controller;
+                    controller.animateCamera(CameraUpdate.newLatLng(_mapCenter));
+                  },
+                  onCameraMove: (position) => _mapCenter = position.target,
+                  onCameraIdle: _updateCityFromMap,
+                  zoomControlsEnabled: false,
+                  myLocationButtonEnabled: false,
+                  compassEnabled: false,
+                  mapToolbarEnabled: false,
+                  buildingsEnabled: true,
+                  rotateGesturesEnabled: false,
+                  tiltGesturesEnabled: false,
+                ),
+                IgnorePointer(
+                  child: Padding(
+                    padding: EdgeInsets.only(bottom: 12.h),
+                    child: Icon(
+                      Icons.location_on_rounded,
+                      color: AppColors.primary,
+                      size: 46.sp,
+                      shadows: const [
+                        Shadow(color: Color(0x55000000), blurRadius: 5, offset: Offset(0, 2)),
+                      ],
+                    ),
+                  ),
+                ),
+                Positioned(
+                  top: 14.h,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(24.r),
+                      boxShadow: const [
+                        BoxShadow(color: Color(0x25000000), blurRadius: 10, offset: Offset(0, 3)),
+                      ],
+                    ),
+                    child: Text(
+                      _mapCityLabel,
+                      style: TextStyle(
+                        color: const Color(0xFF102C3E),
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
                   ),
-                ],
-              ),
-            ),
+                ),
+              ],
             ),
           ),
           Padding(
@@ -166,41 +218,42 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
           SizedBox(height: 5.h),
           Text('Add up to 3 photos, including arrows and nearby signs.', style: TextStyle(fontSize: 12.sp, color: AppColors.hintColor)),
           SizedBox(height: 12.h),
-          Wrap(spacing: 9.w, runSpacing: 9.h, children: [
-            for (var i = 0; i < _photos.length; i++)
-              Stack(children: [
-                ClipRRect(borderRadius: BorderRadius.circular(13.r), child: Image.file(File(_photos[i].path), width: 82.w, height: 82.w, fit: BoxFit.cover)),
-                Positioned(right: 3, top: 3, child: IconButton(
-                  visualDensity: VisualDensity.compact,
-                  onPressed: () => setState(() => _photos.removeAt(i)),
-                  icon: const Icon(Icons.cancel, color: Colors.white),
-                )),
-              ]),
-          ]),
-          SizedBox(height: _photos.isEmpty ? 0 : 10.h),
-          Row(
-            children: [
-              Expanded(
-                child: _photoActionCard(
-                  icon: Icons.photo_camera_outlined,
+          Container(
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(18.r),
+              border: Border.all(color: const Color(0xFFD8E3E2)),
+            ),
+            child: Column(
+              children: [
+                _photoActionRow(
+                  icon: Icons.photo_camera_rounded,
                   title: 'Take a photo',
-                  onTap: _photos.length >= 3
-                      ? null
-                      : () => _addPhoto(ImageSource.camera),
+                  onTap: _photos.length >= 3 ? null : () => _addPhoto(ImageSource.camera),
+                  showDivider: true,
                 ),
-              ),
-              SizedBox(width: 12.w),
-              Expanded(
-                child: _photoActionCard(
-                  icon: Icons.photo_outlined,
+                _photoActionRow(
+                  icon: Icons.photo_library_rounded,
                   title: 'Choose from library',
-                  onTap: _photos.length >= 3
-                      ? null
-                      : () => _addPhoto(ImageSource.gallery),
+                  onTap: _photos.length >= 3 ? null : () => _addPhoto(ImageSource.gallery),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
+          if (_photos.isNotEmpty) ...[
+            SizedBox(height: 10.h),
+            Wrap(spacing: 8.w, runSpacing: 8.h, children: [
+              for (var i = 0; i < _photos.length; i++)
+                Stack(children: [
+                  ClipRRect(borderRadius: BorderRadius.circular(12.r), child: Image.file(File(_photos[i].path), width: 68.w, height: 68.w, fit: BoxFit.cover)),
+                  Positioned(right: 0, top: 0, child: IconButton(
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () => setState(() => _photos.removeAt(i)),
+                    icon: const Icon(Icons.cancel, color: Colors.white),
+                  )),
+                ]),
+            ]),
+          ],
           SizedBox(height: 14.h),
           TowTrackAuthField(
             heading: 'City',
@@ -214,7 +267,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
           SizedBox(height: 8.h),
           Container(
             height: 42.h,
-            padding: EdgeInsets.all(4.w),
+            padding: EdgeInsets.all(3.w),
             decoration: BoxDecoration(
               color: AppColors.white,
               borderRadius: BorderRadius.circular(24.r),
@@ -242,7 +295,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color: _stayMinutes == option.key
-                              ? const Color(0xFF102C3E)
+                              ? AppColors.primary
                               : Colors.transparent,
                           borderRadius: BorderRadius.circular(20.r),
                         ),
@@ -355,58 +408,52 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
     );
   }
 
-  Widget _photoActionCard({
+  Widget _photoActionRow({
     required IconData icon,
     required String title,
     required VoidCallback? onTap,
+    bool showDivider = false,
   }) {
-    return Material(
-      color: AppColors.white,
-      borderRadius: BorderRadius.circular(18.r),
-      elevation: 5,
-      shadowColor: const Color(0x18000000),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(18.r),
-        child: SizedBox(
-          height: 102.h,
-          child: Stack(
-            children: [
-              Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, color: AppColors.primary, size: 38.sp),
-              SizedBox(height: 8.h),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 8.w),
-                child: Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColors.black,
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              ],
-              ),
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                child: Container(
-                  height: 3.h,
+    return Column(
+      children: [
+        InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16.r),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+            child: Row(
+              children: [
+                Container(
+                  width: 42.w,
+                  height: 42.w,
                   decoration: BoxDecoration(
-                    color: AppColors.primary,
-                    borderRadius: BorderRadius.vertical(top: Radius.circular(18.r)),
+                    color: AppColors.lightPrimary,
+                    borderRadius: BorderRadius.circular(13.r),
+                  ),
+                  child: Icon(icon, color: AppColors.primary, size: 24.sp),
+                ),
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: TextStyle(
+                      color: const Color(0xFF102C3E),
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
-              ),
-            ],
+                Icon(Icons.chevron_right_rounded, color: AppColors.primary, size: 25.sp),
+              ],
+            ),
           ),
         ),
-      ),
+        if (showDivider)
+          Padding(
+            padding: EdgeInsets.only(left: 66.w, right: 12.w),
+            child: Divider(height: 1, color: const Color(0xFFE3E8EA)),
+          ),
+      ],
     );
   }
 
