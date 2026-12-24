@@ -77,7 +77,9 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
     if (mounted) setState(() => _isCitySearchLoading = true);
     try {
       final matches = await locationFromAddress(query);
-      if (matches.isEmpty || !mounted || requestRevision != _citySearchRevision) {
+      if (!mounted || requestRevision != _citySearchRevision) return;
+      if (matches.isEmpty) {
+        setState(() => _error = 'Could not find that city. Try another name.');
         return;
       }
       final location = LatLng(matches.first.latitude, matches.first.longitude);
