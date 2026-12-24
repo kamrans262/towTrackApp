@@ -448,16 +448,15 @@ class ExplainSignScreen extends StatelessWidget {
       final isLoading = controller.isLoading.value;
 
       return Container(
-        padding: EdgeInsets.all(9.w),
+        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
         decoration: BoxDecoration(
           color: AppColors.white,
-          borderRadius: BorderRadius.circular(18.r),
-          border: Border.all(color: const Color(0xFFE2EAE9)),
+          borderRadius: BorderRadius.circular(999.r),
           boxShadow: const [
             BoxShadow(
-              color: Color(0x100C5157),
-              blurRadius: 12,
-              offset: Offset(0, 3),
+              color: Color(0x1A102C3E),
+              blurRadius: 14,
+              offset: Offset(0, 4),
             ),
           ],
         ),
@@ -476,6 +475,9 @@ class ExplainSignScreen extends StatelessWidget {
                   shape: const CircleBorder(),
                   child: IconButton(
                     tooltip: 'Add a sign photo',
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    constraints: BoxConstraints.tightFor(width: 44.w, height: 44.w),
                     onPressed: isLoading
                         ? null
                         : () => controller.showAvatarPicker(context),
@@ -523,6 +525,9 @@ class ExplainSignScreen extends StatelessWidget {
                   shape: const CircleBorder(),
                   child: IconButton(
                     tooltip: 'Explain sign',
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    constraints: BoxConstraints.tightFor(width: 44.w, height: 44.w),
                     onPressed:
                         isLoading ? null : controller.goToExplanationScreen,
                     icon: isLoading
