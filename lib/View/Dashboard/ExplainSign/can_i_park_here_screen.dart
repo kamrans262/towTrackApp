@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -12,6 +11,7 @@ import 'package:towtrackwhiz/Core/Common/Widgets/app_button.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/base_scaffold.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/common_app_bar.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
+import 'package:towtrackwhiz/Core/Constants/parking_hero_image.dart';
 import 'package:towtrackwhiz/Repository/dashboard_repo.dart';
 
 class CanIParkHereScreen extends StatefulWidget {
@@ -22,9 +22,7 @@ class CanIParkHereScreen extends StatefulWidget {
 
 class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
   final _picker = ImagePicker();
-  late final Future<Uint8List> _heroBytes = rootBundle
-      .loadString('assets/can_i_park_hero.webp.b64')
-      .then(base64Decode);
+  late final Uint8List _heroBytes = base64Decode(parkingHeroImageBase64);
   final _repo = DashboardRepo();
   final _city = TextEditingController();
   final _followUp = TextEditingController();
@@ -125,40 +123,34 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
       body: ListView(
         padding: EdgeInsets.only(bottom: 24.h),
         children: [
-          FutureBuilder<Uint8List>(
-            future: _heroBytes,
-            builder: (context, snapshot) {
-              if (!snapshot.hasData) return SizedBox(height: 190.h);
-              return AspectRatio(
-                aspectRatio: 2,
-                child: ClipPath(
-                  clipper: _ParkingHeroClipper(),
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      Image.memory(snapshot.data!, fit: BoxFit.cover),
-                      Positioned(
-                        left: 28.w,
-                        top: 0,
-                        bottom: 16.h,
-                        right: MediaQuery.of(context).size.width * 0.42,
-                        child: Center(
-                          child: Text(
-                            'Photograph every sign that applies to this spot. We’ll explain the rules for right now.',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 18.sp,
-                              height: 1.2,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
+          AspectRatio(
+            aspectRatio: 2,
+            child: ClipPath(
+              clipper: _ParkingHeroClipper(),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.memory(_heroBytes, fit: BoxFit.cover),
+                  Positioned(
+                    left: 28.w,
+                    top: 0,
+                    bottom: 16.h,
+                    right: MediaQuery.of(context).size.width * 0.42,
+                    child: Center(
+                      child: Text(
+                        'Photograph every sign that applies to this spot. We’ll explain the rules for right now.',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 18.sp,
+                          height: 1.2,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
-                    ],
+                    ),
                   ),
-                ),
-              );
-            },
+                ],
+              ),
+            ),
           ),
           SizedBox(height: 22.h),
           Padding(
