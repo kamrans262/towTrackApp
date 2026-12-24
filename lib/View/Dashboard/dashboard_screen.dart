@@ -29,27 +29,49 @@ class DashboardScreen extends GetView<DashboardController> {
           exit(0);
         }
       },
-      child: Obx(
-        () => BaseScaffold(
+      child: Obx(() {
+        final selectedIndex = controller.currentIndex.value;
+        final overlaysScrollableContent =
+            selectedIndex == 1 || selectedIndex == 3 || selectedIndex == 4;
+        final pagePadding =
+            selectedIndex == 0 || selectedIndex == 4
+                ? EdgeInsets.zero
+                : EdgeInsets.all(16.w);
+
+        return BaseScaffold(
           appBar:
-              controller.currentIndex.value == 4
+              selectedIndex == 4
                   ? null
-                  : _buildDashboardHeader(controller.currentIndex.value),
-          body:
-              controller.isDashboardLoading.value
-                  ? Center(child: CircularProgressIndicator())
-                  : controller.pages[controller.currentIndex.value],
-          bodyPadding:
-              controller.currentIndex.value == 0 ||
-                      controller.currentIndex.value == 4
-                  ? EdgeInsets.zero
-                  : EdgeInsets.all(16.w),
-          bottomNavigationBar:
-              controller.isDashboardLoading.value
-                  ? null
-                  : _buildBottomNavigationBar(controller),
-        ),
-      ),
+                  : _buildDashboardHeader(selectedIndex),
+          body: controller.isDashboardLoading.value
+              ? Center(child: CircularProgressIndicator())
+              : overlaysScrollableContent
+                  ? Stack(
+                      fit: StackFit.expand,
+                      clipBehavior: Clip.none,
+                      children: [
+                        Positioned.fill(
+                          child: Padding(
+                            padding: pagePadding,
+                            child: controller.pages[selectedIndex],
+                          ),
+                        ),
+                        Positioned(
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          child: _buildBottomNavigationBar(controller),
+                        ),
+                      ],
+                    )
+                  : controller.pages[selectedIndex],
+          bodyPadding: overlaysScrollableContent ? EdgeInsets.zero : pagePadding,
+          bottomNavigationBar: controller.isDashboardLoading.value ||
+                  overlaysScrollableContent
+              ? null
+              : _buildBottomNavigationBar(controller),
+        );
+      }),
     );
   }
 
@@ -177,7 +199,30 @@ class DashboardScreen extends GetView<DashboardController> {
   Widget _buildBottomNavigationBar(DashboardController controller) {
     final selectedIndex = controller.currentIndex.value;
 
-    return Container(
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Positioned(
+          left: 0,
+          right: 0,
+          top: -26.h,
+          height: 26.h,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    AppColors.scaffoldBgColor.withValues(alpha: 0),
+                    AppColors.scaffoldBgColor,
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        Container(
       decoration: BoxDecoration(
         color: AppColors.scaffoldBgColor,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
@@ -262,6 +307,8 @@ class DashboardScreen extends GetView<DashboardController> {
         ),
         ),
       ),
+        ),
+      ],
     );
   }
 
