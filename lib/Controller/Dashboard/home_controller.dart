@@ -768,10 +768,10 @@ class HomeController extends GetxController {
     final mapController = heatMapController;
     if (mapController == null) return;
 
-    heatMapZoom.value = (heatMapZoom - 1).clamp(2.0, 21.0).toDouble();
+    heatMapZoom = (heatMapZoom - 1).clamp(2.0, 21.0).toDouble();
     try {
       await mapController.animateCamera(
-        CameraUpdate.zoomTo(heatMapZoom.value),
+        CameraUpdate.zoomTo(heatMapZoom),
       );
     } catch (e) {
       Log.d("zoomOutHeatmap", e.toString());
