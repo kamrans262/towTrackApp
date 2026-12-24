@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:towtrackwhiz/Controller/Auth/auth_controller.dart';
@@ -69,10 +70,13 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
   @override
   Widget build(BuildContext context) => BaseScaffold(
         appBar: profileSectionAppBar('Dispute a Tow'),
-        body: ListView(
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          padding: EdgeInsets.only(top: 12.h, bottom: 16.h),
+        body: Column(
           children: [
+            Expanded(
+              child: ListView(
+                keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                padding: EdgeInsets.only(top: 12.h, bottom: 10.h),
+                children: [
             if (step > 0 && step <= questions.length) _progressHeader(),
             if (step > questions.length) _summaryHeader(),
             AnimatedSwitcher(
@@ -100,7 +104,27 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
             ),
           ],
         ),
-      );
+      ),
+      if (step == 0)
+        Padding(
+          padding: EdgeInsets.only(top: 10.h, bottom: 2.h),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _disclaimer(),
+              SizedBox(height: 12.h),
+              AppButton(
+                title: 'Start questions',
+                onPressed: towType == null ? null : () => _goToStep(1),
+                height: 50.h,
+                cornerRadius: 999.r,
+                fontSize: AppTypography.buttonSize.sp,
+              ),
+            ],
+          ),
+        ),
+    ],
+  );
 
   Widget _start() => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -135,16 +159,6 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                 ),
               ),
             ],
-          ),
-          SizedBox(height: 16.h),
-          _disclaimer(),
-          SizedBox(height: 16.h),
-          AppButton(
-            title: 'Start questions',
-            onPressed: towType == null ? null : () => _goToStep(1),
-            height: 50.h,
-            cornerRadius: 999.r,
-            fontSize: AppTypography.buttonSize.sp,
           ),
         ],
       );
@@ -194,10 +208,10 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                     children: [
                       Text(
                         'TOW LOCATION',
-                        style: TextStyle(
+                        style: GoogleFonts.poppins(
                           color: const Color(0xFF087F87),
                           fontSize: AppTypography.eyebrowSize.sp,
-                          fontWeight: AppTypography.bold,
+                          fontWeight: FontWeight.w700,
                           letterSpacing: 0.6,
                         ),
                       ),
@@ -206,7 +220,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                         stateName ?? 'Choose state or district',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
+                        style: GoogleFonts.poppins(
                           color: stateName == null ? AppColors.hintColor : const Color(0xFF102C3E),
                           fontSize: AppTypography.bodySize.sp,
                           fontWeight: AppTypography.semibold,
@@ -280,7 +294,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                         ),
                         child: Text(
                           'TOW REVIEW GUIDE',
-                          style: TextStyle(
+                          style: GoogleFonts.poppins(
                             color: Colors.white,
                             fontSize: AppTypography.eyebrowSize.sp,
                             fontWeight: AppTypography.semibold,
@@ -291,17 +305,17 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                       SizedBox(height: 9.h),
                       Text(
                         'Get your tow details in order',
-                        style: TextStyle(
+                        style: GoogleFonts.poppins(
                           color: Colors.white,
                           fontSize: AppTypography.cardTitleSize.sp,
                           height: 1.2,
-                          fontWeight: AppTypography.bold,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       SizedBox(height: 5.h),
                       Text(
                         'Answer a few quick questions and get a useful checklist for what to do next.',
-                        style: TextStyle(
+                        style: GoogleFonts.poppins(
                           color: Colors.white.withValues(alpha: 0.94),
                           fontSize: AppTypography.captionSize.sp,
                           height: 1.35,
@@ -314,14 +328,14 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                           SizedBox(width: 5.w),
                           Text(
                             '6 quick checks',
-                            style: TextStyle(color: Colors.white, fontSize: AppTypography.eyebrowSize.sp, fontWeight: AppTypography.semibold),
+                            style: GoogleFonts.poppins(color: Colors.white, fontSize: AppTypography.eyebrowSize.sp, fontWeight: AppTypography.semibold),
                           ),
                           SizedBox(width: 12.w),
                           Icon(Icons.schedule_rounded, color: const Color(0xFFB9F36B), size: 14.sp),
                           SizedBox(width: 4.w),
                           Text(
                             'about 2 min',
-                            style: TextStyle(color: Colors.white, fontSize: AppTypography.eyebrowSize.sp, fontWeight: AppTypography.semibold),
+                            style: GoogleFonts.poppins(color: Colors.white, fontSize: AppTypography.eyebrowSize.sp, fontWeight: AppTypography.semibold),
                           ),
                         ],
                       ),
@@ -349,10 +363,10 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                   ),
                   child: Text(
                     'STEP ${step.toString().padLeft(2, '0')}',
-                    style: TextStyle(
+                    style: GoogleFonts.poppins(
                       color: Colors.white,
                       fontSize: AppTypography.eyebrowSize.sp,
-                      fontWeight: AppTypography.bold,
+                      fontWeight: FontWeight.w700,
                       letterSpacing: 0.7,
                     ),
                   ),
@@ -360,7 +374,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                 const Spacer(),
                 Text(
                   '$step OF ${questions.length}',
-                  style: TextStyle(
+                  style: GoogleFonts.poppins(
                     color: AppColors.hintColor,
                     fontSize: AppTypography.captionSize.sp,
                     fontWeight: AppTypography.semibold,
@@ -423,10 +437,10 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                   SizedBox(width: 7.w),
                   Text(
                     'TOW DETAILS',
-                    style: TextStyle(
+                    style: GoogleFonts.poppins(
                       color: AppColors.hintColor,
                       fontSize: AppTypography.eyebrowSize.sp,
-                      fontWeight: AppTypography.bold,
+                      fontWeight: FontWeight.w700,
                       letterSpacing: 0.8,
                     ),
                   ),
@@ -435,11 +449,11 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
               SizedBox(height: 14.h),
               Text(
                 questions[index],
-                style: TextStyle(
+                style: GoogleFonts.poppins(
                   color: const Color(0xFF102C3E),
                   fontSize: AppTypography.sectionTitleSize.sp,
                   height: 1.28,
-                  fontWeight: AppTypography.bold,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -462,7 +476,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
               child: OutlinedButton.icon(
                 onPressed: () => _goToStep(step - 1),
                 icon: Icon(Icons.arrow_back_rounded, size: 17.sp),
-                label: Text('Back', style: TextStyle(fontSize: AppTypography.bodySize.sp, fontWeight: AppTypography.semibold)),
+                label: Text('Back', style: GoogleFonts.poppins(fontSize: AppTypography.bodySize.sp, fontWeight: AppTypography.semibold)),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: const Color(0xFF102C3E),
                   side: const BorderSide(color: Color(0xFFBDEDEF)),
@@ -541,10 +555,10 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                 Expanded(
                   child: Text(
                     value,
-                    style: TextStyle(
+                    style: GoogleFonts.poppins(
                       color: const Color(0xFF102C3E),
                       fontSize: AppTypography.bodySize.sp,
-                      fontWeight: AppTypography.bold,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
@@ -594,16 +608,16 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                 children: [
                   Text(
                     'Review your answers',
-                    style: TextStyle(
+                    style: GoogleFonts.poppins(
                       color: const Color(0xFF102C3E),
                       fontSize: AppTypography.sectionTitleSize.sp,
-                      fontWeight: AppTypography.bold,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   SizedBox(height: 3.h),
                   Text(
                     'Use this checklist to prepare your next conversation.',
-                    style: TextStyle(color: AppColors.hintColor, fontSize: AppTypography.captionSize.sp),
+                    style: GoogleFonts.poppins(color: AppColors.hintColor, fontSize: AppTypography.captionSize.sp),
                   ),
                 ],
               ),
@@ -629,7 +643,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                 Expanded(
                   child: Text(
                     'Your answers organize the details you shared. They do not determine whether the tow can be disputed.',
-                    style: TextStyle(
+                    style: GoogleFonts.poppins(
                       color: const Color(0xFF173443),
                       fontSize: AppTypography.supportingSize.sp,
                       height: 1.4,
@@ -666,7 +680,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                     padding: EdgeInsets.symmetric(vertical: 13.h),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999.r)),
                   ),
-                  child: Text('Edit answers', style: TextStyle(fontSize: AppTypography.supportingSize.sp, fontWeight: AppTypography.semibold)),
+                  child: Text('Edit answers', style: GoogleFonts.poppins(fontSize: AppTypography.supportingSize.sp, fontWeight: AppTypography.semibold)),
                 ),
               ),
               SizedBox(width: 10.w),
@@ -707,7 +721,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
               children: [
                 Text(
                   question,
-                  style: TextStyle(
+                  style: GoogleFonts.poppins(
                     color: const Color(0xFF102C3E),
                     fontSize: AppTypography.captionSize.sp,
                     height: 1.3,
@@ -720,7 +734,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                   decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(20.r)),
                   child: Text(
                     answer,
-                    style: TextStyle(color: accent, fontSize: AppTypography.captionSize.sp, fontWeight: AppTypography.semibold),
+                    style: GoogleFonts.poppins(color: accent, fontSize: AppTypography.captionSize.sp, fontWeight: AppTypography.semibold),
                   ),
                 ),
               ],
@@ -765,14 +779,14 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
             decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(9.r)),
             child: Text(
               '$number',
-              style: TextStyle(color: accent, fontSize: AppTypography.captionSize.sp, fontWeight: AppTypography.semibold),
+              style: GoogleFonts.poppins(color: accent, fontSize: AppTypography.captionSize.sp, fontWeight: AppTypography.semibold),
             ),
           ),
           SizedBox(width: 10.w),
           Expanded(
             child: Text(
               text,
-              style: TextStyle(
+              style: GoogleFonts.poppins(
                 color: const Color(0xFF102C3E),
                 fontSize: AppTypography.supportingSize.sp,
                 height: 1.35,
@@ -833,17 +847,17 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                   title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
+                  style: GoogleFonts.poppins(
                     color: const Color(0xFF102C3E),
                     fontSize: AppTypography.bodySize.sp,
-                    fontWeight: AppTypography.bold,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 SizedBox(height: 3.h),
                 Text(
                   subtitle,
                   maxLines: 2,
-                  style: TextStyle(color: AppColors.hintColor, fontSize: AppTypography.eyebrowSize.sp, height: 1.25),
+                  style: GoogleFonts.poppins(color: AppColors.hintColor, fontSize: AppTypography.eyebrowSize.sp, height: 1.25),
                 ),
               ],
             ),
@@ -860,10 +874,10 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
           Expanded(
             child: Text(
               title,
-              style: TextStyle(
+              style: GoogleFonts.poppins(
                 color: const Color(0xFF102C3E),
                 fontSize: AppTypography.cardTitleSize.sp,
-                fontWeight: AppTypography.bold,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -884,7 +898,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
             Expanded(
               child: Text(
                 'General information only, not legal advice. Rules vary by location. Check official sources or speak with a legal professional.',
-                style: TextStyle(color: const Color(0xFF806B42), fontSize: AppTypography.eyebrowSize.sp, height: 1.35),
+                style: GoogleFonts.poppins(color: const Color(0xFF806B42), fontSize: AppTypography.eyebrowSize.sp, height: 1.35),
               ),
             ),
           ],
@@ -948,16 +962,16 @@ class _StatePickerSheet extends StatelessWidget {
                           children: [
                             Text(
                               'Choose tow location',
-                              style: TextStyle(
+                              style: GoogleFonts.poppins(
                                 color: const Color(0xFF102C3E),
                                 fontSize: AppTypography.cardTitleSize.sp,
-                                fontWeight: AppTypography.bold,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                             SizedBox(height: 3.h),
                             Text(
                               'Select the state or district where it happened.',
-                              style: TextStyle(color: AppColors.hintColor, fontSize: AppTypography.captionSize.sp),
+                              style: GoogleFonts.poppins(color: AppColors.hintColor, fontSize: AppTypography.captionSize.sp),
                             ),
                           ],
                         ),
@@ -1019,10 +1033,10 @@ class _StatePickerSheet extends StatelessWidget {
                                   Expanded(
                                     child: Text(
                                       state,
-                                      style: TextStyle(
+                                      style: GoogleFonts.poppins(
                                         color: const Color(0xFF102C3E),
                                         fontSize: AppTypography.bodySize.sp,
-                                        fontWeight: AppTypography.bold,
+                                        fontWeight: FontWeight.w700,
                                       ),
                                     ),
                                   ),
