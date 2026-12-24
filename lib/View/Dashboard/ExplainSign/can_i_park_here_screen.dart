@@ -9,7 +9,6 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/app_button.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/base_scaffold.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/common_app_bar.dart';
-import 'package:towtrackwhiz/Core/Common/Widgets/towtrack_auth_widgets.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 import 'package:towtrackwhiz/Repository/dashboard_repo.dart';
 
@@ -26,7 +25,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
   final _followUp = TextEditingController();
   int? _feedback;
   final List<XFile> _photos = [];
-  int? _stayMinutes;
+  int? _stayMinutes = 120;
   bool _loading = false;
   String? _error;
   Map<String, dynamic>? _result;
@@ -149,7 +148,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
         padding: EdgeInsets.only(bottom: 24.h),
         children: [
           SizedBox(
-            height: 255.h,
+            height: 180.h,
             child: Stack(
               alignment: Alignment.center,
               children: [
@@ -209,12 +208,46 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
               ],
             ),
           ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 0),
+          Container(
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(32.r)),
+            ),
+            padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Parking signs', style: TextStyle(fontSize: 17.sp, fontWeight: FontWeight.w800, color: AppColors.black)),
+                Center(
+                  child: Container(
+                    width: 42.w,
+                    height: 5.h,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFBEC5C9),
+                      borderRadius: BorderRadius.circular(8.r),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 18.h),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Photograph every sign that applies to this spot.',
+                        style: TextStyle(
+                          color: const Color(0xFF102C3E),
+                          fontSize: 22.sp,
+                          height: 1.12,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 8.w),
+                    Icon(Icons.auto_awesome_rounded, color: AppColors.primary, size: 27.sp),
+                  ],
+                ),
+                SizedBox(height: 18.h),
+                Text('Parking signs', style: TextStyle(fontSize: 19.sp, fontWeight: FontWeight.w800, color: const Color(0xFF102C3E))),
           SizedBox(height: 5.h),
           Text('Add up to 3 photos, including arrows and nearby signs.', style: TextStyle(fontSize: 12.sp, color: AppColors.hintColor)),
           SizedBox(height: 12.h),
@@ -255,18 +288,37 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             ]),
           ],
           SizedBox(height: 14.h),
-          TowTrackAuthField(
-            heading: 'City',
-            hintText: 'Enter city',
+          TextField(
             controller: _city,
             keyboardType: TextInputType.streetAddress,
             textInputAction: TextInputAction.next,
+            style: TextStyle(
+              color: const Color(0xFF102C3E),
+              fontSize: 15.sp,
+              fontWeight: FontWeight.w700,
+            ),
+            decoration: InputDecoration(
+              hintText: 'Enter city',
+              prefixIcon: Icon(Icons.location_on_rounded, color: AppColors.primary, size: 23.sp),
+              suffixIcon: Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.primary, size: 25.sp),
+              filled: true,
+              fillColor: AppColors.white,
+              contentPadding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 13.h),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(18.r),
+                borderSide: const BorderSide(color: Color(0xFFD8E3E2)),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(18.r),
+                borderSide: BorderSide(color: AppColors.primary, width: 1.5),
+              ),
+            ),
           ),
           SizedBox(height: 14.h),
-          Text('How long do you plan to stay?', style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700, color: AppColors.black)),
+          Text('How long do you plan to stay?', style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w800, color: const Color(0xFF102C3E))),
           SizedBox(height: 8.h),
           Container(
-            height: 42.h,
+            height: 48.h,
             padding: EdgeInsets.all(3.w),
             decoration: BoxDecoration(
               color: AppColors.white,
@@ -305,8 +357,8 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                             color: _stayMinutes == option.key
                                 ? Colors.white
                                 : AppColors.black,
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w600,
+                            fontSize: 13.sp,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -325,7 +377,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
           AppButton(
             title: _loading ? 'Checking signs…' : 'Check parking rules',
             onPressed: _loading ? null : _check,
-            height: 44.h,
+            height: 48.h,
             cornerRadius: 999.r,
           ),
           if (_result != null) ...[
