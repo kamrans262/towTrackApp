@@ -1,6 +1,7 @@
 import 'package:towtrackwhiz/Core/Common/Widgets/progress_indicator.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 
