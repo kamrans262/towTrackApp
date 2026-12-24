@@ -231,7 +231,194 @@ class SignExplanationScreen extends StatelessWidget {
 
   Widget _formattedExplanation(String value) {
     final lines = value.split('\n');
-    final numberPattern = RegExp(r'^(\\d+)[.)]\\s+(.*)$');
+    final numberPattern = RegExp(r'^(\d+)[.)]\s+(.*));
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final rawLine in lines)
+          if (rawLine.trim().isEmpty)
+            SizedBox(height: 6.h)
+          else
+            _answerLine(rawLine.trim(), numberPattern),
+      ],
+    );
+  }
+
+  Widget _answerLine(String line, RegExp numberPattern) {
+    final isBullet =
+        line.startsWith('- ') || line.startsWith('* ') || line.startsWith('• ');
+    final numberMatch = numberPattern.firstMatch(line);
+
+    if (isBullet) {
+      return Padding(
+        padding: EdgeInsets.only(bottom: 6.h),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.only(top: 6.h, right: 8.w),
+              child: Container(
+                width: 6.w,
+                height: 6.w,
+                decoration: BoxDecoration(
+                  color: AppColors.primary,
+                  shape: BoxShape.circle,
+                ),
+              ),
+            ),
+            Expanded(child: _answerText(line.substring(2).trim())),
+          ],
+        ),
+      );
+    }
+
+    if (numberMatch != null) {
+      return Padding(
+        padding: EdgeInsets.only(bottom: 7.h),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 22.w,
+              height: 22.w,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: AppColors.lightPrimary,
+                borderRadius: BorderRadius.circular(7.r),
+              ),
+              child: Text(
+                numberMatch.group(1)!,
+                style: TextStyle(
+                  color: const Color(0xFF087F87),
+                  fontSize: 9.sp,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            SizedBox(width: 8.w),
+            Expanded(child: _answerText(numberMatch.group(2)!)),
+          ],
+        ),
+      );
+    }
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: 5.h),
+      child: _answerText(line),
+    );
+  }
+
+  Widget _answerText(String value) {
+    return Text(
+      value,
+      style: TextStyle(
+        color: const Color(0xFF243A45),
+        fontSize: 12.sp,
+        height: 1.5,
+      ),
+    );
+  }
+
+  Widget _disclaimerCard(String? disclaimer) {
+    final text = disclaimer?.trim().isNotEmpty == true
+        ? disclaimer!.trim()
+        : 'AI generated information can be incomplete. Check the full sign, nearby signs, and official local rules.';
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 11.h),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF5DF),
+        borderRadius: BorderRadius.circular(14.r),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.shield_outlined,
+            color: const Color(0xFFB87800),
+            size: 18.sp,
+          ),
+          SizedBox(width: 8.w),
+          Expanded(
+            child: Text(
+              text,
+              style: TextStyle(
+                color: const Color(0xFF725C2F),
+                fontSize: 10.sp,
+                height: 1.4,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _dateLabel(String value) {
+    final date = DateTime.tryParse(value);
+    if (date == null) return const SizedBox.shrink();
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(
+          Icons.schedule_rounded,
+          color: AppColors.hintColor,
+          size: 13.sp,
+        ),
+        SizedBox(width: 5.w),
+        Text(
+          DateFormat('MMM d, yyyy • h:mm a').format(date.toLocal()),
+          style: TextStyle(
+            color: AppColors.hintColor,
+            fontSize: 10.sp,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _emptyState({
+    required String title,
+    required String message,
+    required IconData icon,
+  }) {
+    return Container(
+      padding: EdgeInsets.all(18.w),
+      decoration: BoxDecoration(
+        color: AppColors.lightPrimary,
+        borderRadius: BorderRadius.circular(18.r),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, color: AppColors.primary, size: 30.sp),
+          SizedBox(height: 8.h),
+          Text(
+            title,
+            style: TextStyle(
+              color: const Color(0xFF102C3E),
+              fontSize: 15.sp,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          SizedBox(height: 4.h),
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: AppColors.hintColor,
+              fontSize: 11.sp,
+              height: 1.35,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
