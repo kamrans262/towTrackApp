@@ -54,25 +54,59 @@ class HeatmapWidget extends GetView<HomeController> {
         Positioned(
           top: 132.w,
           right: 10.w,
-          child: FloatingActionButton.small(
-            heroTag: 'favorites',
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14.r),
-            ),
-            backgroundColor: AppColors.white,
-            elevation: 4,
-            onPressed: () {
-              if (controller.isShowingFavorites.value) {
-                controller.getAllParkingSpots();
-              } else {
-                controller.getMyFavouritesSpots();
-              }
-            },
-            child: Icon(
-              Icons.star_rounded,
-              color: AppColors.primary,
-              size: 23.sp,
-            ),
+          child: Column(
+            children: [
+              FloatingActionButton.small(
+                heroTag: 'favorites',
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14.r),
+                ),
+                backgroundColor: AppColors.white,
+                elevation: 4,
+                onPressed: () {
+                  if (controller.isShowingFavorites.value) {
+                    controller.getAllParkingSpots();
+                  } else {
+                    controller.getMyFavouritesSpots();
+                  }
+                },
+                child: Icon(
+                  Icons.star_rounded,
+                  color: AppColors.primary,
+                  size: 23.sp,
+                ),
+              ),
+              SizedBox(height: 8.h),
+              FloatingActionButton.small(
+                heroTag: 'zoomInHeatmap',
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14.r),
+                ),
+                backgroundColor: AppColors.white,
+                elevation: 4,
+                onPressed: controller.zoomInHeatmap,
+                child: Icon(
+                  Icons.add_rounded,
+                  color: AppColors.primary,
+                  size: 24.sp,
+                ),
+              ),
+              SizedBox(height: 8.h),
+              FloatingActionButton.small(
+                heroTag: 'zoomOutHeatmap',
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14.r),
+                ),
+                backgroundColor: AppColors.white,
+                elevation: 4,
+                onPressed: controller.zoomOutHeatmap,
+                child: Icon(
+                  Icons.remove_rounded,
+                  color: AppColors.primary,
+                  size: 24.sp,
+                ),
+              ),
+            ],
           ),
         ),
       ],
