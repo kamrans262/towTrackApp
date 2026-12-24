@@ -203,10 +203,10 @@ class SignExplanationScreen extends StatelessWidget {
               SizedBox(width: 9.w),
               Expanded(
                 child: Text(
-                  'Sign explanation',
+                  'What the sign means',
                   style: TextStyle(
                     color: const Color(0xFF102C3E),
-                    fontSize: 14.sp,
+                    fontSize: 15.sp,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -314,7 +314,7 @@ class SignExplanationScreen extends StatelessWidget {
       value,
       style: TextStyle(
         color: const Color(0xFF243A45),
-        fontSize: 12.sp,
+        fontSize: 13.sp,
         height: 1.5,
       ),
     );
@@ -345,7 +345,7 @@ class SignExplanationScreen extends StatelessWidget {
               text,
               style: TextStyle(
                 color: const Color(0xFF725C2F),
-                fontSize: 10.sp,
+                fontSize: 11.sp,
                 height: 1.4,
               ),
             ),
