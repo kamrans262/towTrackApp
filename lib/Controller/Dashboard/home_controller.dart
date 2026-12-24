@@ -1,9 +1,7 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -242,7 +240,8 @@ class HomeController extends GetxController {
         ),
       );
     }
-    polygons.value = set;
+    polygons.clear();
+    polygons.addAll(set);
   }
 
   Set<Marker> getMarkers() {
@@ -751,7 +750,8 @@ class HomeController extends GetxController {
         ));
       }
 
-      observedPolygons.value = polygons;
+      observedPolygons.clear();
+      observedPolygons.addAll(polygons);
       if (polygons.isEmpty) {
         observedPatternsError.value = 'Towing patterns are not available for $city yet.';
       }
@@ -882,7 +882,6 @@ class HomeController extends GetxController {
     await 2.seconds.delay();
 
     _positionSub = posStream.listen((pos) {
-      if (pos == null) return;
       initialLat.value = pos.latitude;
       initialLong.value = pos.longitude;
       Log.i(
@@ -1326,7 +1325,7 @@ class HomeController extends GetxController {
                     child: SwitchListTile.adaptive(
                       contentPadding: EdgeInsets.symmetric(horizontal: 12.w),
                       value: isPublicSpot.value,
-                      activeColor: AppColors.primary,
+                      activeTrackColor: AppColors.primary,
                       title: Text(
                         "Private spot",
                         style: TextStyle(
