@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:geolocator/geolocator.dart';
@@ -272,7 +273,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                     Expanded(
                       child: Text(
                         'Photograph every sign that applies to this spot.',
-                        style: TextStyle(
+                        style: GoogleFonts.poppins(
                           color: const Color(0xFF102C3E),
                           fontSize: 21.sp,
                           height: 1.1,
@@ -285,7 +286,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                   ],
                 ),
                 SizedBox(height: 12.h),
-                Text('Parking signs', style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w700, color: const Color(0xFF102C3E))),
+                Text('Parking signs', style: GoogleFonts.poppins(fontSize: 16.sp, fontWeight: FontWeight.w700, color: const Color(0xFF102C3E))),
           SizedBox(height: 4.h),
           Text('Add up to 3 photos, including arrows and nearby signs.', style: TextStyle(fontSize: 12.sp, color: AppColors.hintColor)),
           SizedBox(height: 9.h),
@@ -361,7 +362,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             ),
           ),
           SizedBox(height: 10.h),
-          Text('How long do you plan to stay?', style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w700, color: const Color(0xFF102C3E))),
+          Text('How long do you plan to stay?', style: GoogleFonts.poppins(fontSize: 16.sp, fontWeight: FontWeight.w700, color: const Color(0xFF102C3E))),
           SizedBox(height: 6.h),
           Container(
             height: 42.h,
