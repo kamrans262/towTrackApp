@@ -2,8 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../core/Utils/app_colors.dart';
-
 class CommonCacheImage extends StatelessWidget {
   final String imgUrl;
   final Color? imgColor;
