@@ -13,6 +13,7 @@ class AppButton extends StatelessWidget {
   final Color? btnColor;
   final Color? textColor;
   final double? fontSize;
+  final bool fitText;
 
   AppButton({
     super.key,
@@ -25,6 +26,7 @@ class AppButton extends StatelessWidget {
     this.btnColor,
     this.textColor,
     this.fontSize,
+    this.fitText = true,
   });
 
   final ConnectionManagerController controller = Get.find();
@@ -66,7 +68,7 @@ class AppButton extends StatelessWidget {
                       ),
                     ),
                   ),
-                  child: FittedBox(child: Text(title)),
+                  child: fitText ? FittedBox(child: Text(title)) : Text(title),
                 )
                 : ElevatedButton(
                   onPressed: controller.isConnected.value ? onPressed : null,
@@ -96,7 +98,7 @@ class AppButton extends StatelessWidget {
                       ),
                     ),
                   ),
-                  child: FittedBox(child: Text(title)),
+                  child: fitText ? FittedBox(child: Text(title)) : Text(title),
                 ),
       );
     });
