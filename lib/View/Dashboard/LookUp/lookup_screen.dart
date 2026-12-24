@@ -161,7 +161,7 @@ class LookupScreen extends StatelessWidget {
                 style: TextStyle(
                   color: const Color(0xFF102C3E),
                   fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               items: controller.lookupList.map((city) {
@@ -172,7 +172,7 @@ class LookupScreen extends StatelessWidget {
                     style: TextStyle(
                       color: const Color(0xFF102C3E),
                       fontSize: 14.sp,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 );
