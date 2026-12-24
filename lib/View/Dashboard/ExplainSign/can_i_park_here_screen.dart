@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:geolocator/geolocator.dart';
@@ -211,7 +210,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                 SizedBox(height: 12.h),
                 Text(_result?['right_now']?.toString() ?? '', style: TextStyle(color: AppColors.black, fontSize: 15.sp, height: 1.45, fontWeight: FontWeight.w600)),
                 if (_result?['valid_until'] != null)
-                  Padding(padding: EdgeInsets.only(top: 7.h), child: Text('Status changes: ' + _result!['valid_until'].toString(), style: TextStyle(color: AppColors.hintColor, fontSize: 12.sp))),
+                  Padding(padding: EdgeInsets.only(top: 7.h), child: Text('Status changes: ${_result!['valid_until']}', style: TextStyle(color: AppColors.hintColor, fontSize: 12.sp))),
                 if (_result?['signs'] is List)
                   for (final sign in _result!['signs'] as List)
                     if (sign is Map)
