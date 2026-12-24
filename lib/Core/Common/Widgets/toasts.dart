@@ -73,15 +73,44 @@ class ToastAndDialog {
     Color? backgroundColor,
     double borderRadius = 10,
     Widget? titleWidget,
-    // SnackPosition position = SnackPosition.TOP,
+    // Kept for compatibility; app snackbars always use the shared bottom position.
     ToastGravity? gravity,
-    Color textColor = Colors.black,
+    Color textColor = Colors.white,
   }) {
-    Fluttertoast.showToast(
-      msg: message,
-      textColor: Colors.white,
-      gravity: gravity ?? ToastGravity.TOP,
+    final bottomNavigationOffset =
+        82.h + Get.mediaQuery.viewPadding.bottom;
+
+    Get.snackbar(
+      title ?? "",
+      message,
+      titleText:
+          titleWidget ??
+          (title == null || title.isEmpty
+              ? const SizedBox.shrink()
+              : Text(
+                  title,
+                  style: TextStyle(
+                    color: textColor,
+                    fontWeight: FontWeight.w700,
+                  ),
+                )),
+      messageText: Text(
+        message,
+        style: TextStyle(color: textColor, fontSize: 14.sp),
+      ),
+      snackPosition: SnackPosition.BOTTOM,
+      snackStyle: SnackStyle.FLOATING,
+      maxWidth: Get.width,
+      margin: EdgeInsets.only(bottom: bottomNavigationOffset),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 13.h),
+      borderRadius: borderRadius,
       backgroundColor: backgroundColor ?? AppColors.primary,
+      colorText: textColor,
+      duration: const Duration(seconds: 3),
+      animationDuration: const Duration(milliseconds: 250),
+      forwardAnimationCurve: Curves.easeOutCubic,
+      reverseAnimationCurve: Curves.easeInCubic,
+      isDismissible: true,
     );
   }
   // static void showCustomSnackBar(
