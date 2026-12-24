@@ -426,6 +426,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             height: 44.h,
             cornerRadius: 999.r,
             fontSize: 14.sp,
+            fitText: false,
           ),
           if (_result != null) ...[
             SizedBox(height: 18.h),
