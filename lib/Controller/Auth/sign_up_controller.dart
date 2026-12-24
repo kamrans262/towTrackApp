@@ -5,7 +5,6 @@ import 'package:get_storage/get_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/toasts.dart';
-import 'package:towtrackwhiz/View/Auth/otp_screen.dart';
 
 import '../../Core/Constants/app_strings.dart';
 import '../../Core/Routes/app_route.dart';
