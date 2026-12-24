@@ -1,4 +1,3 @@
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/progress_indicator.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:flutter/material.dart';
@@ -67,51 +66,52 @@ class ToastAndDialog {
     );
   }
 
+  static final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey =
+      GlobalKey<ScaffoldMessengerState>();
+
   static void showCustomSnackBar(
     String message, {
     String? title,
     Color? backgroundColor,
     double borderRadius = 10,
     Widget? titleWidget,
-    // Kept for compatibility; app snackbars always use the shared bottom position.
+    // Kept for compatibility; ScaffoldMessenger controls the app-wide position.
     ToastGravity? gravity,
     Color textColor = Colors.white,
   }) {
-    final bottomNavigationOffset =
-        82.h + Get.mediaQuery.viewPadding.bottom;
+    final messenger = scaffoldMessengerKey.currentState;
+    if (messenger == null) return;
 
-    Get.snackbar(
-      title ?? "",
-      message,
-      titleText:
-          titleWidget ??
-          (title == null || title.isEmpty
-              ? const SizedBox.shrink()
-              : Text(
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (titleWidget != null)
+                titleWidget
+              else if (title != null && title.isNotEmpty)
+                Text(
                   title,
                   style: TextStyle(
                     color: textColor,
                     fontWeight: FontWeight.w700,
                   ),
-                )),
-      messageText: Text(
-        message,
-        style: TextStyle(color: textColor, fontSize: 14.sp),
-      ),
-      snackPosition: SnackPosition.BOTTOM,
-      snackStyle: SnackStyle.FLOATING,
-      maxWidth: Get.width,
-      margin: EdgeInsets.only(bottom: bottomNavigationOffset),
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 13.h),
-      borderRadius: borderRadius,
-      backgroundColor: backgroundColor ?? AppColors.primary,
-      colorText: textColor,
-      duration: const Duration(seconds: 3),
-      animationDuration: const Duration(milliseconds: 250),
-      forwardAnimationCurve: Curves.easeOutCubic,
-      reverseAnimationCurve: Curves.easeInCubic,
-      isDismissible: true,
-    );
+                ),
+              Text(message, style: TextStyle(color: textColor, fontSize: 14)),
+            ],
+          ),
+          behavior: SnackBarBehavior.fixed,
+          backgroundColor: backgroundColor ?? AppColors.primary,
+          duration: const Duration(seconds: 3),
+          dismissDirection: DismissDirection.down,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(borderRadius),
+          ),
+        ),
+      );
   }
   // static void showCustomSnackBar(
   //     String message, {
