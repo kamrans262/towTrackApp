@@ -120,7 +120,7 @@ class HomeScreen extends GetView<HomeController> {
           ],
           Expanded(
             child: Text(
-              loading ? 'Loading towing patterns for '+controller.observedCity.value+'…' : message,
+              loading ? 'Loading towing patterns for ${controller.observedCity.value}…' : message,
               style: TextStyle(color: const Color(0xFF536873), fontSize: 11.sp, height: 1.3),
             ),
           ),
