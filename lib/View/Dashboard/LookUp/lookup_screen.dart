@@ -5,6 +5,7 @@ import 'package:towtrackwhiz/Core/Common/Widgets/app_button.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 import 'package:towtrackwhiz/Model/lookup_res_model.dart';
+import 'package:towtrackwhiz/View/Dashboard/LookUp/dispute_tow_screen.dart';
 
 import '../../../Controller/Dashboard/lookup_controller.dart';
 import '../../../Core/Common/Widgets/app_web_view.dart';
@@ -39,6 +40,37 @@ class LookupScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   _buildDatabaseCard(context, controller, selectedCity),
+                  SizedBox(height: 14.h),
+                  InkWell(
+                    borderRadius: BorderRadius.circular(18.r),
+                    onTap: () => Get.to(() => const DisputeTowScreen()),
+                    child: Container(
+                      padding: EdgeInsets.all(15.w),
+                      decoration: BoxDecoration(
+                        color: AppColors.white,
+                        borderRadius: BorderRadius.circular(18.r),
+                        border: Border.all(color: const Color(0xFFD8E3E2)),
+                        boxShadow: const [
+                          BoxShadow(color: Color(0x100C5157), blurRadius: 12, offset: Offset(0, 4)),
+                        ],
+                      ),
+                      child: Row(children: [
+                        _iconBadge(Icons.fact_check_outlined),
+                        SizedBox(width: 12.w),
+                        Expanded(child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Dispute a Tow', style: TextStyle(
+                              color: const Color(0xFF102C3E), fontSize: 16.sp, fontWeight: FontWeight.w800)),
+                            SizedBox(height: 3.h),
+                            Text('Answer a few questions and organize your next steps.',
+                              style: TextStyle(color: const Color(0xFF536873), fontSize: 12.sp, height: 1.3)),
+                          ],
+                        )),
+                        Icon(Icons.arrow_forward_ios_rounded, color: AppColors.primary, size: 17.sp),
+                      ]),
+                    ),
+                  ),
                   if (hasCity) ...[
                     SizedBox(height: 14.h),
                     _buildReadyCard(),
