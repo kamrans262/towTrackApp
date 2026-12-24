@@ -134,6 +134,7 @@ class ExplainSignController extends GetxController {
       explanation: explainSignModel.value.data?.explanation,
       imagePath: explainSignModel.value.data?.imagePath,
       disclaimer: explainSignModel.value.data?.disclaimer,
+      createdAt: explainSignModel.value.data?.createdAt,
     );
 
     if (explainSignModel.value.data != null) {
