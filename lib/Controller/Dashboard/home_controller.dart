@@ -533,7 +533,8 @@ class HomeController extends GetxController {
   RxBool isLocPermissionGranted = true.obs;
 
   GoogleMapController? heatMapController;
-  final RxDouble heatMapZoom = 13.0.obs;
+  double heatMapZoom = 13.0;
+  double observedMapCameraZoom = 12.0;
 
   final polygons = <Polygon>{}.obs;
   final zones = <HeatZone>[].obs;
@@ -753,10 +754,10 @@ class HomeController extends GetxController {
     final mapController = heatMapController;
     if (mapController == null) return;
 
-    heatMapZoom.value = (heatMapZoom.value + 1).clamp(2.0, 21.0).toDouble();
+    heatMapZoom = (heatMapZoom + 1).clamp(2.0, 21.0).toDouble();
     try {
       await mapController.animateCamera(
-        CameraUpdate.zoomTo(heatMapZoom.value),
+        CameraUpdate.zoomTo(heatMapZoom),
       );
     } catch (e) {
       Log.d("zoomInHeatmap", e.toString());
@@ -767,7 +768,7 @@ class HomeController extends GetxController {
     final mapController = heatMapController;
     if (mapController == null) return;
 
-    heatMapZoom.value = (heatMapZoom.value - 1).clamp(2.0, 21.0).toDouble();
+    heatMapZoom.value = (heatMapZoom - 1).clamp(2.0, 21.0).toDouble();
     try {
       await mapController.animateCamera(
         CameraUpdate.zoomTo(heatMapZoom.value),
@@ -781,9 +782,13 @@ class HomeController extends GetxController {
     final mapController = observedMapController;
     if (mapController == null) return;
 
-    zoom.value = (zoom.value + 1).clamp(2.0, 21.0).toDouble();
+    observedMapCameraZoom =
+        (observedMapCameraZoom + 1).clamp(2.0, 21.0).toDouble();
+    zoom.value = observedMapCameraZoom;
     try {
-      await mapController.animateCamera(CameraUpdate.zoomTo(zoom.value));
+      await mapController.animateCamera(
+        CameraUpdate.zoomTo(observedMapCameraZoom),
+      );
     } catch (e) {
       Log.d("zoomInObserved", e.toString());
     }
@@ -793,9 +798,13 @@ class HomeController extends GetxController {
     final mapController = observedMapController;
     if (mapController == null) return;
 
-    zoom.value = (zoom.value - 1).clamp(2.0, 21.0).toDouble();
+    observedMapCameraZoom =
+        (observedMapCameraZoom - 1).clamp(2.0, 21.0).toDouble();
+    zoom.value = observedMapCameraZoom;
     try {
-      await mapController.animateCamera(CameraUpdate.zoomTo(zoom.value));
+      await mapController.animateCamera(
+        CameraUpdate.zoomTo(observedMapCameraZoom),
+      );
     } catch (e) {
       Log.d("zoomOutObserved", e.toString());
     }
