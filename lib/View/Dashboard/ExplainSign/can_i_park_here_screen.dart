@@ -266,7 +266,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                     ),
                   ),
                 ),
-                SizedBox(height: 12.h),
+                SizedBox(height: 22.h),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
