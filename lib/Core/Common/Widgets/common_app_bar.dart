@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/Constants/app_strings.dart';
@@ -39,10 +40,10 @@ PreferredSizeWidget profileSectionAppBar(String title) {
     elevation: 0,
     title: Text(
       title,
-      style: TextStyle(
+      style: GoogleFonts.poppins(
         color: AppColors.black,
         fontSize: AppTypography.sectionTitleSize.sp,
-        fontWeight: AppTypography.bold,
+        fontWeight: FontWeight.w700,
         letterSpacing: -0.2,
       ),
     ),
