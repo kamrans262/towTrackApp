@@ -29,6 +29,7 @@ class AlertScreen extends GetView<CommunityAlertController> {
                 // ✅ Still need scrollable wrapper here for RefreshIndicator
                 return ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
+                  padding: EdgeInsets.only(bottom: 100.h),
                   children: [
                     SizedBox(
                       height: context.height * 0.7,
@@ -43,6 +44,7 @@ class AlertScreen extends GetView<CommunityAlertController> {
                 );
               }
               return ListView.builder(
+                padding: EdgeInsets.only(bottom: 100.h),
                 itemCount: controller.communityAlertsList.length,
                 itemBuilder: (context, index) {
                   final alert = controller.communityAlertsList[index];
