@@ -61,7 +61,7 @@ class ToastAndDialog {
       return false;
     }
     return await Get.dialog(
-      ErrorDialogBody(ok: ok, message: message),
+      ErrorDialogBody(ok: ok, title: title, message: message),
       barrierDismissible: false,
     );
   }
@@ -113,36 +113,4 @@ class ToastAndDialog {
         ),
       );
   }
-  // static void showCustomSnackBar(
-  //     String message, {
-  //       String? title,
-  //       Color? backgroundColor,
-  //       double borderRadius = 10,
-  //       int duration = 3,
-  //       Color textColor = Colors.white,
-  //       SnackPosition position = SnackPosition.TOP,
-  //       IconData? icon,
-  //     }) {
-  //   Get.snackbar(
-  //     title ?? "",
-  //     titleText: SizedBox.shrink(),
-  //     message,
-  //     snackPosition: position,
-  //     duration: Duration(seconds: duration),
-  //     backgroundColor: backgroundColor ?? AppColors.primary,
-  //     colorText: textColor,
-  //     borderRadius: borderRadius,
-  //     margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.w),
-  //     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.w),
-  //     icon: icon != null
-  //         ? Icon(icon, color: Colors.white)
-  //         : null,
-  //     shouldIconPulse: true,
-  //     animationDuration: const Duration(milliseconds: 400),
-  //     forwardAnimationCurve: Curves.easeOutBack,
-  //   );
-  // }
-
 }
-
-
