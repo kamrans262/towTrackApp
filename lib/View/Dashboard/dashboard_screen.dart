@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/base_scaffold.dart';
@@ -98,10 +99,10 @@ class DashboardScreen extends GetView<DashboardController> {
         titles[selectedIndex],
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: Get.textTheme.titleLarge?.copyWith(
+        style: GoogleFonts.poppins(
           color: AppColors.black,
           fontSize: AppTypography.sectionTitleSize.sp,
-          fontWeight: AppTypography.bold,
+          fontWeight: FontWeight.w700,
           letterSpacing: -0.2,
         ),
       ),
