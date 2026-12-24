@@ -171,7 +171,8 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
       bodyPadding: EdgeInsets.zero,
       body: LayoutBuilder(
         builder: (context, constraints) {
-          final sheetHeight = constraints.maxHeight * 0.75;
+          final sheetHeight = constraints.maxHeight * 0.64;
+          final maxSheetHeight = constraints.maxHeight * 0.75;
           return Stack(
             fit: StackFit.expand,
             children: [
@@ -237,8 +238,8 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             left: 0,
             right: 0,
             bottom: 0,
-            child: SizedBox(
-              height: sheetHeight,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: maxSheetHeight),
               child: Container(
                 decoration: BoxDecoration(
                   color: AppColors.white,
@@ -252,7 +253,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                   ],
                 ),
                 child: SingleChildScrollView(
-                  padding: EdgeInsets.fromLTRB(16.w, 9.h, 16.w, 18.h),
+                  padding: EdgeInsets.fromLTRB(16.w, 9.h, 16.w, 8.h),
                   child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -424,8 +425,9 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
           AppButton(
             title: _loading ? 'Checking signs…' : 'Check parking rules',
             onPressed: _loading ? null : _check,
-            height: 42.h,
+            height: 44.h,
             cornerRadius: 999.r,
+            fontSize: 18.sp,
           ),
           if (_result != null) ...[
             SizedBox(height: 18.h),
