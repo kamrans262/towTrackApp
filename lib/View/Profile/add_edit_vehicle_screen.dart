@@ -101,7 +101,7 @@ class AddEditVehicleScreen extends GetView<ProfileController> {
                 style: context.textTheme.titleMedium,
               ),
               DropdownButtonFormField<String>(
-                value:
+                initialValue:
                     controller.registerStateController.text.isEmpty
                         ? null
                         : controller.registerStateController.text,
