@@ -65,6 +65,9 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
   Future<void> _selectMapLocation(LatLng location) async {
     _citySearchTimer?.cancel();
     _citySearchRevision++;
+    if (_isCitySearchLoading) {
+      setState(() => _isCitySearchLoading = false);
+    }
     _mapCenter = location;
     await _mapController?.animateCamera(CameraUpdate.newLatLng(location));
     await _updateCityFromMap();
@@ -371,6 +374,12 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             onChanged: (value) {
               _citySearchTimer?.cancel();
               final revision = ++_citySearchRevision;
+              if (_isCitySearchLoading || _error != null) {
+                setState(() {
+                  _isCitySearchLoading = false;
+                  _error = null;
+                });
+              }
               _citySearchTimer = Timer(
                 const Duration(milliseconds: 850),
                 () => _moveMapToCity(value, revision: revision),
