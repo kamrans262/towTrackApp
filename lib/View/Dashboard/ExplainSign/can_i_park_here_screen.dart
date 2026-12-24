@@ -169,49 +169,35 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
     return BaseScaffold(
       appBar: profileSectionAppBar('Can I Park Here?'),
       bodyPadding: EdgeInsets.zero,
-      body: ListView(
-        padding: EdgeInsets.only(bottom: 24.h),
-        children: [
-          SizedBox(
-            height: 180.h,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                GoogleMap(
-                  initialCameraPosition: CameraPosition(
-                    target: _mapCenter,
-                    zoom: 14,
-                  ),
-                  onMapCreated: (controller) {
-                    _mapController = controller;
-                    controller.animateCamera(CameraUpdate.newLatLng(_mapCenter));
-                  },
-                  onCameraMove: (position) => _mapCenter = position.target,
-                  onCameraIdle: _updateCityFromMap,
-                  onTap: _selectMapLocation,
-                  zoomControlsEnabled: false,
-                  myLocationButtonEnabled: false,
-                  compassEnabled: false,
-                  mapToolbarEnabled: false,
-                  buildingsEnabled: true,
-                  rotateGesturesEnabled: false,
-                  tiltGesturesEnabled: false,
-                ),
-                IgnorePointer(
-                  child: Padding(
-                    padding: EdgeInsets.only(bottom: 12.h),
-                    child: Icon(
-                      Icons.location_on_rounded,
-                      color: AppColors.primary,
-                      size: 46.sp,
-                      shadows: const [
-                        Shadow(color: Color(0x55000000), blurRadius: 5, offset: Offset(0, 2)),
-                      ],
-                    ),
-                  ),
-                ),
-                Positioned(
-                  top: 14.h,
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final sheetHeight = constraints.maxHeight * 0.75;
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              GoogleMap(
+                initialCameraPosition: CameraPosition(target: _mapCenter, zoom: 14),
+                padding: EdgeInsets.only(bottom: sheetHeight),
+                onMapCreated: (controller) {
+                  _mapController = controller;
+                  controller.animateCamera(CameraUpdate.newLatLng(_mapCenter));
+                },
+                onCameraMove: (position) => _mapCenter = position.target,
+                onCameraIdle: _updateCityFromMap,
+                onTap: _selectMapLocation,
+                zoomControlsEnabled: false,
+                myLocationButtonEnabled: false,
+                compassEnabled: false,
+                mapToolbarEnabled: false,
+                buildingsEnabled: true,
+                rotateGesturesEnabled: false,
+                tiltGesturesEnabled: false,
+              ),
+              Positioned(
+                top: 14.h,
+                left: 0,
+                right: 0,
+                child: Center(
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                     decoration: BoxDecoration(
@@ -231,23 +217,43 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                     ),
                   ),
                 ),
-              ],
-            ),
-          ),
-          Container(
-            decoration: BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(32.r)),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x220C5157),
-                  blurRadius: 16,
-                  offset: Offset(0, -4),
+              ),
+              Positioned(
+                top: constraints.maxHeight * 0.12,
+                left: 0,
+                right: 0,
+                child: IgnorePointer(
+                  child: Icon(
+                    Icons.location_on_rounded,
+                    color: AppColors.primary,
+                    size: 46.sp,
+                    shadows: const [
+                      Shadow(color: Color(0x55000000), blurRadius: 5, offset: Offset(0, 2)),
+                    ],
+                  ),
                 ),
-              ],
-            ),
-            padding: EdgeInsets.fromLTRB(16.w, 9.h, 16.w, 18.h),
-            child: Column(
+              ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: SizedBox(
+              height: sheetHeight,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(32.r)),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x330C5157),
+                      blurRadius: 18,
+                      offset: Offset(0, -5),
+                    ),
+                  ],
+                ),
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.fromLTRB(16.w, 9.h, 16.w, 18.h),
+                  child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Center(
@@ -493,10 +499,14 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
               ]),
             ),
           ],
-              ],
+                  ],
+                ),
+              ),
             ),
-          ),
-        ],
+          ), 
+            ],
+          );
+        },
       ),
     );
   }
