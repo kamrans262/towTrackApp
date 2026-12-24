@@ -21,10 +21,10 @@ class AppTheme {
     appBarTheme: AppBarTheme(
       backgroundColor: AppColors.primary,
       surfaceTintColor: AppColors.primary,
-      titleTextStyle: TextStyle(
+      titleTextStyle: GoogleFonts.poppins(
         color: Colors.white,
-        fontWeight: AppTypography.bold,
-        fontSize: AppTypography.pageTitleSize.sp,
+        fontWeight: FontWeight.w700,
+        fontSize: AppTypography.sectionTitleSize.sp,
       ),
       // systemOverlayStyle: SystemUiOverlayStyle(
       //   statusBarColor: AppColors.primary,
