@@ -116,11 +116,11 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
     return BaseScaffold(
       appBar: profileSectionAppBar('Can I Park Here?'),
       body: ListView(
-        padding: EdgeInsets.fromLTRB(18.w, 16.h, 18.w, 24.h),
+        padding: EdgeInsets.fromLTRB(36.w, 32.h, 36.w, 24.h),
         children: [
           Container(
-            height: 142.h,
-            padding: EdgeInsets.all(18.w),
+            height: 155.h,
+            padding: EdgeInsets.all(20.w),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
                 colors: [Color(0xFF08BFC3), Color(0xFF06ADB3)],
@@ -136,16 +136,16 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                     'Photograph every sign that applies to this spot. We’ll explain the rules for right now.',
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 17.sp,
-                      height: 1.24,
+                      fontSize: 18.sp,
+                      height: 1.2,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
                 ),
                 SizedBox(width: 10.w),
                 Container(
-                  width: 76.w,
-                  height: 76.w,
+                  width: 80.w,
+                  height: 80.w,
                   decoration: BoxDecoration(
                     color: const Color(0xFF1769C2),
                     border: Border.all(color: Colors.white, width: 4.w),
@@ -154,17 +154,17 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                   child: Icon(
                     Icons.local_parking_rounded,
                     color: Colors.white,
-                    size: 50.sp,
+                    size: 52.sp,
                   ),
                 ),
               ],
             ),
           ),
-          SizedBox(height: 18.h),
-          Text('Parking signs', style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w800, color: AppColors.black)),
-          SizedBox(height: 4.h),
+          SizedBox(height: 22.h),
+          Text('Parking signs', style: TextStyle(fontSize: 17.sp, fontWeight: FontWeight.w800, color: AppColors.black)),
+          SizedBox(height: 5.h),
           Text('Add up to 3 photos, including arrows and nearby signs.', style: TextStyle(fontSize: 12.sp, color: AppColors.hintColor)),
-          SizedBox(height: 12.h),
+          SizedBox(height: 20.h),
           Wrap(spacing: 9.w, runSpacing: 9.h, children: [
             for (var i = 0; i < _photos.length; i++)
               Stack(children: [
@@ -200,7 +200,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
               ),
             ],
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: 16.h),
           Text('City', style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700, color: AppColors.black)),
           SizedBox(height: 7.h),
           TextField(
@@ -226,7 +226,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
               ),
             ),
           ),
-          SizedBox(height: 15.h),
+          SizedBox(height: 18.h),
           Text('How long do you plan to stay?', style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700, color: AppColors.black)),
           Wrap(
             spacing: 8.w,
@@ -364,7 +364,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
         onTap: onTap,
         borderRadius: BorderRadius.circular(18.r),
         child: SizedBox(
-          height: 112.h,
+          height: 116.h,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
