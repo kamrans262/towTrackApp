@@ -532,7 +532,8 @@ class HomeController extends GetxController {
   RxBool isLocServiceEnabled = true.obs;
   RxBool isLocPermissionGranted = true.obs;
 
-  final heatMapControllerCompleter = Completer<GoogleMapController>();
+  GoogleMapController? heatMapController;
+  final RxDouble heatMapZoom = 13.0.obs;
 
   final polygons = <Polygon>{}.obs;
   final zones = <HeatZone>[].obs;
@@ -679,7 +680,7 @@ class HomeController extends GetxController {
 
   ///<<<<<<<<<<<<<::::::::::::::::::::::::::::::::Observed MAP WIDGET::::::::::::::::::::::::::::::::::::::::>>>>>>>>>>>>>>>///
 
-  final observedMapControllerCompleter = Completer<GoogleMapController>();
+  GoogleMapController? observedMapController;
   final RxSet<Polygon> observedPolygons = <Polygon>{}.obs;
   final RxMap<String, String> zipRiskMap = <String, String>{}.obs;
   final RxDouble zoom = 12.0.obs;
@@ -748,39 +749,56 @@ class HomeController extends GetxController {
     }
   }
 
-  Future<GoogleMapController?> getObservedMapController() async {
-    if (!observedMapControllerCompleter.isCompleted) return null;
-    return await observedMapControllerCompleter.future;
-  }
-
   Future<void> zoomInHeatmap() async {
-    if (!heatMapControllerCompleter.isCompleted) return;
-    final mapController = await heatMapControllerCompleter.future;
-    final currentZoom = await mapController.getZoomLevel();
-    await mapController.animateCamera(
-      CameraUpdate.zoomTo(currentZoom + 1),
-    );
+    final mapController = heatMapController;
+    if (mapController == null) return;
+
+    heatMapZoom.value = (heatMapZoom.value + 1).clamp(2.0, 21.0).toDouble();
+    try {
+      await mapController.animateCamera(
+        CameraUpdate.zoomTo(heatMapZoom.value),
+      );
+    } catch (e) {
+      Log.d("zoomInHeatmap", e.toString());
+    }
   }
 
   Future<void> zoomOutHeatmap() async {
-    if (!heatMapControllerCompleter.isCompleted) return;
-    final mapController = await heatMapControllerCompleter.future;
-    final currentZoom = await mapController.getZoomLevel();
-    await mapController.animateCamera(
-      CameraUpdate.zoomTo(currentZoom - 1),
-    );
+    final mapController = heatMapController;
+    if (mapController == null) return;
+
+    heatMapZoom.value = (heatMapZoom.value - 1).clamp(2.0, 21.0).toDouble();
+    try {
+      await mapController.animateCamera(
+        CameraUpdate.zoomTo(heatMapZoom.value),
+      );
+    } catch (e) {
+      Log.d("zoomOutHeatmap", e.toString());
+    }
   }
 
   Future<void> zoomInObserved() async {
-    zoom.value += 1;
-    final controller = await getObservedMapController();
-    controller?.animateCamera(CameraUpdate.zoomTo(zoom.value));
+    final mapController = observedMapController;
+    if (mapController == null) return;
+
+    zoom.value = (zoom.value + 1).clamp(2.0, 21.0).toDouble();
+    try {
+      await mapController.animateCamera(CameraUpdate.zoomTo(zoom.value));
+    } catch (e) {
+      Log.d("zoomInObserved", e.toString());
+    }
   }
 
   Future<void> zoomOutObserved() async {
-    zoom.value -= 1;
-    final controller = await getObservedMapController();
-    controller?.animateCamera(CameraUpdate.zoomTo(zoom.value));
+    final mapController = observedMapController;
+    if (mapController == null) return;
+
+    zoom.value = (zoom.value - 1).clamp(2.0, 21.0).toDouble();
+    try {
+      await mapController.animateCamera(CameraUpdate.zoomTo(zoom.value));
+    } catch (e) {
+      Log.d("zoomOutObserved", e.toString());
+    }
   }
 
   Future<void> getTowingPatternStats() async {
@@ -877,11 +895,10 @@ class HomeController extends GetxController {
   }
 
   Future<void> animateTo(LatLng pos) async {
-    // If map controller is not completed, try to wait a short while then return
-    if (!heatMapControllerCompleter.isCompleted) return;
+    final controller = heatMapController;
+    if (controller == null) return;
     try {
-      final controller = await heatMapControllerCompleter.future;
-      controller.animateCamera(CameraUpdate.newLatLng(pos));
+      await controller.animateCamera(CameraUpdate.newLatLng(pos));
     } catch (e) {
       Log.d("animateTo", e.toString());
     }
@@ -939,6 +956,10 @@ class HomeController extends GetxController {
   /// ---------------- REFRESH ZONES ----------------
   Future<void> refreshZones() async {
     try {
+      // The map widgets are rebuilt while loading; discard their old platform
+      // controllers so zoom/location actions wait for the new map instances.
+      heatMapController = null;
+      observedMapController = null;
       isHeatMapLoading.value = true;
       isLocServiceEnabled.value = await Geolocator.isLocationServiceEnabled();
       LocationPermission locPermission = await Geolocator.checkPermission();
