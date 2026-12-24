@@ -168,8 +168,8 @@ class Strings {
   static const String memberSince = "Member Since";
   static const String chooseYourCity = "Choose Your City";
 
-  static const String liveCommunityAlerts = "Live community alerts";
-  static const String observedTowingPatterns = "Observed towing patterns";
+  static const String liveCommunityAlerts = "Live Alerts";
+  static const String observedTowingPatterns = "Towing Patterns";
   static const String explanationHistory = "Explanation History";
   static const String noHistoryFound = "No History Found";
   static const String aiSignExplanation = "AI Sign Explanation";
