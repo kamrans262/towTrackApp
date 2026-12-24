@@ -48,8 +48,6 @@ class CommunityAlertController extends GetxController {
   Future<void> getCommunityAlertScreenList() async {
     try {
       isCommunityAlertLoading.value = true;
-      communityAlertsList.value = [];
-
       final result = await dashboardRepo?.getCommunityAlertList(
         latitude: homeController?.initialLat.value,
         longitude: homeController?.initialLong.value,
@@ -57,14 +55,17 @@ class CommunityAlertController extends GetxController {
 
       List<CommunityAlertsModel> alerts = result?.alerts ?? [];
 
-      // ✅ Sort by latest first (descending)
-      alerts.sort(
-        (a, b) => DateTime.parse(
-          b.createdAt ?? "",
-        ).compareTo(DateTime.parse(a.createdAt ?? "")),
-      );
+      // Keep alerts with missing or malformed timestamps; sort valid dates first.
+      alerts.sort((a, b) {
+        final aDate = DateTime.tryParse(a.createdAt ?? "");
+        final bDate = DateTime.tryParse(b.createdAt ?? "");
+        if (aDate == null && bDate == null) return 0;
+        if (aDate == null) return 1;
+        if (bDate == null) return -1;
+        return bDate.compareTo(aDate);
+      });
 
-      communityAlertsList.value = alerts;
+      communityAlertsList.assignAll(alerts);
     } catch (e) {
       Log.d("getCommunityAlertList - CommunityAlertController", e.toString());
     } finally {
