@@ -34,7 +34,7 @@ class ExplainSignScreen extends StatelessWidget {
                 style: GoogleFonts.poppins(
                   color: const Color(0xFF102C3E),
                   fontSize: AppTypography.cardTitleSize.sp,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ),
@@ -50,10 +50,10 @@ class ExplainSignScreen extends StatelessWidget {
                 ),
                 child: Text(
                   count == 1 ? '1 saved' : '$count saved',
-                  style: TextStyle(
+                  style: GoogleFonts.poppins(
                     color: const Color(0xFF087F87),
                     fontSize: AppTypography.eyebrowSize.sp,
-                    fontWeight: AppTypography.semibold,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               );
