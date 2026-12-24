@@ -96,10 +96,9 @@ class HomeScreen extends GetView<HomeController> {
 
   Widget _buildPatternStatus() {
     return Obx(() {
+      final loading = controller.isObservedPatternsLoading.value;
       final message = controller.observedPatternsError.value;
-      if (message.isEmpty || controller.isObservedPatternsLoading.value) {
-        return const SizedBox.shrink();
-      }
+      if (!loading && message.isEmpty) return const SizedBox.shrink();
       return Container(
         padding: EdgeInsets.symmetric(horizontal: 13.w, vertical: 10.h),
         decoration: BoxDecoration(
@@ -111,18 +110,27 @@ class HomeScreen extends GetView<HomeController> {
           ],
         ),
         child: Row(children: [
+          if (loading) ...[
+            SizedBox(
+              width: 15.w,
+              height: 15.w,
+              child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary),
+            ),
+            SizedBox(width: 9.w),
+          ],
           Expanded(
             child: Text(
-              message,
+              loading ? 'Loading towing patterns for '+controller.observedCity.value+'…' : message,
               style: TextStyle(color: const Color(0xFF536873), fontSize: 11.sp, height: 1.3),
             ),
           ),
-          IconButton(
-            visualDensity: VisualDensity.compact,
-            tooltip: 'Retry loading towing patterns',
-            onPressed: controller.loadObservedZones,
-            icon: Icon(Icons.refresh_rounded, color: AppColors.primary, size: 20.sp),
-          ),
+          if (!loading)
+            IconButton(
+              visualDensity: VisualDensity.compact,
+              tooltip: 'Retry loading towing patterns',
+              onPressed: controller.loadObservedZones,
+              icon: Icon(Icons.refresh_rounded, color: AppColors.primary, size: 20.sp),
+            ),
         ]),
       );
     });
