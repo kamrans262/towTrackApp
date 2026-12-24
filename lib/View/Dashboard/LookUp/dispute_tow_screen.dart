@@ -295,7 +295,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                   borderRadius: BorderRadius.circular(8.r),
                 ),
                 child: FractionallySizedBox(
-                  widthFactor: value.clamp(0.0, 1.0),
+                  widthFactor: value.clamp(0.0, 1.0).toDouble(),
                   alignment: Alignment.centerLeft,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
@@ -532,13 +532,13 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
           Container(
             padding: EdgeInsets.all(16.w),
             decoration: BoxDecoration(
-              color: AppColors.lightPrimary,
+              color: const Color(0xFFEAF3FF),
               borderRadius: BorderRadius.circular(18.r),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.info_outline_rounded, color: const Color(0xFF087F87), size: 20.sp),
+                Icon(Icons.info_outline_rounded, color: const Color(0xFF3288E8), size: 20.sp),
                 SizedBox(width: 9.w),
                 Expanded(
                   child: Text(
@@ -586,90 +586,105 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
         ],
       );
 
-  Widget _answerSummary(String question, String answer) => Container(
-        margin: EdgeInsets.only(bottom: 9.h),
-        padding: EdgeInsets.symmetric(horizontal: 13.w, vertical: 11.h),
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(14.r),
-          border: Border.all(color: const Color(0xFFE3ECEC)),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(Icons.check_circle_rounded, color: AppColors.primary, size: 18.sp),
-            SizedBox(width: 9.w),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    question,
-                    style: TextStyle(
-                      color: const Color(0xFF102C3E),
-                      fontSize: 11.sp,
-                      height: 1.3,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  SizedBox(height: 4.h),
-                  Text(
-                    answer,
-                    style: TextStyle(
-                      color: const Color(0xFF087F87),
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      );
+  Widget _answerSummary(String question, String answer) {
+    final accent = _answerAccent(answer);
+    final tint = _answerTint(answer);
 
-  Widget _nextStep(String text, int number) => Container(
-        margin: EdgeInsets.only(bottom: 9.h),
-        padding: EdgeInsets.symmetric(horizontal: 13.w, vertical: 11.h),
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(14.r),
-          border: Border.all(color: const Color(0xFFE3ECEC)),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 24.w,
-              height: 24.w,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: AppColors.lightPrimary,
-                borderRadius: BorderRadius.circular(8.r),
-              ),
-              child: Text(
-                '$number',
-                style: TextStyle(
-                  color: const Color(0xFF087F87),
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w800,
+    return Container(
+      margin: EdgeInsets.only(bottom: 9.h),
+      padding: EdgeInsets.symmetric(horizontal: 13.w, vertical: 11.h),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(14.r),
+        border: Border.all(color: accent.withValues(alpha: 0.28)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.check_circle_rounded, color: accent, size: 18.sp),
+          SizedBox(width: 9.w),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  question,
+                  style: TextStyle(
+                    color: const Color(0xFF102C3E),
+                    fontSize: 11.sp,
+                    height: 1.3,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
+                SizedBox(height: 6.h),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 4.h),
+                  decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(20.r)),
+                  child: Text(
+                    answer,
+                    style: TextStyle(color: accent, fontSize: 11.sp, fontWeight: FontWeight.w800),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _nextStep(String text, int number) {
+    const accents = [
+      Color(0xFF3288E8),
+      Color(0xFFE69A24),
+      Color(0xFF36A873),
+      Color(0xFF8E65D3),
+    ];
+    const tints = [
+      Color(0xFFEAF3FF),
+      Color(0xFFFFF5DF),
+      Color(0xFFEAF8EE),
+      Color(0xFFF4EEFF),
+    ];
+    final accent = accents[(number - 1) % accents.length];
+    final tint = tints[(number - 1) % tints.length];
+
+    return Container(
+      margin: EdgeInsets.only(bottom: 9.h),
+      padding: EdgeInsets.symmetric(horizontal: 13.w, vertical: 11.h),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(14.r),
+        border: Border.all(color: accent.withValues(alpha: 0.22)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 27.w,
+            height: 27.w,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(9.r)),
+            child: Text(
+              '$number',
+              style: TextStyle(color: accent, fontSize: 11.sp, fontWeight: FontWeight.w800),
+            ),
+          ),
+          SizedBox(width: 10.w),
+          Expanded(
+            child: Text(
+              text,
+              style: TextStyle(
+                color: const Color(0xFF102C3E),
+                fontSize: 12.sp,
+                height: 1.35,
               ),
             ),
-            SizedBox(width: 10.w),
-            Expanded(
-              child: Text(
-                text,
-                style: TextStyle(
-                  color: const Color(0xFF102C3E),
-                  fontSize: 12.sp,
-                  height: 1.35,
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _choiceCard({
     required IconData icon,
