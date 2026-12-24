@@ -204,7 +204,7 @@ class AlertCardWidget extends StatelessWidget {
                     ),
                     SizedBox(height: 12.h),
                     Material(
-                      color: AppColors.lightPrimary,
+                      color: AppColors.white,
                       borderRadius: BorderRadius.circular(24.r),
                       child: InkWell(
                         onTap: onTapUpVote,
