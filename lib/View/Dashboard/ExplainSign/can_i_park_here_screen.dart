@@ -425,7 +425,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             onPressed: _loading ? null : _check,
             height: 44.h,
             cornerRadius: 999.r,
-            fontSize: 20.sp,
+            fontSize: 14.sp,
           ),
           if (_result != null) ...[
             SizedBox(height: 18.h),
