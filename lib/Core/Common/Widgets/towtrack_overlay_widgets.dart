@@ -314,10 +314,12 @@ class TowTrackLegendSheet extends StatelessWidget {
     super.key,
     required this.title,
     required this.entries,
+    this.footerNote,
   });
 
   final String title;
   final List<TowTrackLegendEntry> entries;
+  final String? footerNote;
 
   @override
   Widget build(BuildContext context) {
