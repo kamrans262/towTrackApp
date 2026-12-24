@@ -269,6 +269,7 @@ class HomeScreen extends GetView<HomeController> {
     Get.bottomSheet(
       TowTrackLegendSheet(
         title: 'Towing Patterns Legend',
+        footerNote: 'Patterns based on past reports and public data. Not real-time.',
         entries: [
           TowTrackLegendEntry(
             color: Colors.green,
