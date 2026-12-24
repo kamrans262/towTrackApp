@@ -176,7 +176,7 @@ class TabSwitchScreen extends GetView<ProfileController> {
                               controller.selectedIndex.value == 0
                                   ? AppColors.primary
                                   : Colors.transparent,
-                          borderRadius: BorderRadius.circular(12.r),
+                          borderRadius: BorderRadius.circular(22.r),
                         ),
                         child: Center(
                           child: Text(
@@ -204,7 +204,7 @@ class TabSwitchScreen extends GetView<ProfileController> {
                               controller.selectedIndex.value == 1
                                   ? AppColors.primary
                                   : Colors.transparent,
-                          borderRadius: BorderRadius.circular(12.r),
+                          borderRadius: BorderRadius.circular(22.r),
                         ),
                         child: Center(
                           child: Text(
