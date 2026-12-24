@@ -7,6 +7,7 @@ import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:towtrackwhiz/View/Common/observed_map_widget.dart';
 
 import '../../../Core/Common/Widgets/app_button.dart';
+import '../../../Core/Common/Widgets/towtrack_overlay_widgets.dart';
 import '../../../Core/Common/permission_manager.dart';
 import '../../../Core/Utils/app_colors.dart';
 import '../../Common/heat_zone_class.dart';
@@ -76,10 +77,10 @@ class HomeScreen extends GetView<HomeController> {
           ),
           if (onReportTow != null)
             Positioned(
-              bottom: 20.h,
-              left: 0,
-              right: 0,
-              child: Center(child: _buildReportTowButton()),
+              bottom: 14.h,
+              left: 16.w,
+              right: 16.w,
+              child: _buildActionDock(),
             ),
         ],
       );
@@ -90,7 +91,7 @@ class HomeScreen extends GetView<HomeController> {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 7.h),
       decoration: BoxDecoration(
-        color: AppColors.white.withValues(alpha: 0.97),
+        color: AppColors.white.withValues(alpha: 0.98),
         borderRadius: BorderRadius.circular(28.r),
         border: Border.all(color: const Color(0xFFD8E3E2)),
         boxShadow: const [
@@ -103,12 +104,12 @@ class HomeScreen extends GetView<HomeController> {
       ),
       child: TabBar(
         indicator: BoxDecoration(
-          color: AppColors.primary,
+          color: const Color(0xFF102C3E),
           borderRadius: BorderRadius.circular(22.r),
         ),
         indicatorAnimation: TabIndicatorAnimation.elastic,
-        labelColor: Colors.white,
-        unselectedLabelColor: Colors.black,
+        labelColor: AppColors.white,
+        unselectedLabelColor: const Color(0xFF102C3E),
         indicatorPadding: EdgeInsets.zero,
         labelPadding: EdgeInsets.zero,
         padding: EdgeInsets.zero,
@@ -118,17 +119,29 @@ class HomeScreen extends GetView<HomeController> {
         indicatorColor: Colors.transparent,
         tabs: [
           Tab(
-            child: Text(
-              Strings.liveCommunityAlerts,
-              style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700),
-              textAlign: TextAlign.center,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.sensors_rounded, color: AppColors.primary, size: 18.sp),
+                SizedBox(width: 7.w),
+                Text(
+                  Strings.liveCommunityAlerts,
+                  style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700),
+                ),
+              ],
             ),
           ),
           Tab(
-            child: Text(
-              Strings.observedTowingPatterns,
-              style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700),
-              textAlign: TextAlign.center,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.bar_chart_rounded, color: AppColors.primary, size: 18.sp),
+                SizedBox(width: 7.w),
+                Text(
+                  Strings.observedTowingPatterns,
+                  style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700),
+                ),
+              ],
             ),
           ),
         ],
@@ -136,19 +149,69 @@ class HomeScreen extends GetView<HomeController> {
     );
   }
 
+  Widget _buildActionDock() {
+    return Container(
+      padding: EdgeInsets.all(7.w),
+      decoration: BoxDecoration(
+        color: AppColors.white.withValues(alpha: 0.98),
+        borderRadius: BorderRadius.circular(26.r),
+        border: Border.all(color: const Color(0xFFD8E3E2)),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x300C5157),
+            blurRadius: 16,
+            offset: Offset(0, 5),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          _buildDockAction(
+            icon: Icons.refresh_rounded,
+            onTap: controller.refreshZones,
+          ),
+          SizedBox(width: 8.w),
+          Expanded(child: _buildReportTowButton()),
+          SizedBox(width: 8.w),
+          _buildDockAction(
+            icon: Icons.show_chart_rounded,
+            onTap: _showCurrentLegend,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDockAction({
+    required IconData icon,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      color: AppColors.white,
+      borderRadius: BorderRadius.circular(16.r),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16.r),
+        child: SizedBox(
+          width: 46.w,
+          height: 46.w,
+          child: Icon(icon, color: const Color(0xFF102C3E), size: 23.sp),
+        ),
+      ),
+    );
+  }
+
   Widget _buildReportTowButton() {
     return Material(
       color: AppColors.primary,
-      elevation: 8,
-      shadowColor: const Color(0x550C5157),
       borderRadius: BorderRadius.circular(24.r),
       child: InkWell(
         onTap: onReportTow,
         borderRadius: BorderRadius.circular(24.r),
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 11.h),
+        child: SizedBox(
+          height: 46.w,
           child: Row(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
                 Icons.local_shipping_outlined,
@@ -168,6 +231,63 @@ class HomeScreen extends GetView<HomeController> {
           ),
         ),
       ),
+    );
+  }
+
+  Future<void> _showCurrentLegend() async {
+    if (homeTabController.selectedTabIndex.value == 0) {
+      Get.bottomSheet(
+        const TowTrackLegendSheet(
+          title: 'Live Alerts Legend',
+          entries: [
+            TowTrackLegendEntry(
+              color: Colors.green,
+              label: 'Green · Safe activity',
+              value: '1–4',
+            ),
+            TowTrackLegendEntry(
+              color: Colors.orange,
+              label: 'Yellow · Caution activity',
+              value: '5–9',
+            ),
+            TowTrackLegendEntry(
+              color: Colors.red,
+              label: 'Red · High activity',
+              value: '10+',
+            ),
+          ],
+        ),
+        isScrollControlled: true,
+      );
+      return;
+    }
+
+    await controller.getTowingPatternStats();
+    final stats = controller.towingPatternStatModel.value.stats;
+    if (stats == null) return;
+
+    Get.bottomSheet(
+      TowTrackLegendSheet(
+        title: 'Towing Patterns Legend',
+        entries: [
+          TowTrackLegendEntry(
+            color: Colors.green,
+            label: 'Low · Lower activity',
+            value: stats.low.toString(),
+          ),
+          TowTrackLegendEntry(
+            color: Colors.orange,
+            label: 'Medium · Moderate activity',
+            value: stats.medium.toString(),
+          ),
+          TowTrackLegendEntry(
+            color: Colors.red,
+            label: 'High · Elevated activity',
+            value: stats.high.toString(),
+          ),
+        ],
+      ),
+      isScrollControlled: true,
     );
   }
 }
