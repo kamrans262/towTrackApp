@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:towtrackwhiz/Controller/Dashboard/home_controller.dart';
 
-import '../../Core/Common/Widgets/towtrack_overlay_widgets.dart';
 import '../../Core/Utils/app_colors.dart';
 
 class HeatmapWidget extends GetView<HomeController> {
@@ -80,29 +79,5 @@ class HeatmapWidget extends GetView<HomeController> {
     );
   }
 
-  void _showLegend() {
-    Get.bottomSheet(
-      const TowTrackLegendSheet(
-        title: 'Heatmap Legend',
-        entries: [
-          TowTrackLegendEntry(
-            color: Colors.green,
-            label: 'Green · Safe activity',
-            value: '1–4',
-          ),
-          TowTrackLegendEntry(
-            color: Colors.orange,
-            label: 'Yellow · Caution activity',
-            value: '5–9',
-          ),
-          TowTrackLegendEntry(
-            color: Colors.red,
-            label: 'Red · High activity',
-            value: '10+',
-          ),
-        ],
-      ),
-      isScrollControlled: true,
-    );
-  }
+
 }
