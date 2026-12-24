@@ -7,6 +7,7 @@ import 'package:http/http.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:towtrackwhiz/Controller/Auth/auth_controller.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/toasts.dart';
+import 'package:towtrackwhiz/Core/Common/Widgets/towtrack_overlay_widgets.dart';
 import 'package:towtrackwhiz/Core/Routes/app_route.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 import 'package:towtrackwhiz/Core/Utils/log_util.dart';
@@ -440,13 +441,10 @@ class ProfileController extends GetxController {
   Future<void> showYearPicker(BuildContext context) async {
     final now = DateTime.now();
     final int currentYear = now.year;
-    final int startYear = 1950;
+    const int startYear = 1950;
     final int itemCount = currentYear - startYear + 1;
 
-    // Default selected index = current year
     int selectedIndex = currentYear - startYear;
-
-    // If controller already has a valid year → set as initial
     if (modelYearController.text.isNotEmpty) {
       final parsed = int.tryParse(modelYearController.text);
       if (parsed != null && parsed >= startYear && parsed <= currentYear) {
@@ -454,58 +452,65 @@ class ProfileController extends GetxController {
       }
     }
 
-    await showModalBottomSheet(
+    await showModalBottomSheet<void>(
       context: context,
-      backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
       builder: (ctx) {
-        return SizedBox(
-          height: 250,
-          child: Column(
-            children: [
-              // Action bar
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  TextButton(
-                    onPressed: () => Navigator.pop(ctx),
-                    child: const Text("Cancel"),
-                  ),
-                  TextButton(
-                    onPressed: () {
-                      final pickedYear = startYear + selectedIndex;
-                      modelYearController.text = pickedYear.toString();
-                      Navigator.pop(ctx);
+        return TowTrackSheetShell(
+          title: "Select Model Year",
+          subtitle: "Choose the year for this vehicle",
+          icon: Icons.calendar_month_outlined,
+          child: SizedBox(
+            height: 250.h,
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    TextButton(
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.hintColor,
+                      ),
+                      onPressed: () => Navigator.pop(ctx),
+                      child: const Text("Cancel"),
+                    ),
+                    TextButton(
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.primary,
+                      ),
+                      onPressed: () {
+                        final pickedYear = startYear + selectedIndex;
+                        modelYearController.text = pickedYear.toString();
+                        Navigator.pop(ctx);
+                      },
+                      child: const Text("Done"),
+                    ),
+                  ],
+                ),
+                Divider(height: 1, color: AppColors.lightGreyColor),
+                Expanded(
+                  child: CupertinoPicker(
+                    scrollController: FixedExtentScrollController(
+                      initialItem: selectedIndex,
+                    ),
+                    itemExtent: 40,
+                    onSelectedItemChanged: (index) {
+                      selectedIndex = index;
                     },
-                    child: const Text("Done"),
-                  ),
-                ],
-              ),
-              const Divider(height: 1),
-              // Cupertino Picker
-              Expanded(
-                child: CupertinoPicker(
-                  scrollController: FixedExtentScrollController(
-                    initialItem: selectedIndex,
-                  ),
-                  itemExtent: 40,
-                  onSelectedItemChanged: (index) {
-                    selectedIndex = index;
-                  },
-                  children: List.generate(
-                    itemCount,
-                    (index) => Center(
-                      child: Text(
-                        (startYear + index).toString(),
-                        style: const TextStyle(fontSize: 20),
+                    children: List.generate(
+                      itemCount,
+                      (index) => Center(
+                        child: Text(
+                          (startYear + index).toString(),
+                          style: const TextStyle(fontSize: 20),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },
