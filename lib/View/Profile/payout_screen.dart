@@ -78,7 +78,7 @@
 //               backgroundColor: AppColors.lightGreyColor,
 //               valueColor: const AlwaysStoppedAnimation(AppColors.primary),
 //               minHeight: 12.h,
-//               borderRadius: BorderRadius.circular(12.r),
+//               borderRadius: BorderRadius.circular(22.r),
 //             ),
 //             5.verticalSpace,
 //             Container(
@@ -151,13 +151,18 @@ class TabSwitchScreen extends GetView<ProfileController> {
           /// Buttons (Tabs)
           Obx(
             () => Container(
-              padding: EdgeInsets.all(4.w),
+              padding: EdgeInsets.all(7.w),
               decoration: BoxDecoration(
-                color: AppColors.lightPrimary,
-                borderRadius: BorderRadius.circular(16.r),
-                border: Border.all(
-                  color: AppColors.primary.withValues(alpha: 0.16),
-                ),
+                color: AppColors.white.withValues(alpha: 0.97),
+                borderRadius: BorderRadius.circular(28.r),
+                border: Border.all(color: const Color(0xFFD8E3E2)),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x220C5157),
+                    blurRadius: 12,
+                    offset: Offset(0, 4),
+                  ),
+                ],
               ),
               child: Row(
                 children: [
@@ -221,6 +226,7 @@ class TabSwitchScreen extends GetView<ProfileController> {
               ),
             ),
           ),
+          SizedBox(height: 12.h),
 
           /// Content Area
           Expanded(
