@@ -24,6 +24,7 @@ class ExplainSignController extends GetxController {
   final RxString historyError = ''.obs;
   Rx<SignExplanationUIModel?> currentExplanation = Rx<SignExplanationUIModel?>(null);
   RxBool isLoading = false.obs;
+  int _historyRequestId = 0;
 
   RxString displayedText = "".obs;
   String fullResponse = "";
@@ -47,19 +48,27 @@ class ExplainSignController extends GetxController {
   }
 
   Future<void> getExplanationHistory() async {
+    final requestId = ++_historyRequestId;
     isHistoryLoading.value = true;
     historyError.value = '';
     try {
-      final result = await dashboardRepo?.getExplanationHistory();
+      final result = await dashboardRepo!
+          .getExplanationHistory()
+          .timeout(const Duration(seconds: 20));
+      if (requestId != _historyRequestId) return;
       if (result == null) {
         throw StateError('Explanation history response was empty');
       }
       explanationHistoryModel.value = result;
     } catch (e, s) {
-      historyError.value = 'Could not load explanations. Tap to try again.';
-      Log.d('getExplanationHistory - ExplainSignController', '$e & $s');
+      if (requestId == _historyRequestId) {
+        historyError.value = 'Could not load explanations. Tap to try again.';
+        Log.d('getExplanationHistory - ExplainSignController', '$e & $s');
+      }
     } finally {
-      isHistoryLoading.value = false;
+      if (requestId == _historyRequestId) {
+        isHistoryLoading.value = false;
+      }
     }
   }
 
