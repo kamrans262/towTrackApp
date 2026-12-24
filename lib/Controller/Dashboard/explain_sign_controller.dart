@@ -121,7 +121,6 @@ class ExplainSignController extends GetxController {
         reqExplainSignModel.image = imagePath.value;
       }
       reqExplainSignModel.question = promptController.text.trim();
-      print(reqExplainSignModel.toJson());
       final result = await dashboardRepo?.explainSignApi(
         model: reqExplainSignModel,
       );
