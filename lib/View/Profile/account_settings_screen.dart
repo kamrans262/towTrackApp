@@ -143,27 +143,26 @@ class AccountSettingsScreen extends GetView<ProfileController> {
 
   void _showAvatarPicker(BuildContext context) {
     Get.bottomSheet(
-      Container(
-        padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 20.w),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
-        ),
+      TowTrackSheetShell(
+        title: Strings.chooseImg,
+        subtitle: "Select a source for your profile photo",
+        icon: Icons.add_a_photo_outlined,
         child: Column(
-          mainAxisSize: MainAxisSize.min,
           children: [
-            Text(Strings.chooseImg, style: TextStyle(fontSize: 16.sp)),
-            ListTile(
-              leading: Icon(Icons.camera_alt),
-              title: Text(Strings.camera),
+            TowTrackActionTile(
+              icon: Icons.photo_camera_outlined,
+              title: Strings.camera,
+              subtitle: "Take a new photo",
               onTap: () {
                 Get.back();
                 controller.pickImageFromSource(ImageSource.camera);
               },
             ),
-            ListTile(
-              leading: Icon(Icons.photo),
-              title: Text(Strings.gallery),
+            SizedBox(height: 10.h),
+            TowTrackActionTile(
+              icon: Icons.photo_library_outlined,
+              title: Strings.gallery,
+              subtitle: "Choose from your gallery",
               onTap: () {
                 Get.back();
                 controller.pickImageFromSource(ImageSource.gallery);
@@ -172,6 +171,7 @@ class AccountSettingsScreen extends GetView<ProfileController> {
           ],
         ),
       ),
+      isScrollControlled: true,
     );
   }
 }
