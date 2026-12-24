@@ -52,7 +52,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
         appBar: profileSectionAppBar('Dispute a Tow'),
         body: ListView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          padding: EdgeInsets.only(top: 12.h, bottom: 24.h),
+          padding: EdgeInsets.only(top: 12.h, bottom: 16.h),
           children: [
             if (step > 0 && step <= questions.length) _progressHeader(),
             if (step > questions.length) _summaryHeader(),
@@ -81,6 +81,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
             ),
           ],
         ),
+        bottomNavigationBar: _bottomActions(),
       );
 
   Widget _start() => Column(
@@ -90,19 +91,9 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
           SizedBox(height: 22.h),
           _sectionTitle('Where did the tow happen?', icon: Icons.location_on_outlined),
           SizedBox(height: 10.h),
-          DropdownButtonFormField<String>(
-            initialValue: stateName,
-            isExpanded: true,
-            icon: Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.primary, size: 24.sp),
-            decoration: _fieldDecoration('Select your state or district').copyWith(
-              prefixIcon: Icon(Icons.map_outlined, color: AppColors.primary, size: 20.sp),
-            ),
-            items: states
-                .map((value) => DropdownMenuItem(value: value, child: Text(value)))
-                .toList(),
-            onChanged: (value) => setState(() => stateName = value),
-          ),
+          _stateField(),
           SizedBox(height: 22.h),
+          _sectionTitle('Who arranged the tow?',          SizedBox(height: 22.h),
           _sectionTitle('Who arranged the tow?', icon: Icons.local_shipping_outlined),
           SizedBox(height: 10.h),
           Row(
@@ -128,18 +119,171 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
               ),
             ],
           ),
-          SizedBox(height: 22.h),
-          AppButton(
-            title: 'Start questions',
-            onPressed: stateName == null || towType == null ? null : () => _goToStep(1),
-            height: 50.h,
-            cornerRadius: 999.r,
-            fontSize: 15.sp,
-          ),
-          SizedBox(height: 16.h),
+          SizedBox(height: 18.h),
           _disclaimer(),
         ],
       );
+
+  Future<void> _openStatePicker() async {
+    final value = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      barrierColor: const Color(0x660E2735),
+      builder: (context) => _StatePickerSheet(
+        states: states,
+        selectedState: stateName,
+      ),
+    );
+    if (value != null && mounted) setState(() => stateName = value);
+  }
+
+  Widget _stateField() => Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: _openStatePicker,
+          borderRadius: BorderRadius.circular(16.r),
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+            decoration: BoxDecoration(
+              color: AppColors.lightPrimary,
+              borderRadius: BorderRadius.circular(16.r),
+              border: Border.all(color: const Color(0xFFBDEDEF)),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 36.w,
+                  height: 36.w,
+                  decoration: BoxDecoration(
+                    color: AppColors.white,
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                  child: Icon(Icons.location_on_rounded, color: AppColors.primary, size: 21.sp),
+                ),
+                SizedBox(width: 11.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'TOW LOCATION',
+                        style: TextStyle(
+                          color: const Color(0xFF087F87),
+                          fontSize: 9.sp,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.6,
+                        ),
+                      ),
+                      SizedBox(height: 2.h),
+                      Text(
+                        stateName ?? 'Choose state or district',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: stateName == null ? AppColors.hintColor : const Color(0xFF102C3E),
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  width: 32.w,
+                  height: 32.w,
+                  decoration: BoxDecoration(color: AppColors.white, shape: BoxShape.circle),
+                  child: Icon(Icons.keyboard_arrow_down_rounded, color: const Color(0xFF087F87), size: 22.sp),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+  Widget _bottomActions() {
+    Widget content;
+    if (step == 0) {
+      content = AppButton(
+        title: 'Start questions',
+        onPressed: stateName == null || towType == null ? null : () => _goToStep(1),
+        height: 50.h,
+        cornerRadius: 999.r,
+        fontSize: 15.sp,
+      );
+    } else if (step <= questions.length) {
+      final index = step - 1;
+      content = Row(
+        children: [
+          Expanded(
+            child: OutlinedButton.icon(
+              onPressed: () => _goToStep(step - 1),
+              icon: Icon(Icons.arrow_back_rounded, size: 17.sp),
+              label: Text('Back', style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700)),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: const Color(0xFF102C3E),
+                side: const BorderSide(color: Color(0xFFBDEDEF)),
+                backgroundColor: AppColors.white,
+                padding: EdgeInsets.symmetric(vertical: 13.h),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999.r)),
+              ),
+            ),
+          ),
+          SizedBox(width: 10.w),
+          Expanded(
+            child: AppButton(
+              title: index == questions.length - 1 ? 'Review answers' : 'Continue',
+              onPressed: answers.containsKey(index) ? () => _goToStep(step + 1) : null,
+              height: 48.h,
+              cornerRadius: 999.r,
+              fontSize: 13.sp,
+            ),
+          ),
+        ],
+      );
+    } else {
+      content = Row(
+        children: [
+          Expanded(
+            child: OutlinedButton(
+              onPressed: () => _goToStep(1),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: const Color(0xFF087F87),
+                side: const BorderSide(color: Color(0xFFBDEDEF)),
+                backgroundColor: AppColors.white,
+                padding: EdgeInsets.symmetric(vertical: 13.h),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999.r)),
+              ),
+              child: Text('Edit answers', style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700)),
+            ),
+          ),
+          SizedBox(width: 10.w),
+          Expanded(
+            child: AppButton(
+              title: 'Done',
+              onPressed: () => Get.back(),
+              height: 48.h,
+              cornerRadius: 999.r,
+              fontSize: 14.sp,
+            ),
+          ),
+        ],
+      );
+    }
+
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.scaffoldBgColor,
+        border: const Border(top: BorderSide(color: Color(0xFFE5EEEE))),
+        boxShadow: const [
+          BoxShadow(color: Color(0x120E2735), blurRadius: 12, offset: Offset(0, -4)),
+        ],
+      ),
+      padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 10.h),
+      child: content,
+    );
+  }
 
   Widget _heroCard() => Container(
         padding: EdgeInsets.all(17.w),
@@ -369,36 +513,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
               onTap: () => setState(() => answers[index] = option),
             ),
           ),
-        SizedBox(height: 10.h),
-        Row(
-          children: [
-            if (step > 1)
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: () => _goToStep(step - 1),
-                  icon: const Icon(Icons.arrow_back_rounded),
-                  label: const Text('Back'),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFF102C3E),
-                    side: const BorderSide(color: Color(0xFFD8E3E2)),
-                    padding: EdgeInsets.symmetric(vertical: 13.h),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999.r)),
-                  ),
-                ),
-              ),
-            if (step > 1) SizedBox(width: 10.w),
-            Expanded(
-              child: AppButton(
-                title: index == questions.length - 1 ? 'Review answers' : 'Continue',
-                onPressed: answers.containsKey(index) ? () => _goToStep(step + 1) : null,
-                height: 48.h,
-                cornerRadius: 999.r,
-                fontSize: 14.sp,
-              ),
-            ),
-          ],
-        ),
-        SizedBox(height: 14.h),
+        SizedBox(height: 16.h),
         _disclaimer(),
       ],
     );
@@ -567,22 +682,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
           _nextStep('Check official ${stateName ?? 'local'} rules and deadlines before filing.', 4),
           SizedBox(height: 8.h),
           _disclaimer(),
-          SizedBox(height: 18.h),
-          AppButton(
-            title: 'Edit answers',
-            onPressed: () => _goToStep(1),
-            height: 48.h,
-            cornerRadius: 999.r,
-            fontSize: 14.sp,
-          ),
-          Center(
-            child: TextButton.icon(
-              onPressed: () => Get.back(),
-              icon: const Icon(Icons.close_rounded),
-              label: const Text('Done'),
-              style: TextButton.styleFrom(foregroundColor: AppColors.hintColor),
-            ),
-          ),
+
         ],
       );
 
@@ -807,5 +907,159 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
           borderSide: BorderSide(color: AppColors.primary, width: 1.4.w),
         ),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(15.r)),
+      );
+}
+
+class _StatePickerSheet extends StatelessWidget {
+  const _StatePickerSheet({
+    required this.states,
+    required this.selectedState,
+  });
+
+  final List<String> states;
+  final String? selectedState;
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+        top: false,
+        child: FractionallySizedBox(
+          heightFactor: 0.76,
+          child: Container(
+            decoration: BoxDecoration(
+              color: AppColors.scaffoldBgColor,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+              boxShadow: const [
+                BoxShadow(color: Color(0x240E2735), blurRadius: 22, offset: Offset(0, -6)),
+              ],
+            ),
+            child: Column(
+              children: [
+                SizedBox(height: 10.h),
+                Container(
+                  width: 42.w,
+                  height: 5.h,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFBCC9CA),
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.fromLTRB(18.w, 17.h, 18.w, 13.h),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 44.w,
+                        height: 44.w,
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            colors: [Color(0xFF0AD1DB), Color(0xFF087F87)],
+                          ),
+                          borderRadius: BorderRadius.circular(15.r),
+                        ),
+                        child: Icon(Icons.location_on_rounded, color: Colors.white, size: 24.sp),
+                      ),
+                      SizedBox(width: 12.w),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Choose tow location',
+                              style: TextStyle(
+                                color: const Color(0xFF102C3E),
+                                fontSize: 17.sp,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            SizedBox(height: 3.h),
+                            Text(
+                              'Select the state or district where it happened.',
+                              style: TextStyle(color: AppColors.hintColor, fontSize: 11.sp),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: 'Close',
+                        onPressed: () => Navigator.of(context).pop(),
+                        icon: Icon(Icons.close_rounded, color: AppColors.hintColor, size: 20.sp),
+                      ),
+                    ],
+                  ),
+                ),
+                Divider(height: 1, color: const Color(0xFFE4EEEE)),
+                Expanded(
+                  child: ListView.separated(
+                    padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 18.h),
+                    itemCount: states.length,
+                    separatorBuilder: (_, __) => SizedBox(height: 8.h),
+                    itemBuilder: (context, index) {
+                      final state = states[index];
+                      final selected = state == selectedState;
+                      final accent = index.isEven
+                          ? const Color(0xFF087F87)
+                          : const Color(0xFF3288E8);
+                      final tint = index.isEven
+                          ? const Color(0xFFEAFBFC)
+                          : const Color(0xFFEAF3FF);
+
+                      return AnimatedContainer(
+                        duration: const Duration(milliseconds: 180),
+                        decoration: BoxDecoration(
+                          color: selected ? tint : AppColors.white,
+                          borderRadius: BorderRadius.circular(15.r),
+                          border: Border.all(
+                            color: selected ? accent : const Color(0xFFE4EEEE),
+                            width: selected ? 1.4 : 1,
+                          ),
+                        ),
+                        child: Material(
+                          color: Colors.transparent,
+                          borderRadius: BorderRadius.circular(15.r),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(15.r),
+                            onTap: () => Navigator.of(context).pop(state),
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 36.w,
+                                    height: 36.w,
+                                    decoration: BoxDecoration(
+                                      color: tint,
+                                      borderRadius: BorderRadius.circular(11.r),
+                                    ),
+                                    child: Icon(Icons.place_rounded, color: accent, size: 20.sp),
+                                  ),
+                                  SizedBox(width: 12.w),
+                                  Expanded(
+                                    child: Text(
+                                      state,
+                                      style: TextStyle(
+                                        color: const Color(0xFF102C3E),
+                                        fontSize: 14.sp,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ),
+                                  Icon(
+                                    selected ? Icons.check_circle_rounded : Icons.arrow_forward_ios_rounded,
+                                    color: selected ? accent : const Color(0xFF9BAEB0),
+                                    size: selected ? 20.sp : 15.sp,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       );
 }
