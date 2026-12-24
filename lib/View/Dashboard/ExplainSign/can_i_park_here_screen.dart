@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -32,6 +33,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
   GoogleMapController? _mapController;
   LatLng _mapCenter = const LatLng(52.850596, 7.075753);
   String _mapCityLabel = 'Ter Apel';
+  Timer? _citySearchTimer;
 
   @override
   void initState() {
@@ -53,6 +55,27 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
         }
       });
       await _mapController?.animateCamera(CameraUpdate.newLatLng(_mapCenter));
+    } catch (_) {}
+  }
+
+  Future<void> _selectMapLocation(LatLng location) async {
+    _mapCenter = location;
+    await _mapController?.animateCamera(CameraUpdate.newLatLng(location));
+    await _updateCityFromMap();
+  }
+
+  Future<void> _moveMapToCity(String city) async {
+    final query = city.trim();
+    if (query.length < 2) return;
+    try {
+      final matches = await locationFromAddress(query);
+      if (matches.isEmpty || !mounted) return;
+      final location = LatLng(matches.first.latitude, matches.first.longitude);
+      _mapCenter = location;
+      await _mapController?.animateCamera(
+        CameraUpdate.newLatLngZoom(location, 13),
+      );
+      await _updateCityFromMap();
     } catch (_) {}
   }
 
@@ -78,6 +101,8 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
   void dispose() {
     _city.dispose();
     _followUp.dispose();
+    _citySearchTimer?.cancel();
+    _mapController?.dispose();
     super.dispose();
   }
 
@@ -163,6 +188,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                   },
                   onCameraMove: (position) => _mapCenter = position.target,
                   onCameraIdle: _updateCityFromMap,
+                  onTap: _selectMapLocation,
                   zoomControlsEnabled: false,
                   myLocationButtonEnabled: false,
                   compassEnabled: false,
@@ -212,8 +238,15 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             decoration: BoxDecoration(
               color: AppColors.white,
               borderRadius: BorderRadius.vertical(top: Radius.circular(32.r)),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x220C5157),
+                  blurRadius: 16,
+                  offset: Offset(0, -4),
+                ),
+              ],
             ),
-            padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
+            padding: EdgeInsets.fromLTRB(16.w, 9.h, 16.w, 18.h),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -227,7 +260,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                     ),
                   ),
                 ),
-                SizedBox(height: 18.h),
+                SizedBox(height: 12.h),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -236,8 +269,8 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                         'Photograph every sign that applies to this spot.',
                         style: TextStyle(
                           color: const Color(0xFF102C3E),
-                          fontSize: 22.sp,
-                          height: 1.12,
+                          fontSize: 20.sp,
+                          height: 1.1,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -246,11 +279,11 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                     Icon(Icons.auto_awesome_rounded, color: AppColors.primary, size: 27.sp),
                   ],
                 ),
-                SizedBox(height: 18.h),
+                SizedBox(height: 12.h),
                 Text('Parking signs', style: TextStyle(fontSize: 19.sp, fontWeight: FontWeight.w800, color: const Color(0xFF102C3E))),
-          SizedBox(height: 5.h),
+          SizedBox(height: 4.h),
           Text('Add up to 3 photos, including arrows and nearby signs.', style: TextStyle(fontSize: 12.sp, color: AppColors.hintColor)),
-          SizedBox(height: 12.h),
+          SizedBox(height: 9.h),
           Container(
             decoration: BoxDecoration(
               color: AppColors.white,
@@ -291,7 +324,15 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
           TextField(
             controller: _city,
             keyboardType: TextInputType.streetAddress,
-            textInputAction: TextInputAction.next,
+            textInputAction: TextInputAction.search,
+            onSubmitted: _moveMapToCity,
+            onChanged: (value) {
+              _citySearchTimer?.cancel();
+              _citySearchTimer = Timer(
+                const Duration(milliseconds: 850),
+                () => _moveMapToCity(value),
+              );
+            },
             style: TextStyle(
               color: const Color(0xFF102C3E),
               fontSize: 15.sp,
@@ -303,7 +344,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
               suffixIcon: Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.primary, size: 25.sp),
               filled: true,
               fillColor: AppColors.white,
-              contentPadding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 13.h),
+              contentPadding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(18.r),
                 borderSide: const BorderSide(color: Color(0xFFD8E3E2)),
@@ -314,11 +355,11 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
               ),
             ),
           ),
-          SizedBox(height: 14.h),
+          SizedBox(height: 10.h),
           Text('How long do you plan to stay?', style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w800, color: const Color(0xFF102C3E))),
-          SizedBox(height: 8.h),
+          SizedBox(height: 6.h),
           Container(
-            height: 48.h,
+            height: 42.h,
             padding: EdgeInsets.all(3.w),
             decoration: BoxDecoration(
               color: AppColors.white,
@@ -371,13 +412,13 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             padding: EdgeInsets.only(top: 9.h),
             child: Text(_error!, style: TextStyle(color: AppColors.redColor, fontSize: 12.sp)),
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: 12.h),
           if (_loading) const Center(child: CircularProgressIndicator()),
           if (_loading) SizedBox(height: 10.h),
           AppButton(
             title: _loading ? 'Checking signs…' : 'Check parking rules',
             onPressed: _loading ? null : _check,
-            height: 48.h,
+            height: 42.h,
             cornerRadius: 999.r,
           ),
           if (_result != null) ...[
@@ -472,12 +513,12 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
           onTap: onTap,
           borderRadius: BorderRadius.circular(16.r),
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+            padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 6.h),
             child: Row(
               children: [
                 Container(
-                  width: 42.w,
-                  height: 42.w,
+                  width: 38.w,
+                  height: 38.w,
                   decoration: BoxDecoration(
                     color: AppColors.lightPrimary,
                     borderRadius: BorderRadius.circular(13.r),
