@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:towtrackwhiz/Controller/Dashboard/explain_sign_controller.dart';
@@ -30,7 +31,7 @@ class ExplainSignScreen extends StatelessWidget {
             Expanded(
               child: Text(
                 'Your explanations',
-                style: TextStyle(
+                style: GoogleFonts.poppins(
                   color: const Color(0xFF102C3E),
                   fontSize: AppTypography.cardTitleSize.sp,
                   fontWeight: FontWeight.w800,
@@ -130,7 +131,7 @@ class ExplainSignScreen extends StatelessWidget {
                     SizedBox(height: 5.h),
                     Text(
                       'Can I Park Here?',
-                      style: TextStyle(
+                      style: GoogleFonts.poppins(
                         color: Colors.white,
                         fontSize: AppTypography.cardTitleSize.sp,
                         fontWeight: FontWeight.w800,
