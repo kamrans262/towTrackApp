@@ -327,7 +327,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                   'Parking signs',
                   style: GoogleFonts.poppins(
                     fontSize: AppTypography.cardTitleSize.sp,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w500,
                     color: const Color(0xFF102C3E),
                   ),
                 ),
@@ -432,7 +432,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                     'How long do you plan to stay?',
                     style: GoogleFonts.poppins(
                       fontSize: AppTypography.cardTitleSize.sp,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w500,
                       color: const Color(0xFF102C3E),
                     ),
                   ),
