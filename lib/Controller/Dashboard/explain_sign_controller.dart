@@ -76,20 +76,6 @@ class ExplainSignController extends GetxController {
     }
   }
 
-  void openDemoExplanation({
-    required String question,
-    required String explanation,
-  }) {
-    currentExplanation.value = SignExplanationUIModel(
-      question: question,
-      explanation: explanation,
-      disclaimer:
-          'Demo example only. Parking rules vary by location; check the posted signs and official local rules.',
-    );
-    startTypingEffect();
-    Get.to(() => SignExplanationScreen());
-  }
-
   void openHistoryItem(ExplanationHistoryData item) {
     currentExplanation.value = SignExplanationUIModel(
       question: item.question,
