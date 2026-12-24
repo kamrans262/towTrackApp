@@ -69,51 +69,6 @@ class ExplainSignScreen extends StatelessWidget {
             ),
           ),
         ),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 18.w),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Try a demo sign',
-                style: context.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              SizedBox(height: 6.h),
-              Wrap(
-                spacing: 8.w,
-                runSpacing: 4.h,
-                children: [
-                  ActionChip(
-                    label: const Text('No parking schedule'),
-                    onPressed: () => controller.openDemoExplanation(
-                      question: 'What does a weekday no-parking sign mean?',
-                      explanation:
-                          'This example sign prohibits parking during the days and hours printed on it. Outside those hours, parking may still be restricted by another sign, curb marking, permit rule, or local regulation. Check the full sign, including arrows and any nearby panels.',
-                    ),
-                  ),
-                  ActionChip(
-                    label: const Text('2-hour parking'),
-                    onPressed: () => controller.openDemoExplanation(
-                      question: 'How long can I park in a 2-hour zone?',
-                      explanation:
-                          'A 2-hour limit generally means a vehicle may stay for up to two hours during the posted enforcement period. Check when the limit applies and whether permits, meters, street cleaning, or other nearby signs add restrictions.',
-                    ),
-                  ),
-                  ActionChip(
-                    label: const Text('Tow-away zone'),
-                    onPressed: () => controller.openDemoExplanation(
-                      question: 'What does a tow-away sign mean?',
-                      explanation:
-                          'A tow-away notice warns that stopping or parking in the signed area may lead to the vehicle being removed. Look for the exact hours, direction arrows, exceptions, and contact details shown on the sign before deciding where to park.',
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
         Obx(() {
           final history = controller.explanationHistoryModel.value.data;
 
