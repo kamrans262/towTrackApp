@@ -692,51 +692,75 @@ class HomeController extends GetxController {
 
   GoogleMapController? observedMapController;
   final RxSet<Polygon> observedPolygons = <Polygon>{}.obs;
+  final RxBool isObservedPatternsLoading = false.obs;
+  final RxString observedPatternsError = ''.obs;
+  final RxString observedCity = ''.obs;
   final RxMap<String, String> zipRiskMap = <String, String>{}.obs;
   final RxDouble zoom = 12.0.obs;
   Rx<TowingPatternStatModel> towingPatternStatModel = TowingPatternStatModel()
       .obs;
 
   Future<void> loadObservedZones() async {
+    isObservedPatternsLoading.value = true;
+    observedPatternsError.value = '';
     try {
-      final result = await dashboardRepo?.getAllTowingPatterns();
-      if (result == null) return;
-      towingPatternsList.value = result.patterns ?? [];
+      if (initialLat.value == 0 || initialLong.value == 0) {
+        observedPolygons.clear();
+        observedPatternsError.value = 'Location is not available yet.';
+        return;
+      }
+
+      final places = await placemarkFromCoordinates(
+        initialLat.value,
+        initialLong.value,
+      );
+      final place = places.isNotEmpty ? places.first : null;
+      final city = place?.locality?.trim().isNotEmpty == true
+          ? place!.locality!.trim()
+          : place?.subAdministrativeArea?.trim();
+      if (city == null || city.isEmpty) {
+        observedPolygons.clear();
+        observedPatternsError.value = 'Could not identify your city.';
+        return;
+      }
+
+      observedCity.value = city;
+      final result = await dashboardRepo?.getAllTowingPatterns(city: city);
+      towingPatternsList.value = result?.patterns ?? [];
       final Set<Polygon> polygons = {};
 
       for (final pattern in towingPatternsList) {
         final boundary = pattern.boundary;
         if (boundary is! List) continue;
-
         final points = <LatLng>[];
         for (final coordinate in boundary) {
           if (coordinate is! List || coordinate.length < 2) continue;
-
           final latitude = _parseMapCoordinate(coordinate[0]);
           final longitude = _parseMapCoordinate(coordinate[1]);
           if (latitude == null || longitude == null) continue;
-
           points.add(LatLng(latitude, longitude));
         }
-
-        // A polygon needs at least three valid points. Ignore incomplete API data.
         if (points.length < 3) continue;
-
-        polygons.add(
-          Polygon(
-            polygonId: PolygonId(pattern.zipCode ?? ''),
-            points: points,
-            fillColor: getRiskColor(pattern.intensity),
-            strokeColor: Colors.black,
-            strokeWidth: 1,
-            consumeTapEvents: true,
-          ),
-        );
+        polygons.add(Polygon(
+          polygonId: PolygonId(pattern.zipCode ?? ''),
+          points: points,
+          fillColor: getRiskColor(pattern.intensity),
+          strokeColor: Colors.black,
+          strokeWidth: 1,
+          consumeTapEvents: true,
+        ));
       }
 
       observedPolygons.value = polygons;
+      if (polygons.isEmpty) {
+        observedPatternsError.value = 'Towing patterns are not available for $city yet.';
+      }
     } catch (e) {
+      observedPolygons.clear();
+      observedPatternsError.value = 'Could not load towing patterns. Tap to retry.';
       Log.d("loadObservedZones", e.toString());
+    } finally {
+      isObservedPatternsLoading.value = false;
     }
   }
 
@@ -822,7 +846,7 @@ class HomeController extends GetxController {
   Future<void> getTowingPatternStats() async {
     try {
       ToastAndDialog.progressIndicator();
-      final result = await dashboardRepo?.getTowingPatternsStats();
+      final result = await dashboardRepo?.getTowingPatternsStats(city: observedCity.value);
       towingPatternStatModel.value = result!;
     } catch (e, s) {
       Log.d("getTowingPatternStats - HomeController", '$e & $s');
