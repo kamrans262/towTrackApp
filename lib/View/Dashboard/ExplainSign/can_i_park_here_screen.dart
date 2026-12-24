@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
@@ -19,6 +21,9 @@ class CanIParkHereScreen extends StatefulWidget {
 
 class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
   final _picker = ImagePicker();
+  late final Future<Uint8List> _heroBytes = rootBundle
+      .loadString('assets/can_i_park_hero.webp.b64')
+      .then(base64Decode);
   final _repo = DashboardRepo();
   final _city = TextEditingController();
   final _followUp = TextEditingController();
@@ -119,46 +124,41 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
       body: ListView(
         padding: EdgeInsets.only(bottom: 24.h),
         children: [
-          Container(
-            height: 155.h,
-            padding: EdgeInsets.all(20.w),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF08BFC3), Color(0xFF06ADB3)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    'Photograph every sign that applies to this spot. We’ll explain the rules for right now.',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 18.sp,
-                      height: 1.2,
-                      fontWeight: FontWeight.w800,
-                    ),
+          FutureBuilder<Uint8List>(
+            future: _heroBytes,
+            builder: (context, snapshot) {
+              if (!snapshot.hasData) return SizedBox(height: 190.h);
+              return AspectRatio(
+                aspectRatio: 2,
+                child: ClipPath(
+                  clipper: _ParkingHeroClipper(),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Image.memory(snapshot.data!, fit: BoxFit.cover),
+                      Positioned(
+                        left: 28.w,
+                        top: 0,
+                        bottom: 16.h,
+                        right: MediaQuery.of(context).size.width * 0.42,
+                        child: Center(
+                          child: Text(
+                            'Photograph every sign that applies to this spot. We’ll explain the rules for right now.',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 18.sp,
+                              height: 1.2,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                SizedBox(width: 10.w),
-                Container(
-                  width: 80.w,
-                  height: 80.w,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF1769C2),
-                    border: Border.all(color: Colors.white, width: 4.w),
-                    borderRadius: BorderRadius.circular(14.r),
-                  ),
-                  child: Icon(
-                    Icons.local_parking_rounded,
-                    color: Colors.white,
-                    size: 52.sp,
-                  ),
-                ),
-              ],
-            ),
+              );
+            },
+          ),
           ),
           SizedBox(height: 22.h),
           Padding(
@@ -398,4 +398,40 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
     );
   }
 
+}
+
+class _ParkingHeroClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) {
+    final width = size.width;
+    final height = size.height;
+    return Path()
+      ..moveTo(0, 0)
+      ..lineTo(width, 0)
+      ..lineTo(width, height * 0.875)
+      ..cubicTo(
+        width * 0.86, height * 0.89,
+        width * 0.81, height * 0.94,
+        width * 0.70, height * 0.94,
+      )
+      ..cubicTo(
+        width * 0.57, height * 0.95,
+        width * 0.51, height * 0.92,
+        width * 0.43, height * 0.90,
+      )
+      ..cubicTo(
+        width * 0.33, height * 0.87,
+        width * 0.24, height * 0.85,
+        width * 0.16, height * 0.87,
+      )
+      ..cubicTo(
+        width * 0.10, height * 0.88,
+        width * 0.04, height * 0.91,
+        0, height * 0.925,
+      )
+      ..close();
+  }
+
+  @override
+  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
 }
