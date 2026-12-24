@@ -10,6 +10,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/app_button.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/base_scaffold.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/common_app_bar.dart';
+import 'package:towtrackwhiz/Core/Common/Widgets/towtrack_auth_widgets.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 import 'package:towtrackwhiz/Core/Constants/parking_hero_image.dart';
 import 'package:towtrackwhiz/Repository/dashboard_repo.dart';
@@ -123,8 +124,11 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
       body: ListView(
         padding: EdgeInsets.only(bottom: 24.h),
         children: [
-          AspectRatio(
-            aspectRatio: 2,
+          Align(
+            alignment: Alignment.topCenter,
+            heightFactor: 0.95,
+            child: AspectRatio(
+              aspectRatio: 2,
             child: ClipPath(
               clipper: _ParkingHeroClipper(),
               child: Stack(
@@ -151,8 +155,8 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                 ],
               ),
             ),
+            ),
           ),
-          SizedBox(height: 22.h),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Column(
@@ -198,30 +202,12 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             ],
           ),
           SizedBox(height: 16.h),
-          Text('City', style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700, color: AppColors.black)),
-          SizedBox(height: 7.h),
-          TextField(
+          const TowTrackAuthField(
+            heading: 'City',
+            hintText: 'Enter city',
             controller: _city,
-            textCapitalization: TextCapitalization.words,
-            decoration: InputDecoration(
-              hintText: 'Enter city',
-              prefixIcon: Icon(Icons.location_city_rounded, color: AppColors.hintColor),
-              filled: true,
-              fillColor: const Color(0xFFF3F4F6),
-              contentPadding: EdgeInsets.symmetric(vertical: 15.h),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14.r),
-                borderSide: BorderSide.none,
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14.r),
-                borderSide: BorderSide.none,
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14.r),
-                borderSide: BorderSide(color: AppColors.primary, width: 1.3),
-              ),
-            ),
+            keyboardType: TextInputType.streetAddress,
+            textInputAction: TextInputAction.next,
           ),
           SizedBox(height: 18.h),
           Text('How long do you plan to stay?', style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700, color: AppColors.black)),
