@@ -310,7 +310,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                     Expanded(
                       child: Text(
                         'Photograph every sign that applies to this spot.',
-                        style: TextStyle(
+                        style: GoogleFonts.poppins(
                           color: const Color(0xFF102C3E),
                           fontSize: AppTypography.pageTitleSize.sp,
                           height: 1.1,
