@@ -23,12 +23,13 @@ class HeatmapWidget extends GetView<HomeController> {
                 controller.initialLat.value,
                 controller.initialLong.value,
               ),
-              zoom: 13,
+              zoom: controller.heatMapZoom,
             ),
-            onMapCreated: (c) {
-              if (!controller.heatMapControllerCompleter.isCompleted) {
-                controller.heatMapControllerCompleter.complete(c);
-              }
+            onMapCreated: (mapController) {
+              controller.heatMapController = mapController;
+            },
+            onCameraMove: (position) {
+              controller.heatMapZoom = position.zoom;
             },
             onTap: (position) {
               controller.showParkingBottomSheet(position: position);
@@ -58,9 +59,7 @@ class HeatmapWidget extends GetView<HomeController> {
             children: [
               FloatingActionButton.small(
                 heroTag: 'favorites',
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14.r),
-                ),
+                shape: const CircleBorder(),
                 backgroundColor: AppColors.white,
                 elevation: 4,
                 onPressed: () {
@@ -79,9 +78,7 @@ class HeatmapWidget extends GetView<HomeController> {
               SizedBox(height: 8.h),
               FloatingActionButton.small(
                 heroTag: 'zoomInHeatmap',
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14.r),
-                ),
+                shape: const CircleBorder(),
                 backgroundColor: AppColors.white,
                 elevation: 4,
                 onPressed: controller.zoomInHeatmap,
@@ -94,9 +91,7 @@ class HeatmapWidget extends GetView<HomeController> {
               SizedBox(height: 8.h),
               FloatingActionButton.small(
                 heroTag: 'zoomOutHeatmap',
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14.r),
-                ),
+                shape: const CircleBorder(),
                 backgroundColor: AppColors.white,
                 elevation: 4,
                 onPressed: controller.zoomOutHeatmap,
