@@ -73,7 +73,7 @@ class NotificationSettingScreen extends GetView<ProfileController> {
                   Obx(
                     () => Switch(
                       padding: EdgeInsets.zero,
-                      activeColor: AppColors.white,
+                      activeThumbColor: AppColors.white,
                       activeTrackColor: AppColors.primary,
                       inactiveThumbColor: AppColors.greyColor,
                       inactiveTrackColor:
