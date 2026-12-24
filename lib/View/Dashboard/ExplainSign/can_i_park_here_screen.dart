@@ -200,20 +200,20 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                 right: 0,
                 child: Center(
                   child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 7.h),
                     decoration: BoxDecoration(
                       color: AppColors.white,
-                      borderRadius: BorderRadius.circular(24.r),
+                      borderRadius: BorderRadius.circular(20.r),
                       boxShadow: const [
-                        BoxShadow(color: Color(0x25000000), blurRadius: 10, offset: Offset(0, 3)),
+                        BoxShadow(color: Color(0x25000000), blurRadius: 8, offset: Offset(0, 2)),
                       ],
                     ),
                     child: Text(
                       _mapCityLabel,
                       style: TextStyle(
                         color: const Color(0xFF102C3E),
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
@@ -227,10 +227,37 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                   child: Icon(
                     Icons.location_on_rounded,
                     color: AppColors.primary,
-                    size: 46.sp,
+                    size: 34.sp,
                     shadows: const [
                       Shadow(color: Color(0x55000000), blurRadius: 5, offset: Offset(0, 2)),
                     ],
+                  ),
+                ),
+              ),
+              Positioned(
+                top: constraints.maxHeight * 0.12 + 38.h,
+                left: 0,
+                right: 0,
+                child: IgnorePointer(
+                  child: Center(
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 4.h),
+                      decoration: BoxDecoration(
+                        color: AppColors.white,
+                        borderRadius: BorderRadius.circular(16.r),
+                        boxShadow: const [
+                          BoxShadow(color: Color(0x18000000), blurRadius: 6, offset: Offset(0, 2)),
+                        ],
+                      ),
+                      child: Text(
+                        _mapCityLabel,
+                        style: TextStyle(
+                          color: const Color(0xFF102C3E),
+                          fontSize: 11.sp,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -244,13 +271,9 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                 decoration: BoxDecoration(
                   color: AppColors.white,
                   borderRadius: BorderRadius.vertical(top: Radius.circular(32.r)),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x330C5157),
-                      blurRadius: 18,
-                      offset: Offset(0, -5),
-                    ),
-                  ],
+                  border: const Border(
+                    top: BorderSide(color: Color(0x220C5157), width: 1),
+                  ),
                 ),
                 child: SingleChildScrollView(
                   padding: EdgeInsets.fromLTRB(16.w, 9.h, 16.w, 8.h),
@@ -278,7 +301,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                           color: const Color(0xFF102C3E),
                           fontSize: 20.sp,
                           height: 1.1,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w900,
                         ),
                       ),
                     ),
@@ -287,7 +310,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                   ],
                 ),
                 SizedBox(height: 12.h),
-                Text('Parking signs', style: TextStyle(fontSize: 19.sp, fontWeight: FontWeight.w800, color: const Color(0xFF102C3E))),
+                Text('Parking signs', style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w800, color: const Color(0xFF102C3E))),
           SizedBox(height: 4.h),
           Text('Add up to 3 photos, including arrows and nearby signs.', style: TextStyle(fontSize: 12.sp, color: AppColors.hintColor)),
           SizedBox(height: 9.h),
@@ -423,11 +446,11 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
           if (_loading) const Center(child: CircularProgressIndicator()),
           if (_loading) SizedBox(height: 10.h),
           AppButton(
-            title: _loading ? 'Checking signs…' : 'Check parking rules',
+            title: _loading ? 'Checking signs…' : 'Check Parking Rule',
             onPressed: _loading ? null : _check,
             height: 44.h,
             cornerRadius: 999.r,
-            fontSize: 18.sp,
+            fontSize: 20.sp,
           ),
           if (_result != null) ...[
             SizedBox(height: 18.h),
