@@ -78,12 +78,26 @@ class ExplainSignScreen extends StatelessWidget {
 
           return Expanded(
             child: history.isEmpty
-                ? Center(
-              child: Text(
-                Strings.noHistoryFound,
-                style: context.textTheme.titleLarge,
-              ),
-            ) : RefreshIndicator(
+                ? RefreshIndicator(
+                    backgroundColor: AppColors.white,
+                    color: AppColors.primary,
+                    onRefresh: controller.getExplanationHistory,
+                    child: ListView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      children: [
+                        SizedBox(
+                          height: 420.h,
+                          child: Center(
+                            child: Text(
+                              Strings.noHistoryFound,
+                              style: context.textTheme.titleLarge,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                : RefreshIndicator(
               backgroundColor: AppColors.white,
               color: AppColors.primary,
               onRefresh: () => controller.getExplanationHistory(),
