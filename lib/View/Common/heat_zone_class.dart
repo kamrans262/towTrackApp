@@ -55,44 +55,25 @@ class HeatmapWidget extends GetView<HomeController> {
         Positioned(
           top: 132.w,
           right: 10.w,
-          child: Column(
-            children: [
-              FloatingActionButton.small(
-                heroTag: 'refreshHeatmap',
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10.r),
-                ),
-                backgroundColor: AppColors.primary,
-                onPressed: controller.refreshZones,
-                child: const Icon(Icons.refresh, color: AppColors.white),
-              ),
-              SizedBox(height: 3.w),
-              FloatingActionButton.small(
-                heroTag: 'legend',
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10.r),
-                ),
-                backgroundColor: AppColors.primary,
-                onPressed: _showLegend,
-                child: const Icon(Icons.legend_toggle, color: AppColors.white),
-              ),
-              SizedBox(height: 3.w),
-              FloatingActionButton.small(
-                heroTag: 'favorites',
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10.r),
-                ),
-                backgroundColor: AppColors.primary,
-                onPressed: () {
-                  if (controller.isShowingFavorites.value) {
-                    controller.getAllParkingSpots();
-                  } else {
-                    controller.getMyFavouritesSpots();
-                  }
-                },
-                child: const Icon(Icons.star, color: AppColors.white),
-              ),
-            ],
+          child: FloatingActionButton.small(
+            heroTag: 'favorites',
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14.r),
+            ),
+            backgroundColor: AppColors.white,
+            elevation: 4,
+            onPressed: () {
+              if (controller.isShowingFavorites.value) {
+                controller.getAllParkingSpots();
+              } else {
+                controller.getMyFavouritesSpots();
+              }
+            },
+            child: Icon(
+              Icons.star_rounded,
+              color: AppColors.primary,
+              size: 23.sp,
+            ),
           ),
         ),
       ],
