@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:towtrackwhiz/core/Constants/app_strings.dart';
+import 'Core/Common/Widgets/toasts.dart';
 
 import 'Controller/Other/connectivity_controller.dart';
 import 'Core/Notify/notification_service.dart';
@@ -46,6 +47,7 @@ class MyApp extends StatelessWidget {
       builder:
           (_, child) => GetMaterialApp(
             navigatorKey: Get.key,
+            scaffoldMessengerKey: ToastAndDialog.scaffoldMessengerKey,
             title: AppInfo.appTitle,
             getPages: AppPages.pages,
             initialRoute: AppRoute.initial,
