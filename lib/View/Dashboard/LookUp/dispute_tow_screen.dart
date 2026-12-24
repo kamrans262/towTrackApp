@@ -117,7 +117,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
     _disclaimer(),
     SizedBox(height: 14.h),
     AppButton(title: 'Edit answers', height: 48.h, onPressed: () => setState(() => step = 1)),
-    TextButton(onPressed: Get.back, child: const Text('Done')),
+    TextButton(onPressed: () => Get.back(), child: const Text('Done')),
   ]);
 
   Widget _card(String text) => Container(
