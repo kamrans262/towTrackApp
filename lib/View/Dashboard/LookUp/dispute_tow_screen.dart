@@ -46,7 +46,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
     Text('State or district', style: _heading()),
     SizedBox(height: 7.h),
     DropdownButtonFormField<String>(
-      value: stateName,
+      initialValue: stateName,
       decoration: _decoration('Select location'),
       items: states.map((s) => DropdownMenuItem(value: s, child: Text(s))).toList(),
       onChanged: (v) => setState(() => stateName = v),
@@ -68,7 +68,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
   Widget _question() {
     final i = step - 1;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text('Question '+(i + 1).toString()+' of '+questions.length.toString(),
+      Text('Question ${i + 1} of ${questions.length}',
         style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w800, fontSize: 13.sp)),
       SizedBox(height: 8.h),
       ClipRRect(borderRadius: BorderRadius.circular(8.r),
@@ -112,7 +112,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
     _step('Keep the tow receipt, notices, and payment records.'),
     _step('Photograph signs, curb markings, and the location if possible.'),
     _step('Ask the city or tow company for the reason, fee breakdown, and review process.'),
-    _step('Check official '+(stateName ?? 'local')+' rules and deadlines before filing.'),
+    _step('Check official ${stateName ?? 'local'} rules and deadlines before filing.'),
     SizedBox(height: 12.h),
     _disclaimer(),
     SizedBox(height: 14.h),
