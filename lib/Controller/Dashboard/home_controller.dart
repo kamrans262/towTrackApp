@@ -753,6 +753,24 @@ class HomeController extends GetxController {
     return await observedMapControllerCompleter.future;
   }
 
+  Future<void> zoomInHeatmap() async {
+    if (!heatMapControllerCompleter.isCompleted) return;
+    final mapController = await heatMapControllerCompleter.future;
+    final currentZoom = await mapController.getZoomLevel();
+    await mapController.animateCamera(
+      CameraUpdate.zoomTo(currentZoom + 1),
+    );
+  }
+
+  Future<void> zoomOutHeatmap() async {
+    if (!heatMapControllerCompleter.isCompleted) return;
+    final mapController = await heatMapControllerCompleter.future;
+    final currentZoom = await mapController.getZoomLevel();
+    await mapController.animateCamera(
+      CameraUpdate.zoomTo(currentZoom - 1),
+    );
+  }
+
   Future<void> zoomInObserved() async {
     zoom.value += 1;
     final controller = await getObservedMapController();
