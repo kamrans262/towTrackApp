@@ -119,7 +119,13 @@ class DashboardScreen extends GetView<DashboardController> {
                     decoration: BoxDecoration(
                       color: AppColors.white,
                       shape: BoxShape.circle,
-                      border: Border.all(color: const Color(0xFFE2ECEB)),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x1F0C5157),
+                          blurRadius: 10,
+                          offset: Offset(0, 3),
+                        ),
+                      ],
                     ),
                     child: Icon(
                       Icons.notifications_none_rounded,
