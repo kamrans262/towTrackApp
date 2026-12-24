@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:towtrackwhiz/Controller/Auth/auth_controller.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:towtrackwhiz/Core/Utils/log_util.dart';
 import 'package:towtrackwhiz/Model/lookup_res_model.dart';
@@ -35,6 +36,36 @@ class LookupController extends GetxController {
       final result = await dashboardRepo?.getLookups() ?? [];
       if (result.isNotEmpty) {
         lookupList.assignAll([defaultCity, ...result]);
+
+        final currentName = selectedCity.value?.cityName?.trim().toLowerCase();
+        final currentSelection = currentName == null ||
+                currentName.isEmpty ||
+                currentName == Strings.chooseYourCity.toLowerCase()
+            ? null
+            : result.where((city) =>
+                city.cityName?.trim().toLowerCase() == currentName);
+        if (currentSelection != null && currentSelection.isNotEmpty) {
+          selectedCity.value = currentSelection.first;
+          return;
+        }
+
+        final user = Get.isRegistered<AuthController>()
+            ? Get.find<AuthController>().authInfo?.user
+            : null;
+        final locations = <String>[
+          user?.location?.toString() ?? '',
+          user?.streetAddress?.toString() ?? '',
+        ].map((value) => value.trim().toLowerCase()).where((value) => value.isNotEmpty);
+
+        LookupResModel? matchingCity;
+        for (final city in result) {
+          final name = city.cityName?.trim().toLowerCase() ?? '';
+          if (name.isNotEmpty && locations.any((location) => location.contains(name))) {
+            matchingCity = city;
+            break;
+          }
+        }
+        selectedCity.value = matchingCity ?? result.first;
       }
     } catch (e, s) {
       Log.e("getLookupData - LookupController", "$e\n$s");
