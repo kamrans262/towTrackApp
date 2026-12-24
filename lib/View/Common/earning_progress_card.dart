@@ -15,7 +15,7 @@ class EarningProgressCard extends GetView<ProfileController> {
         return const SizedBox.shrink();
       }
 
-      final amount = '\$' + earningResModel.cycleEarning!.toStringAsFixed(2);
+      final amount = '\${earningResModel.cycleEarning!.toStringAsFixed(2)}';
 
       return Container(
         width: double.infinity,
