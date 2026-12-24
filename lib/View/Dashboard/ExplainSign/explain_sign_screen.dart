@@ -332,11 +332,11 @@ class ExplainSignScreen extends StatelessWidget {
                           : 'Sign explanation',
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
+                      style: GoogleFonts.poppins(
                         color: const Color(0xFF102C3E),
                         fontSize: AppTypography.cardTitleSize.sp,
                         height: 1.25,
-                        fontWeight: AppTypography.bold,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                     if (explanation?.isNotEmpty == true) ...[
