@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:geolocator/geolocator.dart';
@@ -420,7 +421,14 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             ),
           ),
           SizedBox(height: 10.h),
-          Text('How long do you plan to stay?', style: TextStyle(fontSize: AppTypography.cardTitleSize.sp, fontWeight: AppTypography.bold, color: const Color(0xFF102C3E))),
+          Text(
+                    'How long do you plan to stay?',
+                    style: GoogleFonts.poppins(
+                      fontSize: AppTypography.cardTitleSize.sp,
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFF102C3E),
+                    ),
+                  ),
           SizedBox(height: 6.h),
           Container(
             height: 42.h,
