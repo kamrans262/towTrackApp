@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/base_scaffold.dart';
+import 'package:towtrackwhiz/Core/Common/Widgets/common_app_bar.dart';
 import 'package:towtrackwhiz/Core/Notify/notification_service.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 
@@ -28,20 +29,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   Widget build(BuildContext context) {
     return BaseScaffold(
       bodyPadding: EdgeInsets.zero,
-      appBar: AppBar(
-        title: Text(
-          "Notifications",
-          style: TextStyle(
-            fontSize: 18.sp,
-            fontWeight: FontWeight.w700,
-            color: AppColors.black,
-          ),
-        ),
-        centerTitle: false,
-        backgroundColor: AppColors.scaffoldBgColor,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-      ),
+      appBar: profileSectionAppBar("Notifications"),
       body: Obx(() {
         final notifications = notificationService.notifications;
 
