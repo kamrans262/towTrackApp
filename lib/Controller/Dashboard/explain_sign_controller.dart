@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:http/http.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/toasts.dart';
+import 'package:towtrackwhiz/Core/Common/Widgets/towtrack_overlay_widgets.dart';
 import 'package:towtrackwhiz/Core/Common/helper.dart';
 import 'package:towtrackwhiz/Core/Constants/app_strings.dart';
 import 'package:towtrackwhiz/Core/Utils/log_util.dart';
@@ -161,27 +162,26 @@ class ExplainSignController extends GetxController {
 
   void showAvatarPicker(BuildContext context) {
     Get.bottomSheet(
-      Container(
-        padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 20.w),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
-        ),
+      TowTrackSheetShell(
+        title: Strings.chooseImg,
+        subtitle: "Select a source for the sign photo",
+        icon: Icons.add_a_photo_outlined,
         child: Column(
-          mainAxisSize: MainAxisSize.min,
           children: [
-            Text(Strings.chooseImg, style: TextStyle(fontSize: 16.sp)),
-            ListTile(
-              leading: Icon(Icons.camera_alt),
-              title: Text(Strings.camera),
+            TowTrackActionTile(
+              icon: Icons.photo_camera_outlined,
+              title: Strings.camera,
+              subtitle: "Take a new photo",
               onTap: () {
                 Get.back();
                 pickImageFromSource(ImageSource.camera);
               },
             ),
-            ListTile(
-              leading: Icon(Icons.photo),
-              title: Text(Strings.gallery),
+            SizedBox(height: 10.h),
+            TowTrackActionTile(
+              icon: Icons.photo_library_outlined,
+              title: Strings.gallery,
+              subtitle: "Choose from your gallery",
               onTap: () {
                 Get.back();
                 pickImageFromSource(ImageSource.gallery);
@@ -190,6 +190,7 @@ class ExplainSignController extends GetxController {
           ],
         ),
       ),
+      isScrollControlled: true,
     );
   }
 
