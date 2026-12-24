@@ -158,14 +158,16 @@ class TowTrackBottomNavigationBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.scaffoldBgColor,
-        border: Border(
-          top: BorderSide(color: Color(0xFFE8EEEE), width: 1),
+    return ClipRRect(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.scaffoldBgColor,
+          border: const Border(
+            top: BorderSide(color: Color(0xFFE8EEEE), width: 1),
+          ),
         ),
-      ),
-      child: SafeArea(
+        child: SafeArea(
         top: false,
         child: BottomNavigationBar(
           currentIndex: selectedIndex,
@@ -230,6 +232,7 @@ class TowTrackBottomNavigationBar extends StatelessWidget {
               label: AppHeadings.profile,
             ),
           ],
+        ),
         ),
       ),
     );
