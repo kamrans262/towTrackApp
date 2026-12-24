@@ -231,7 +231,7 @@ class SignExplanationScreen extends StatelessWidget {
 
   Widget _formattedExplanation(String value) {
     final lines = value.split('\n');
-    final numberPattern = RegExp(r'^(\d+)[.)]\s+(.*));
+    final numberPattern = RegExp(r'^(\d+)[.)]\s+(.*)$');
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
