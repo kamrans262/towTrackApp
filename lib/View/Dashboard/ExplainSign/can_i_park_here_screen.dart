@@ -286,7 +286,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                   ],
                 ),
                 SizedBox(height: 12.h),
-                Text('Parking signs', style: GoogleFonts.poppins(fontSize: 16.sp, fontWeight: FontWeight.w800, color: const Color(0xFF102C3E))),
+                Text('Parking signs', style: GoogleFonts.poppins(fontSize: 16.sp, fontWeight: FontWeight.w700, color: const Color(0xFF102C3E))),
           SizedBox(height: 4.h),
           Text('Add up to 3 photos, including arrows and nearby signs.', style: TextStyle(fontSize: 12.sp, color: AppColors.hintColor)),
           SizedBox(height: 9.h),
@@ -362,7 +362,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             ),
           ),
           SizedBox(height: 10.h),
-          Text('How long do you plan to stay?', style: GoogleFonts.poppins(fontSize: 16.sp, fontWeight: FontWeight.w800, color: const Color(0xFF102C3E))),
+          Text('How long do you plan to stay?', style: GoogleFonts.poppins(fontSize: 16.sp, fontWeight: FontWeight.w700, color: const Color(0xFF102C3E))),
           SizedBox(height: 6.h),
           Container(
             height: 42.h,
