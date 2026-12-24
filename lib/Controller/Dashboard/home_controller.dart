@@ -634,6 +634,15 @@ class HomeController extends GetxController {
             label: "Last updated",
             value: formatter.format(zone.lastUpdated),
           ),
+          SizedBox(height: 12.h),
+          Text(
+            "Patterns based on past reports and public data. Not real-time.",
+            style: TextStyle(
+              color: AppColors.hintColor,
+              fontSize: 11.sp,
+              height: 1.35,
+            ),
+          ),
         ],
       ),
     );
