@@ -90,7 +90,6 @@ flutter:
   assets:
     - .env
     - assets/
-    - assets/can_i_park_hero.webp.b64
     - assets/png/
     - assets/svg/
     - assets/gif/
