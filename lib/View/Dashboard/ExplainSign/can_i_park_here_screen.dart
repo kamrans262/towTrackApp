@@ -195,31 +195,6 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                 tiltGesturesEnabled: false,
               ),
               Positioned(
-                top: 14.h,
-                left: 0,
-                right: 0,
-                child: Center(
-                  child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 7.h),
-                    decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(20.r),
-                      boxShadow: const [
-                        BoxShadow(color: Color(0x25000000), blurRadius: 8, offset: Offset(0, 2)),
-                      ],
-                    ),
-                    child: Text(
-                      _mapCityLabel,
-                      style: TextStyle(
-                        color: const Color(0xFF102C3E),
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              Positioned(
                 top: constraints.maxHeight * 0.12,
                 left: 0,
                 right: 0,
