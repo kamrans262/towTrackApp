@@ -52,7 +52,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
         appBar: profileSectionAppBar('Dispute a Tow'),
         body: ListView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          padding: EdgeInsets.fromLTRB(18.w, 14.h, 18.w, 24.h),
+          padding: EdgeInsets.only(top: 12.h, bottom: 24.h),
           children: [
             if (step > 0 && step <= questions.length) _progressHeader(),
             if (step > questions.length) _summaryHeader(),
@@ -145,55 +145,104 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
         padding: EdgeInsets.all(17.w),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [Color(0xFF0AD1DB), Color(0xFF12B7C2)],
+            colors: [Color(0xFF087F87), Color(0xFF0B9FAA)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
           borderRadius: BorderRadius.circular(22.r),
           boxShadow: const [
-            BoxShadow(
-              color: Color(0x2000AEB8),
-              blurRadius: 16,
-              offset: Offset(0, 6),
-            ),
+            BoxShadow(color: Color(0x26087F87), blurRadius: 16, offset: Offset(0, 6)),
           ],
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Stack(
           children: [
-            Container(
-              width: 46.w,
-              height: 46.w,
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(15.r),
+            Positioned(
+              right: -28.w,
+              top: -26.h,
+              child: Container(
+                width: 116.w,
+                height: 116.w,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.primary.withValues(alpha: 0.18),
+                ),
               ),
-              child: Icon(Icons.fact_check_outlined, color: Colors.white, size: 24.sp),
             ),
-            SizedBox(width: 13.w),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Understand your next steps',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w800,
-                    ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 52.w,
+                  height: 52.w,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.18),
+                    borderRadius: BorderRadius.circular(16.r),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
                   ),
-                  SizedBox(height: 5.h),
-                  Text(
-                    'A short guided review helps you organize the facts and documents related to your tow.',
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.94),
-                      fontSize: 12.sp,
-                      height: 1.35,
-                    ),
+                  child: Icon(Icons.local_shipping_rounded, color: Colors.white, size: 27.sp),
+                ),
+                SizedBox(width: 13.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 5.h),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.17),
+                          borderRadius: BorderRadius.circular(30.r),
+                        ),
+                        child: Text(
+                          'TOW REVIEW GUIDE',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 9.sp,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.7,
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 9.h),
+                      Text(
+                        'Get your tow details in order',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 16.sp,
+                          height: 1.2,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      SizedBox(height: 5.h),
+                      Text(
+                        'Answer a few quick questions and get a useful checklist for what to do next.',
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.94),
+                          fontSize: 11.sp,
+                          height: 1.35,
+                        ),
+                      ),
+                      SizedBox(height: 12.h),
+                      Row(
+                        children: [
+                          Icon(Icons.checklist_rounded, color: const Color(0xFFB9F36B), size: 15.sp),
+                          SizedBox(width: 5.w),
+                          Text(
+                            '6 quick checks',
+                            style: TextStyle(color: Colors.white, fontSize: 10.sp, fontWeight: FontWeight.w700),
+                          ),
+                          SizedBox(width: 12.w),
+                          Icon(Icons.schedule_rounded, color: const Color(0xFFB9F36B), size: 14.sp),
+                          SizedBox(width: 4.w),
+                          Text(
+                            'about 2 min',
+                            style: TextStyle(color: Colors.white, fontSize: 10.sp, fontWeight: FontWeight.w700),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ],
         ),
@@ -209,13 +258,13 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 6.h),
                   decoration: BoxDecoration(
-                    color: AppColors.lightPrimary,
+                    color: const Color(0xFF087F87),
                     borderRadius: BorderRadius.circular(30.r),
                   ),
                   child: Text(
                     'STEP ${step.toString().padLeft(2, '0')}',
                     style: TextStyle(
-                      color: const Color(0xFF087F87),
+                      color: Colors.white,
                       fontSize: 10.sp,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.7,
@@ -235,17 +284,28 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
               ],
             ),
             SizedBox(height: 10.h),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8.r),
-              child: TweenAnimationBuilder<double>(
-                tween: Tween(begin: _progressFrom, end: step / questions.length),
-                duration: const Duration(milliseconds: 380),
-                curve: Curves.easeOutCubic,
-                builder: (context, value, _) => LinearProgressIndicator(
-                  value: value,
-                  minHeight: 6.h,
-                  color: AppColors.primary,
-                  backgroundColor: AppColors.lightPrimary,
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: _progressFrom, end: step / questions.length),
+              duration: const Duration(milliseconds: 380),
+              curve: Curves.easeOutCubic,
+              builder: (context, value, _) => Container(
+                height: 8.h,
+                decoration: BoxDecoration(
+                  color: AppColors.lightPrimary,
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+                child: FractionallySizedBox(
+                  widthFactor: value.clamp(0.0, 1.0),
+                  alignment: Alignment.centerLeft,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF0AD1DB), Color(0xFF50C878)],
+                      ),
+                      borderRadius: BorderRadius.circular(8.r),
+                    ),
+                    child: const SizedBox.expand(),
+                  ),
                 ),
               ),
             ),
@@ -261,9 +321,9 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
         Container(
           padding: EdgeInsets.all(18.w),
           decoration: BoxDecoration(
-            color: AppColors.white,
+            color: const Color(0xFFEAFBFC),
             borderRadius: BorderRadius.circular(20.r),
-            border: Border.all(color: const Color(0xFFE3ECEC)),
+            border: Border.all(color: const Color(0xFFBDEDEF)),
             boxShadow: const [
               BoxShadow(color: Color(0x0C102C3E), blurRadius: 14, offset: Offset(0, 4)),
             ],
@@ -348,72 +408,85 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
     required String value,
     required bool selected,
     required VoidCallback onTap,
-  }) =>
-      AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        curve: Curves.easeOut,
-        decoration: BoxDecoration(
-          color: selected ? AppColors.lightPrimary : AppColors.white,
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(
-            color: selected ? AppColors.primary : const Color(0xFFE2E8E9),
-            width: selected ? 1.5 : 1,
-          ),
-          boxShadow: selected
-              ? const [BoxShadow(color: Color(0x1000AEB8), blurRadius: 10, offset: Offset(0, 3))]
-              : const [],
+  }) {
+    final accent = _answerAccent(value);
+    final tint = _answerTint(value);
+    final icon = value == 'Yes'
+        ? Icons.check_rounded
+        : value == 'No'
+            ? Icons.close_rounded
+            : Icons.help_outline_rounded;
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.easeOutCubic,
+      decoration: BoxDecoration(
+        color: selected ? tint : AppColors.white,
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(
+          color: selected ? accent : const Color(0xFFE2E8E9),
+          width: selected ? 1.6 : 1,
         ),
-        child: Material(
-          color: Colors.transparent,
+        boxShadow: selected
+            ? [BoxShadow(color: accent.withValues(alpha: 0.16), blurRadius: 10, offset: const Offset(0, 3))]
+            : const [],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(16.r),
+        child: InkWell(
+          onTap: onTap,
           borderRadius: BorderRadius.circular(16.r),
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(16.r),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 13.h),
-              child: Row(
-                children: [
-                  AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    width: 23.w,
-                    height: 23.w,
-                    decoration: BoxDecoration(
-                      color: selected ? AppColors.primary : AppColors.white,
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: selected ? AppColors.primary : const Color(0xFFCBD4D6),
-                        width: 1.5,
-                      ),
-                    ),
-                    child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 160),
-                      child: selected
-                          ? Icon(Icons.check_rounded, key: const ValueKey('selected'), color: Colors.white, size: 15.sp)
-                          : const SizedBox.shrink(key: ValueKey('unselected')),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+            child: Row(
+              children: [
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  width: 30.w,
+                  height: 30.w,
+                  decoration: BoxDecoration(
+                    color: selected ? accent : tint,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, color: selected ? Colors.white : accent, size: 17.sp),
+                ),
+                SizedBox(width: 11.w),
+                Expanded(
+                  child: Text(
+                    value,
+                    style: TextStyle(
+                      color: const Color(0xFF102C3E),
+                      fontSize: 14.sp,
+                      fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
                     ),
                   ),
-                  SizedBox(width: 11.w),
-                  Expanded(
-                    child: Text(
-                      value,
-                      style: TextStyle(
-                        color: const Color(0xFF102C3E),
-                        fontSize: 14.sp,
-                        fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                  Icon(
-                    Icons.chevron_right_rounded,
-                    color: selected ? AppColors.primary : const Color(0xFFADB8BB),
-                    size: 21.sp,
-                  ),
-                ],
-              ),
+                ),
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 160),
+                  child: selected
+                      ? Icon(Icons.check_circle_rounded, key: const ValueKey('picked'), color: accent, size: 21.sp)
+                      : Icon(Icons.chevron_right_rounded, key: const ValueKey('open'), color: accent, size: 22.sp),
+                ),
+              ],
             ),
           ),
         ),
-      );
+      ),
+    );
+  }
+
+  Color _answerAccent(String value) {
+    if (value == 'Yes') return const Color(0xFF36A873);
+    if (value == 'No') return const Color(0xFFE66A62);
+    return const Color(0xFFE2A52C);
+  }
+
+  Color _answerTint(String value) {
+    if (value == 'Yes') return const Color(0xFFEAF8EE);
+    if (value == 'No') return const Color(0xFFFFEFED);
+    return const Color(0xFFFFF7DF);
+  }
 
   Widget _summaryHeader() => Padding(
         padding: EdgeInsets.only(bottom: 16.h),
@@ -604,52 +677,68 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
     required String subtitle,
     required bool selected,
     required VoidCallback onTap,
-  }) =>
-      AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        decoration: BoxDecoration(
-          color: selected ? AppColors.lightPrimary : AppColors.white,
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(
-            color: selected ? AppColors.primary : const Color(0xFFE2E8E9),
-            width: selected ? 1.5 : 1,
-          ),
+  }) {
+    final accent = title == 'City' ? const Color(0xFF3288E8) : const Color(0xFFE69A24);
+    final tint = title == 'City' ? const Color(0xFFEAF3FF) : const Color(0xFFFFF5DF);
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.easeOutCubic,
+      decoration: BoxDecoration(
+        color: selected ? tint : AppColors.white,
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(
+          color: selected ? accent : const Color(0xFFE2E8E9),
+          width: selected ? 1.5 : 1,
         ),
-        child: Material(
-          color: Colors.transparent,
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(16.r),
+        child: InkWell(
+          onTap: onTap,
           borderRadius: BorderRadius.circular(16.r),
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(16.r),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 13.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(icon, color: selected ? AppColors.primary : AppColors.hintColor, size: 22.sp),
-                  SizedBox(height: 11.h),
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: const Color(0xFF102C3E),
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w700,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 12.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      width: 37.w,
+                      height: 37.w,
+                      decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(12.r)),
+                      child: Icon(icon, color: accent, size: 21.sp),
                     ),
+                    const Spacer(),
+                    if (selected) Icon(Icons.check_circle_rounded, color: accent, size: 19.sp),
+                  ],
+                ),
+                SizedBox(height: 10.h),
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: const Color(0xFF102C3E),
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w700,
                   ),
-                  SizedBox(height: 3.h),
-                  Text(
-                    subtitle,
-                    maxLines: 2,
-                    style: TextStyle(color: AppColors.hintColor, fontSize: 9.sp, height: 1.25),
-                  ),
-                ],
-              ),
+                ),
+                SizedBox(height: 3.h),
+                Text(
+                  subtitle,
+                  maxLines: 2,
+                  style: TextStyle(color: AppColors.hintColor, fontSize: 9.sp, height: 1.25),
+                ),
+              ],
             ),
           ),
         ),
-      );
+      ),
+    );
+  }
 
   Widget _sectionTitle(String title, {required IconData icon}) => Row(
         children: [
@@ -671,18 +760,18 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
   Widget _disclaimer() => Container(
         padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
         decoration: BoxDecoration(
-          color: const Color(0xFFF6F8F8),
+          color: const Color(0xFFFFF5DF),
           borderRadius: BorderRadius.circular(13.r),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.shield_outlined, color: AppColors.hintColor, size: 17.sp),
+            Icon(Icons.shield_outlined, color: const Color(0xFFCC8E20), size: 17.sp),
             SizedBox(width: 8.w),
             Expanded(
               child: Text(
                 'General information only, not legal advice. Rules vary by location. Check official sources or speak with a legal professional.',
-                style: TextStyle(color: AppColors.hintColor, fontSize: 10.sp, height: 1.35),
+                style: TextStyle(color: const Color(0xFF806B42), fontSize: 10.sp, height: 1.35),
               ),
             ),
           ],
@@ -692,7 +781,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
   InputDecoration _fieldDecoration(String hint) => InputDecoration(
         hintText: hint,
         filled: true,
-        fillColor: AppColors.white,
+        fillColor: AppColors.lightPrimary,
         contentPadding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15.r),
