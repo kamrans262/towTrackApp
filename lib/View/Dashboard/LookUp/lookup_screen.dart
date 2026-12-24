@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/app_button.dart';
@@ -61,11 +62,11 @@ class LookupScreen extends StatelessWidget {
                         Expanded(child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Dispute a Tow', style: TextStyle(
+                            Text('Dispute a Tow', style: GoogleFonts.poppins(
                               color: const Color(0xFF102C3E), fontSize: AppTypography.cardTitleSize.sp, fontWeight: AppTypography.bold)),
                             SizedBox(height: 3.h),
                             Text('Answer a few questions and organize your next steps.',
-                              style: TextStyle(color: const Color(0xFF536873), fontSize: AppTypography.supportingSize.sp, height: 1.3)),
+                              style: GoogleFonts.poppins(color: const Color(0xFF536873), fontSize: AppTypography.supportingSize.sp, height: 1.3)),
                           ],
                         )),
                         Icon(Icons.arrow_forward_ios_rounded, color: AppColors.primary, size: 17.sp),
@@ -118,7 +119,7 @@ class LookupScreen extends StatelessWidget {
                   children: [
                     Text(
                       "Search Official Towed Car Database",
-                      style: TextStyle(
+                      style: GoogleFonts.poppins(
                         color: const Color(0xFF102C3E),
                         fontSize: AppTypography.cardTitleSize.sp,
                         fontWeight: AppTypography.bold,
@@ -127,7 +128,7 @@ class LookupScreen extends StatelessWidget {
                     SizedBox(height: 3.h),
                     Text(
                       "Select your city to be redirected to the official towing website",
-                      style: TextStyle(
+                      style: GoogleFonts.poppins(
                         color: const Color(0xFF536873),
                         fontSize: AppTypography.supportingSize.sp,
                         height: 1.25,
@@ -141,10 +142,10 @@ class LookupScreen extends StatelessWidget {
           SizedBox(height: 15.h),
           Text(
             "Select Your City",
-            style: TextStyle(
+            style: GoogleFonts.poppins(
               color: const Color(0xFF102C3E),
               fontSize: AppTypography.bodySize.sp,
-              fontWeight: AppTypography.semibold,
+              fontWeight: FontWeight.w700,
             ),
           ),
           SizedBox(height: 7.h),
@@ -164,7 +165,7 @@ class LookupScreen extends StatelessWidget {
                   value: city,
                   child: Text(
                     "${city.cityName} ${city.cityCode != null && city.cityCode!.isNotEmpty ? "(${city.cityCode})" : ""}",
-                    style: TextStyle(
+                    style: GoogleFonts.poppins(
                       color: const Color(0xFF102C3E),
                       fontSize: AppTypography.bodySize.sp,
                       fontWeight: AppTypography.semibold,
@@ -229,7 +230,7 @@ class LookupScreen extends StatelessWidget {
               Expanded(
                 child: Text(
                   "Have this information ready:",
-                  style: TextStyle(
+                  style: GoogleFonts.poppins(
                     color: const Color(0xFF102C3E),
                     fontSize: AppTypography.cardTitleSize.sp,
                     fontWeight: AppTypography.bold,
@@ -300,7 +301,7 @@ class LookupScreen extends StatelessWidget {
               SizedBox(width: 10.w),
               Text(
                 "Important Notes",
-                style: TextStyle(
+                style: GoogleFonts.poppins(
                   color: const Color(0xFF9C6500),
                   fontSize: AppTypography.cardTitleSize.sp,
                   fontWeight: AppTypography.bold,
@@ -340,7 +341,7 @@ class LookupScreen extends StatelessWidget {
                   children: [
                     Text(
                       "Other Quick Ways to Find Your Car",
-                      style: TextStyle(
+                      style: GoogleFonts.poppins(
                         color: const Color(0xFF102C3E),
                         fontSize: AppTypography.cardTitleSize.sp,
                         fontWeight: AppTypography.bold,
@@ -349,7 +350,7 @@ class LookupScreen extends StatelessWidget {
                     SizedBox(height: 3.h),
                     Text(
                       "Don't want to go through the site? Try this instead:",
-                      style: TextStyle(
+                      style: GoogleFonts.poppins(
                         color: const Color(0xFF536873),
                         fontSize: AppTypography.supportingSize.sp,
                       ),
@@ -429,7 +430,7 @@ class LookupScreen extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: TextStyle(
+            style: GoogleFonts.poppins(
               color: const Color(0xFF102C3E),
               fontSize: compact ? 12.sp : 13.sp,
               height: 1.22,
