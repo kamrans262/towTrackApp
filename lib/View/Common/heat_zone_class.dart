@@ -17,7 +17,7 @@ class HeatmapWidget extends GetView<HomeController> {
       children: [
         Obx(
           () => GoogleMap(
-            polygons: controller.polygons.value,
+            polygons: controller.polygons,
             initialCameraPosition: CameraPosition(
               target: LatLng(
                 controller.initialLat.value,
