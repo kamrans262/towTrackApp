@@ -35,7 +35,7 @@ class LookupScreen extends StatelessWidget {
 
             return SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
-              padding: EdgeInsets.only(bottom: 18.h),
+              padding: EdgeInsets.only(bottom: 100.h),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
