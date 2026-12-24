@@ -123,8 +123,9 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
             ],
           ),
         ),
-    ],
-  );
+          ],
+        ),
+      );
 
   Widget _start() => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
