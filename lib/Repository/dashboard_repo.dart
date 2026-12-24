@@ -347,6 +347,24 @@ class DashboardRepo extends ApiClient {
     }
   }
 
+  Future<Map<String, dynamic>?> checkParkingSigns({
+    required Map<String, dynamic> fields,
+    required Map<String, String> filePaths,
+  }) async {
+    try {
+      final response = await multipartPost1<Map<String, dynamic>>(
+        endpoint: "parking-signs/check",
+        fields: fields,
+        filePaths: filePaths,
+      );
+      if (response.data != null) return response.data;
+      throw http.ClientException(response.message ?? "Parking check failed");
+    } catch (e) {
+      Log.e("checkParkingSigns: DashboardRepo- ", e.toString());
+      rethrow;
+    }
+  }
+
   Future<TowingPatternsModel?> getAllTowingPatterns() async {
     try {
       var response = await get("towing-patterns");
