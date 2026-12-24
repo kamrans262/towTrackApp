@@ -174,7 +174,7 @@ class HomeScreen extends GetView<HomeController> {
           Expanded(child: _buildReportTowButton()),
           SizedBox(width: 8.w),
           _buildDockAction(
-            icon: Icons.show_chart_rounded,
+            icon: Icons.legend_toggle,
             onTap: _showCurrentLegend,
           ),
         ],
