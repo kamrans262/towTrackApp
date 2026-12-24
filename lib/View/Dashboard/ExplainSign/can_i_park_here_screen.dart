@@ -119,10 +119,46 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
         padding: EdgeInsets.fromLTRB(18.w, 16.h, 18.w, 24.h),
         children: [
           Container(
-            padding: EdgeInsets.all(15.w),
-            decoration: BoxDecoration(color: AppColors.lightPrimary, borderRadius: BorderRadius.circular(18.r)),
-            child: Text('Photograph every sign that applies to this spot. We’ll explain the rules for right now.',
-                style: TextStyle(color: const Color(0xFF173443), fontSize: 13.sp, height: 1.4)),
+            height: 142.h,
+            padding: EdgeInsets.all(18.w),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [Color(0xFF08BFC3), Color(0xFF06ADB3)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(16.r),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Photograph every sign that applies to this spot. We’ll explain the rules for right now.',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 17.sp,
+                      height: 1.24,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                SizedBox(width: 10.w),
+                Container(
+                  width: 76.w,
+                  height: 76.w,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF1769C2),
+                    border: Border.all(color: Colors.white, width: 4.w),
+                    borderRadius: BorderRadius.circular(14.r),
+                  ),
+                  child: Icon(
+                    Icons.local_parking_rounded,
+                    color: Colors.white,
+                    size: 50.sp,
+                  ),
+                ),
+              ],
+            ),
           ),
           SizedBox(height: 18.h),
           Text('Parking signs', style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w800, color: AppColors.black)),
@@ -141,19 +177,29 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
               ]),
           ]),
           SizedBox(height: 10.h),
-          OutlinedButton.icon(
-            onPressed: _photos.length >= 3 ? null : () => _addPhoto(ImageSource.camera),
-            icon: const Icon(Icons.photo_camera_outlined),
-            label: Text(_photos.isEmpty ? 'Take a photo' : 'Add another photo'),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: AppColors.primary,
-              side: BorderSide(color: AppColors.primary.withValues(alpha: .55)),
-              minimumSize: Size.fromHeight(48.h),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14.r)),
-            ),
+          Row(
+            children: [
+              Expanded(
+                child: _photoActionCard(
+                  icon: Icons.photo_camera_outlined,
+                  title: 'Take a photo',
+                  onTap: _photos.length >= 3
+                      ? null
+                      : () => _addPhoto(ImageSource.camera),
+                ),
+              ),
+              SizedBox(width: 12.w),
+              Expanded(
+                child: _photoActionCard(
+                  icon: Icons.photo_outlined,
+                  title: 'Choose from library',
+                  onTap: _photos.length >= 3
+                      ? null
+                      : () => _addPhoto(ImageSource.gallery),
+                ),
+              ),
+            ],
           ),
-          TextButton.icon(onPressed: _photos.length >= 3 ? null : () => _addPhoto(ImageSource.gallery),
-              icon: const Icon(Icons.photo_library_outlined), label: const Text('Choose from library')),
           SizedBox(height: 12.h),
           Text('City', style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700, color: AppColors.black)),
           SizedBox(height: 7.h),
@@ -162,26 +208,63 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             textCapitalization: TextCapitalization.words,
             decoration: InputDecoration(
               hintText: 'Enter city',
-              prefixIcon: const Icon(Icons.location_city_outlined),
+              prefixIcon: Icon(Icons.location_city_rounded, color: AppColors.hintColor),
               filled: true,
-              fillColor: AppColors.white,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(14.r)),
+              fillColor: const Color(0xFFF3F4F6),
+              contentPadding: EdgeInsets.symmetric(vertical: 15.h),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14.r),
+                borderSide: BorderSide.none,
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14.r),
+                borderSide: BorderSide.none,
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14.r),
+                borderSide: BorderSide(color: AppColors.primary, width: 1.3),
+              ),
             ),
           ),
           SizedBox(height: 15.h),
           Text('How long do you plan to stay?', style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700, color: AppColors.black)),
-          Wrap(spacing: 7.w, children: [
-            for (final option in <MapEntry<int, String>>[
-              const MapEntry(30, '30 min'), const MapEntry(120, '2 hours'), const MapEntry(720, 'Overnight'),
-            ])
-              ChoiceChip(
-                label: Text(option.value),
-                selected: _stayMinutes == option.key,
-                onSelected: (_) => setState(() => _stayMinutes = _stayMinutes == option.key ? null : option.key),
-                selectedColor: AppColors.lightPrimary,
-                side: BorderSide(color: _stayMinutes == option.key ? AppColors.primary : AppColors.lightGreyColor),
-              ),
-          ]),
+          Wrap(
+            spacing: 8.w,
+            runSpacing: 8.h,
+            children: [
+              for (final option in <MapEntry<int, String>>[
+                const MapEntry(30, '30 min'),
+                const MapEntry(120, '2 hours'),
+                const MapEntry(720, 'Overnight'),
+              ])
+                ChoiceChip(
+                  label: Text(option.value),
+                  selected: _stayMinutes == option.key,
+                  onSelected: (_) => setState(
+                    () => _stayMinutes =
+                        _stayMinutes == option.key ? null : option.key,
+                  ),
+                  showCheckmark: false,
+                  labelStyle: TextStyle(
+                    color: _stayMinutes == option.key
+                        ? Colors.white
+                        : AppColors.black,
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  selectedColor: AppColors.primary,
+                  backgroundColor: const Color(0xFFFFF4FA),
+                  side: const BorderSide(color: Color(0xFFE9DFE6)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(13.r),
+                  ),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 9.h,
+                  ),
+                ),
+            ],
+          ),
           if (_error != null) Padding(
             padding: EdgeInsets.only(top: 9.h),
             child: Text(_error!, style: TextStyle(color: AppColors.redColor, fontSize: 12.sp)),
@@ -267,4 +350,43 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
       ),
     );
   }
+  Widget _photoActionCard({
+    required IconData icon,
+    required String title,
+    required VoidCallback? onTap,
+  }) {
+    return Material(
+      color: AppColors.white,
+      borderRadius: BorderRadius.circular(18.r),
+      elevation: 5,
+      shadowColor: const Color(0x18000000),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18.r),
+        child: SizedBox(
+          height: 112.h,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, color: AppColors.primary, size: 38.sp),
+              SizedBox(height: 8.h),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 8.w),
+                child: Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: AppColors.black,
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
 }
