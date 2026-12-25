@@ -63,6 +63,9 @@ class DashboardController extends GetxController {
     //   return;
     // }
     homeController?.resetDialogData();
-    Get.dialog(ReportTowActivityDialog(), barrierDismissible: false);
+    // Prefill from the actual GPS marker, not the camera's last panned position.
+    // A user may still open the map picker to report a different location.
+    homeController?.prefillReportLocation();
+    Get.dialog(const ReportTowActivityDialog(), barrierDismissible: false);
   }
 }
