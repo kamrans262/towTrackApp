@@ -65,16 +65,50 @@ class ReportTowActivityDialog extends GetView<HomeController> {
                 ),
               ),
               SizedBox(height: 18.h),
-              AppButton(
-                onPressed: controller.reportTow,
-                title: ActionText.submitReport,
+              Obx(() {
+                final error = controller.reportTowError.value;
+                if (error.isEmpty) return const SizedBox.shrink();
+                return Padding(
+                  padding: EdgeInsets.only(bottom: 12.h),
+                  child: Container(
+                    padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFF1F0),
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(Icons.error_outline_rounded,
+                            color: AppColors.redColor, size: 20.sp),
+                        SizedBox(width: 9.w),
+                        Expanded(
+                          child: Text(
+                            error,
+                            style: TextStyle(
+                              color: AppColors.redColor,
+                              fontSize: AppTypography.supportingSize.sp,
+                              height: 1.35,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }),
+              Obx(() => AppButton(
+                onPressed: controller.isSubmittingTow.value
+                    ? null : controller.reportTow,
+                title: controller.isSubmittingTow.value
+                    ? 'Submitting report…' : ActionText.submitReport,
                 width: double.infinity,
                 height: 50.h,
                 cornerRadius: 25.r,
                 btnColor: AppColors.primary,
                 textColor: AppColors.white,
                 fontSize: AppTypography.buttonSize.sp,
-              ),
+              )),
             ],
           ),
         ),
@@ -137,6 +171,7 @@ class ReportTowActivityDialog extends GetView<HomeController> {
               onChanged: (value) {
                 if (value != null) {
                   controller.selectedType.value = value;
+                  controller.reportTowError.value = '';
                 }
                 controller.isTypeValid.value = true;
               },
@@ -163,6 +198,7 @@ class ReportTowActivityDialog extends GetView<HomeController> {
           child: InkWell(
             onTap: () {
               controller.navigateToPickLoc();
+              controller.reportTowError.value = '';
               controller.isLocationPicked.value = true;
             },
             child: Container(
