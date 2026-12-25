@@ -523,7 +523,7 @@ class HomeController extends GetxController {
         longitude: location.longitude.toString(),
         location: pickedAddress.value,
         date: DateFormat('yyyy-MM-dd').format(DateTime.now()),
-        alertType: selectedType.value!.name,
+        alertType: selectedType.value!.apiValue,
         comments: commentController.text.trim(),
         vehicleId: selectedVehicle.value?.id,
       );
