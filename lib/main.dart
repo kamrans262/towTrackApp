@@ -23,9 +23,10 @@ Future<void> main() async {
       statusBarColor: AppColors.scaffoldBgColor,
       statusBarIconBrightness: Brightness.dark,
       statusBarBrightness: Brightness.light,
-      systemNavigationBarColor: AppColors.scaffoldBgColor,
+      systemNavigationBarColor: AppColors.white,
       systemNavigationBarIconBrightness: Brightness.dark,
-      systemNavigationBarDividerColor: AppColors.scaffoldBgColor,
+      systemNavigationBarDividerColor: AppColors.white,
+      systemNavigationBarContrastEnforced: false,
     ),
   );
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -55,6 +56,12 @@ class MyApp extends StatelessWidget {
             scrollBehavior: ScrollConfiguration.of(context).copyWith(
               overscroll: false,
               physics: const BouncingScrollPhysics(),
+            ),
+            // Paint the Android gesture-navigation inset behind every route.
+            // On Android 15+ the OS ignores systemNavigationBarColor in edge-to-edge mode.
+            builder: (context, child) => ColoredBox(
+              color: AppColors.white,
+              child: child ?? const SizedBox.expand(),
             ),
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.lightTheme,
