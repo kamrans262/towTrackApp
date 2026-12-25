@@ -297,6 +297,16 @@ enum TowEvent {
 }
 
 extension TowEventExtension on TowEvent {
+  // Must match the Laravel alerts.alert_type database enum.
+  String get apiValue {
+    switch (this) {
+      case TowEvent.towTruckSeen:
+        return 'tow_truck_seen';
+      case TowEvent.carBeingTowed:
+        return 'car_being_towed';
+    }
+  }
+
   String get label {
     switch (this) {
       case TowEvent.towTruckSeen:
