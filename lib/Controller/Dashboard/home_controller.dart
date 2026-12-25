@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -44,6 +45,8 @@ class HomeController extends GetxController {
   RxBool isTypeValid = true.obs;
   RxBool isVehicleSelected = true.obs;
   RxBool isLocationPicked = true.obs;
+  final RxBool isSubmittingTow = false.obs;
+  final RxString reportTowError = ''.obs;
   DashboardRepo? dashboardRepo;
   RxBool isGetLocLoading = false.obs;
   RxBool isHeatMapLoading = false.obs;
@@ -375,9 +378,42 @@ class HomeController extends GetxController {
     isLocationPicked.value = true;
     commentController.clear();
     pickedLocation.value = null;
-    selectedVehicle = Rxn<VehiclesListModel>();
-    selectedType = Rxn<TowEvent>();
+    tempLocation.value = null;
+    pickedAddress.value = "Tap on map to get location";
+    selectedVehicle.value = null;
+    selectedType.value = null;
     imagePath.value = Strings.attachFile;
+    isSubmittingTow.value = false;
+    reportTowError.value = '';
+  }
+
+  /// Use the real GPS marker already shown on the home map when starting a report.
+  /// The user can still tap the location field to choose a different spot.
+  Future<void> prefillReportLocation() async {
+    final position = currentMarker.value ??
+        ((initialLat.value != 0 && initialLong.value != 0)
+            ? LatLng(initialLat.value, initialLong.value)
+            : null);
+    if (position == null ||
+        position.latitude == 0 || position.longitude == 0) return;
+
+    pickedLocation.value = position;
+    pickedAddress.value = 'Current location (tap to change)';
+    isLocationPicked.value = true;
+    try {
+      final marks = await placemarkFromCoordinates(
+        position.latitude, position.longitude,
+      );
+      if (pickedLocation.value != position || marks.isEmpty) return;
+      final place = marks.first;
+      final parts = [
+        place.street, place.locality,
+        place.administrativeArea, place.country,
+      ].whereType<String>().where((value) => value.trim().isNotEmpty).toSet();
+      if (parts.isNotEmpty) pickedAddress.value = parts.join(', ');
+    } catch (_) {
+      // GPS coordinates remain selected even if reverse geocoding is offline.
+    }
   }
 
   /// Confirm and set marker
@@ -448,63 +484,66 @@ class HomeController extends GetxController {
   }
 
   Future<void> reportTow() async {
+    if (isSubmittingTow.value) return;
+
+    reportTowError.value = '';
+    final location = pickedLocation.value;
+    isTypeValid.value = selectedType.value != null;
+    isLocationPicked.value = location != null &&
+        location.latitude != 0 && location.longitude != 0;
+
+    if (!isTypeValid.value || !isLocationPicked.value) {
+      reportTowError.value = !isTypeValid.value && !isLocationPicked.value
+          ? 'Choose a tow type and location to submit your report.'
+          : !isTypeValid.value
+              ? 'Please choose the type of towing activity.'
+              : 'Please select a location on the map.';
+      return;
+    }
+
+    final photoPath = imagePath.value;
+    final hasPhoto = photoPath.isNotEmpty && photoPath != Strings.attachFile;
+    if (hasPhoto) {
+      try {
+        if (await File(photoPath).length() > 5 * 1024 * 1024) {
+          reportTowError.value = 'Photo is too large (maximum 5 MB). Please choose a smaller photo, or submit without one.';
+          return;
+        }
+      } catch (_) {
+        reportTowError.value = 'Could not read the attached photo. Please choose it again.';
+        return;
+      }
+    }
+
+    isSubmittingTow.value = true;
     try {
-      // Reset all validations to true
-      isTypeValid.value = true;
-      isLocationPicked.value = true;
-
-      if (pickedLocation.value == null ||
-          pickedLocation.value?.latitude == null ||
-          pickedLocation.value?.longitude == null) {
-        isLocationPicked.value = false;
-      }
-      if (selectedType.value == null) {
-        isTypeValid.value = false;
-      }
-
-      if (!isTypeValid.value || !isLocationPicked.value) {
-        return ToastAndDialog.showCustomSnackBar("Please select all fields");
-      }
-
-      ToastAndDialog.progressIndicator();
-      ReportTowReqModel reportTowReqModel = ReportTowReqModel();
-      if (imagePath.value != Strings.attachFile) {
-        reportTowReqModel.image = imagePath.value;
-      }
-      if (pickedLocation.value != null &&
-          pickedLocation.value?.latitude != null &&
-          pickedLocation.value?.longitude != null) {
-        reportTowReqModel.latitude = pickedLocation.value?.latitude.toString();
-        reportTowReqModel.longitude =
-            pickedLocation.value?.longitude.toString();
-        reportTowReqModel.location = pickedAddress.value;
-      }
-      reportTowReqModel.date = DateFormat("yyyy-MM-dd").format(DateTime.now());
-      if (selectedType.value != null) {
-        reportTowReqModel.alertType = selectedType.value?.name;
-      }
-      reportTowReqModel.comments = commentController.text.trim();
-      reportTowReqModel.vehicleId = selectedVehicle.value?.id;
-      final result = await dashboardRepo?.reportTowApi(
-        model: reportTowReqModel,
+      final report = ReportTowReqModel(
+        image: hasPhoto ? photoPath : null,
+        latitude: location!.latitude.toString(),
+        longitude: location.longitude.toString(),
+        location: pickedAddress.value,
+        date: DateFormat('yyyy-MM-dd').format(DateTime.now()),
+        alertType: selectedType.value!.name,
+        comments: commentController.text.trim(),
+        vehicleId: selectedVehicle.value?.id,
       );
-      if (Get.isDialogOpen ?? false) {
-        Get.close(2);
+      final result = await dashboardRepo?.reportTowApi(model: report);
+      if (result == null || result.status != true) {
+        throw ClientException(result?.message ?? 'Unable to save this report. Please try again.');
       }
-      if (result != null) {
-        ToastAndDialog.showCustomSnackBar(result.message!);
-      }
-      refreshZones();
+
+      if (Get.isDialogOpen == true) Get.back();
+      ToastAndDialog.showCustomSnackBar(
+        result.message ?? 'Tow report created successfully',
+      );
+      unawaited(refreshZones());
     } catch (e) {
-      if (Get.isDialogOpen ?? false) {
-        Get.back();
-      }
-      if (e is ClientException) {
-        ToastAndDialog.showCustomSnackBar(e.message, title: "Error");
-      } else {
-        ToastAndDialog.showCustomSnackBar(e.toString(), title: "Error");
-      }
-      Log.d("reportTow - DashboardController", e.toString());
+      reportTowError.value = e is ClientException
+          ? e.message
+          : 'Could not save the report. Please check your connection and try again.';
+      Log.d('reportTow - HomeController', e.toString());
+    } finally {
+      isSubmittingTow.value = false;
     }
   }
 
