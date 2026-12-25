@@ -61,6 +61,8 @@ class ApiClient {
         'POST',
         Uri.parse(_baseUrl + endpoint),
       );
+      // Laravel should always return JSON validation/authentication errors.
+      request.headers['Accept'] = 'application/json';
 
       // 🔐 Authorization Header
       final token = _authController.accessToken;
