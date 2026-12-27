@@ -365,6 +365,31 @@ class DashboardRepo extends ApiClient {
     }
   }
 
+  Future<void> submitParkingSignFeedback({
+    required String requestId,
+    required int feedback,
+    required String verdict,
+  }) async {
+    try {
+      final response = await post(
+        "parking-signs/feedback",
+        body: {
+          "request_id": requestId,
+          "feedback": feedback,
+          "verdict": verdict,
+        },
+      );
+      if (response.data == null) {
+        throw http.ClientException(
+          response.message ?? "Could not save parking feedback.",
+        );
+      }
+    } catch (e) {
+      Log.e("submitParkingSignFeedback: DashboardRepo- ", e.toString());
+      rethrow;
+    }
+  }
+
   Future<Map<String, dynamic>?> getDisputeTowContent() async {
     try {
       final response = await get("dispute-tow/config");
