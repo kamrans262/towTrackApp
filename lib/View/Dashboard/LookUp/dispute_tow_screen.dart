@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -17,7 +20,7 @@ class DisputeTowScreen extends StatefulWidget {
 }
 
 class _DisputeTowScreenState extends State<DisputeTowScreen> {
-  static const questions = [
+  static const fallbackQuestions = [
     'Was a tow-away or parking restriction sign clearly posted?',
     'Did the posted sign explain the restriction that led to the tow?',
     'Were you charged more than the rate shown or quoted?',
@@ -26,7 +29,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
     'Have you asked the city or tow company for the reason and review process?',
   ];
 
-  static const states = [
+  static const fallbackStates = [
     'Washington DC',
     'Georgia',
     'Texas',
@@ -35,12 +38,50 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
     'California',
   ];
 
+  List<String> questions = List<String>.from(fallbackQuestions);
+  List<String> states = List<String>.from(fallbackStates);
+  Map<String, dynamic> _content = {};
+
   late String? stateName = _defaultTowLocation();
   String? towType;
   int step = 0;
   int _transitionDirection = 1;
   double _progressFrom = 0;
   final answers = <int, String>{};
+
+  @override
+  void initState() {
+    super.initState();
+    _loadDisputeContent();
+  }
+
+  Future<void> _loadDisputeContent() async {
+    try {
+      final decoded = jsonDecode(
+        await rootBundle.loadString('assets/data/dispute_tow_content.json'),
+      );
+      if (decoded is! Map) return;
+      final content = Map<String, dynamic>.from(decoded);
+      final configuredQuestions = content['questions'];
+      final configuredStates = content['states'];
+
+      if (!mounted) return;
+      setState(() {
+        _content = content;
+        if (configuredQuestions is List &&
+            configuredQuestions.whereType<String>().isNotEmpty) {
+          questions = configuredQuestions.whereType<String>().toList();
+        }
+        if (configuredStates is List &&
+            configuredStates.whereType<String>().isNotEmpty) {
+          states = configuredStates.whereType<String>().toList();
+          if (!states.contains(stateName)) stateName = states.first;
+        }
+      });
+    } catch (_) {
+      // Keep the built-in checklist available if the content asset is missing.
+    }
+  }
 
   String _defaultTowLocation() {
     final user = Get.isRegistered<AuthController>()
@@ -627,77 +668,138 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
         ),
       );
 
-  Widget _summary() => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Container(
-            padding: EdgeInsets.all(16.w),
-            decoration: BoxDecoration(
-              color: const Color(0xFFEAF3FF),
-              borderRadius: BorderRadius.circular(18.r),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(Icons.info_outline_rounded, color: const Color(0xFF3288E8), size: 20.sp),
-                SizedBox(width: 9.w),
-                Expanded(
-                  child: Text(
-                    'Your answers organize the details you shared. They do not determine whether the tow can be disputed.',
+  Widget _summary() {
+    final outcomes = _content['outcomes'];
+    final unclear = outcomes is Map ? outcomes['unclear'] : null;
+    final outcome = unclear is Map
+        ? Map<String, dynamic>.from(unclear)
+        : <String, dynamic>{};
+    final resultLabel = outcome['label']?.toString() ?? 'Unclear';
+    final resultDescription = outcome['description']?.toString() ??
+        'Your answers are organized below. Reviewed scoring rules for this location and tow type have not been configured yet, so this checklist cannot determine whether the tow can be disputed.';
+
+    final stateInstructions = _content['state_instructions'];
+    final selectedStateInstructions = stateInstructions is Map
+        ? stateInstructions[stateName]
+        : null;
+    final configuredSteps = selectedStateInstructions is Map
+        ? selectedStateInstructions[towType]
+        : null;
+    final hasStateSteps = configuredSteps is List &&
+        configuredSteps.whereType<String>().isNotEmpty;
+    final generalSteps = _content['general_next_steps'];
+    final steps = hasStateSteps
+        ? configuredSteps.whereType<String>().toList()
+        : generalSteps is List
+            ? generalSteps.whereType<String>().toList()
+            : <String>[];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          padding: EdgeInsets.all(16.w),
+          decoration: BoxDecoration(
+            color: const Color(0xFFFFF5DF),
+            borderRadius: BorderRadius.circular(18.r),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.info_outline_rounded,
+                      color: const Color(0xFFCC8E20), size: 20.sp),
+                  SizedBox(width: 8.w),
+                  Text(
+                    resultLabel,
                     style: GoogleFonts.poppins(
-                      color: const Color(0xFF173443),
-                      fontSize: AppTypography.supportingSize.sp,
-                      height: 1.4,
+                      color: const Color(0xFF76551A),
+                      fontSize: AppTypography.cardTitleSize.sp,
+                      fontWeight: AppTypography.bold,
                     ),
                   ),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(height: 18.h),
-          _sectionTitle('Your answers', icon: Icons.fact_check_outlined),
-          SizedBox(height: 10.h),
-          for (final entry in answers.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))
-            _answerSummary(questions[entry.key], entry.value),
-          SizedBox(height: 16.h),
-          _sectionTitle('General next steps', icon: Icons.task_alt_rounded),
-          SizedBox(height: 10.h),
-          _nextStep('Keep the tow receipt, notices, and payment records.', 1),
-          _nextStep('Photograph signs, curb markings, and the location if possible.', 2),
-          _nextStep('Ask the city or tow company for the reason, fee breakdown, and review process.', 3),
-          _nextStep('Check official ${stateName ?? 'local'} rules and deadlines before filing.', 4),
-          SizedBox(height: 8.h),
-          _disclaimer(),
-          SizedBox(height: 18.h),
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: () => _goToStep(1),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFF087F87),
-                    side: const BorderSide(color: Color(0xFFBDEDEF)),
-                    backgroundColor: AppColors.white,
-                    padding: EdgeInsets.symmetric(vertical: 13.h),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999.r)),
-                  ),
-                  child: Text('Edit answers', style: GoogleFonts.poppins(fontSize: AppTypography.supportingSize.sp, fontWeight: AppTypography.semibold)),
+                ],
+              ),
+              SizedBox(height: 8.h),
+              Text(
+                resultDescription,
+                style: GoogleFonts.poppins(
+                  color: const Color(0xFF5E523B),
+                  fontSize: AppTypography.supportingSize.sp,
+                  height: 1.4,
                 ),
               ),
-              SizedBox(width: 10.w),
-              Expanded(
-                child: AppButton(
-                  title: 'Done',
-                  onPressed: () => Get.back(),
-                  height: 48.h,
-                  cornerRadius: 999.r,
-                  fontSize: AppTypography.buttonSize.sp,
+              SizedBox(height: 10.h),
+              Text(
+                '${stateName ?? 'Location not selected'} · ${towType ?? 'Tow type not selected'} tow',
+                style: GoogleFonts.poppins(
+                  color: const Color(0xFF76551A),
+                  fontSize: AppTypography.captionSize.sp,
+                  fontWeight: AppTypography.semibold,
                 ),
               ),
             ],
           ),
-        ],
-      );
+        ),
+        SizedBox(height: 18.h),
+        _sectionTitle('Your answers', icon: Icons.fact_check_outlined),
+        SizedBox(height: 10.h),
+        for (final entry in answers.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))
+          _answerSummary(questions[entry.key], entry.value),
+        SizedBox(height: 16.h),
+        _sectionTitle(
+          hasStateSteps ? 'Next steps for ${stateName ?? 'your location'}' : 'General next steps',
+          icon: Icons.task_alt_rounded,
+        ),
+        SizedBox(height: 10.h),
+        if (!hasStateSteps)
+          Padding(
+            padding: EdgeInsets.only(bottom: 10.h),
+            child: Text(
+              'State-specific filing instructions and deadlines are not configured yet. Check the official local source before filing.',
+              style: GoogleFonts.poppins(
+                color: AppColors.hintColor,
+                fontSize: AppTypography.supportingSize.sp,
+                height: 1.4,
+              ),
+            ),
+          ),
+        for (var index = 0; index < steps.length; index++)
+          _nextStep(steps[index], index + 1),
+        SizedBox(height: 8.h),
+        _disclaimer(),
+        SizedBox(height: 18.h),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton(
+                onPressed: () => _goToStep(1),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: const Color(0xFF087F87),
+                  side: const BorderSide(color: Color(0xFFBDEDEF)),
+                  backgroundColor: AppColors.white,
+                  padding: EdgeInsets.symmetric(vertical: 13.h),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999.r)),
+                ),
+                child: Text('Edit answers', style: GoogleFonts.poppins(fontSize: AppTypography.supportingSize.sp, fontWeight: AppTypography.semibold)),
+              ),
+            ),
+            SizedBox(width: 10.w),
+            Expanded(
+              child: AppButton(
+                title: 'Done',
+                onPressed: () => Get.back(),
+                height: 48.h,
+                cornerRadius: 999.r,
+                fontSize: AppTypography.buttonSize.sp,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
 
   Widget _answerSummary(String question, String answer) {
     final accent = _answerAccent(answer);
@@ -898,7 +1000,8 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
             SizedBox(width: 8.w),
             Expanded(
               child: Text(
-                'General information only, not legal advice. Rules vary by location. Check official sources or speak with a legal professional.',
+                _content['disclaimer']?.toString() ??
+                    'General information only, not legal advice. Rules vary by location. Check official sources or speak with a legal professional.',
                 style: GoogleFonts.poppins(color: const Color(0xFF806B42), fontSize: AppTypography.eyebrowSize.sp, height: 1.35),
               ),
             ),
