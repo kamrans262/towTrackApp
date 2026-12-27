@@ -734,6 +734,7 @@ class HomeController extends GetxController {
   final RxBool isObservedPatternsLoading = false.obs;
   final RxString observedPatternsError = ''.obs;
   final RxString observedCity = ''.obs;
+  final RxString observedPatternsLastUpdated = ''.obs;
   final RxMap<String, String> zipRiskMap = <String, String>{}.obs;
   final RxDouble zoom = 12.0.obs;
   Rx<TowingPatternStatModel> towingPatternStatModel = TowingPatternStatModel()
@@ -785,6 +786,7 @@ class HomeController extends GetxController {
 
       observedCity.value = city;
       final result = await dashboardRepo?.getAllTowingPatterns(city: city);
+      observedPatternsLastUpdated.value = result?.lastUpdated ?? '';
       towingPatternsList.value = result?.patterns ?? [];
       final Set<Polygon> polygons = {};
 
@@ -807,6 +809,7 @@ class HomeController extends GetxController {
           strokeColor: Colors.black,
           strokeWidth: 1,
           consumeTapEvents: true,
+          onTap: () => _showObservedPatternDetails(pattern, city),
         ));
       }
 
@@ -822,6 +825,122 @@ class HomeController extends GetxController {
     } finally {
       isObservedPatternsLoading.value = false;
     }
+  }
+
+  void _showObservedPatternDetails(Patterns pattern, String city) {
+    final intensity = pattern.intensity?.toLowerCase() ?? 'unknown';
+    final color = switch (intensity) {
+      'high' => Colors.red,
+      'medium' => Colors.orange,
+      'low' => Colors.green,
+      _ => Colors.grey,
+    };
+    final updatedAt = DateTime.tryParse(observedPatternsLastUpdated.value);
+    final updatedLabel = updatedAt == null
+        ? 'Update time unavailable'
+        : 'Updated ${DateFormat('MMM d, yyyy').format(updatedAt.toLocal())}';
+
+    Get.bottomSheet(
+      SafeArea(
+        top: false,
+        child: Container(
+          padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 22.h),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 38.w,
+                  height: 4.h,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFD5DEDF),
+                    borderRadius: BorderRadius.circular(4.r),
+                  ),
+                ),
+              ),
+              SizedBox(height: 18.h),
+              Row(
+                children: [
+                  Icon(Icons.location_on_outlined, color: color, size: 24.sp),
+                  SizedBox(width: 8.w),
+                  Expanded(
+                    child: Text(
+                      'Towing pattern zone',
+                      style: TextStyle(
+                        color: const Color(0xFF102C3E),
+                        fontSize: AppTypography.cardTitleSize.sp,
+                        fontWeight: AppTypography.bold,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: Get.back,
+                    icon: const Icon(Icons.close_rounded),
+                    tooltip: 'Close',
+                  ),
+                ],
+              ),
+              SizedBox(height: 8.h),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(20.r),
+                ),
+                child: Text(
+                  '${intensity[0].toUpperCase()}${intensity.substring(1)} activity',
+                  style: TextStyle(
+                    color: color,
+                    fontSize: AppTypography.bodySize.sp,
+                    fontWeight: AppTypography.bold,
+                  ),
+                ),
+              ),
+              SizedBox(height: 14.h),
+              Text(
+                'City: $city',
+                style: TextStyle(
+                  color: const Color(0xFF102C3E),
+                  fontSize: AppTypography.bodySize.sp,
+                ),
+              ),
+              SizedBox(height: 5.h),
+              Text(
+                'ZIP code: ${pattern.zipCode?.isNotEmpty == true ? pattern.zipCode : 'Not provided'}',
+                style: TextStyle(
+                  color: const Color(0xFF102C3E),
+                  fontSize: AppTypography.bodySize.sp,
+                ),
+              ),
+              SizedBox(height: 10.h),
+              Text(
+                updatedLabel,
+                style: TextStyle(
+                  color: AppColors.hintColor,
+                  fontSize: AppTypography.supportingSize.sp,
+                ),
+              ),
+              SizedBox(height: 14.h),
+              Text(
+                'Patterns based on past reports and public data. Not real-time.',
+                style: TextStyle(
+                  color: AppColors.hintColor,
+                  fontSize: AppTypography.supportingSize.sp,
+                  height: 1.4,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+    );
   }
 
   double? _parseMapCoordinate(dynamic value) {
