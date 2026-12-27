@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -11,6 +9,7 @@ import 'package:towtrackwhiz/Core/Common/Widgets/base_scaffold.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/common_app_bar.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
+import 'package:towtrackwhiz/Repository/dashboard_repo.dart';
 
 class DisputeTowScreen extends StatefulWidget {
   const DisputeTowScreen({super.key});
@@ -57,15 +56,11 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
 
   Future<void> _loadDisputeContent() async {
     try {
-      final decoded = jsonDecode(
-        await rootBundle.loadString('assets/data/dispute_tow_content.json'),
-      );
-      if (decoded is! Map) return;
-      final content = Map<String, dynamic>.from(decoded);
+      final content = await DashboardRepo().getDisputeTowContent();
+      if (!mounted || content == null) return;
       final configuredQuestions = content['questions'];
       final configuredStates = content['states'];
 
-      if (!mounted) return;
       setState(() {
         _content = content;
         if (configuredQuestions is List &&
@@ -79,8 +74,48 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
         }
       });
     } catch (_) {
-      // Keep the built-in checklist available if the content asset is missing.
+      // Keep the built-in checklist and Unclear result if the API is unavailable.
     }
+  }
+
+  String _resolveOutcome() {
+    final scoringRules = _content['scoring_rules'];
+    final stateRules = scoringRules is Map ? scoringRules[stateName] : null;
+    final rules = stateRules is Map ? stateRules[towType] : null;
+    if (rules is! List) return 'unclear';
+
+    for (final rule in rules) {
+      if (rule is! Map) continue;
+      final conditions = rule['answers'];
+      if (conditions is! Map || conditions.isEmpty) continue;
+
+      final matches = conditions.entries.every((entry) {
+        final questionIndex = int.tryParse(entry.key.toString());
+        if (questionIndex == null ||
+            questionIndex < 0 ||
+            questionIndex >= questions.length) {
+          return false;
+        }
+        return answers[questionIndex] == entry.value.toString();
+      });
+      if (!matches) continue;
+
+      final outcomeKey = rule['outcome']?.toString() ?? '';
+      final outcomes = _content['outcomes'];
+      if (outcomes is Map && outcomes[outcomeKey] is Map) {
+        return outcomeKey;
+      }
+    }
+
+    return 'unclear';
+  }
+
+  Map<String, dynamic> _outcomeContent(String outcomeKey) {
+    final outcomes = _content['outcomes'];
+    final outcome = outcomes is Map ? outcomes[outcomeKey] : null;
+    return outcome is Map
+        ? Map<String, dynamic>.from(outcome)
+        : <String, dynamic>{};
   }
 
   String _defaultTowLocation() {
@@ -109,11 +144,13 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
   }
 
   Future<void> _copyDisputeSummary() async {
+    final outcomeKey = _resolveOutcome();
+    final outcome = _outcomeContent(outcomeKey);
     final lines = <String>[
       'Tow dispute preparation checklist',
       'Location: ${stateName ?? 'Not selected'}',
       'Tow type: ${towType ?? 'Not selected'}',
-      'Result: Unclear',
+      'Result: ${outcome['label']?.toString() ?? 'Unclear'}',
       '',
       for (final entry in answers.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))
         '${questions[entry.key]} — ${entry.value}',
@@ -685,14 +722,11 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
       );
 
   Widget _summary() {
-    final outcomes = _content['outcomes'];
-    final unclear = outcomes is Map ? outcomes['unclear'] : null;
-    final outcome = unclear is Map
-        ? Map<String, dynamic>.from(unclear)
-        : <String, dynamic>{};
+    final outcomeKey = _resolveOutcome();
+    final outcome = _outcomeContent(outcomeKey);
     final resultLabel = outcome['label']?.toString() ?? 'Unclear';
     final resultDescription = outcome['description']?.toString() ??
-        'Your answers are organized below. Reviewed scoring rules for this location and tow type have not been configured yet, so this checklist cannot determine whether the tow can be disputed.';
+        'No matching reviewed result rule is configured for this location and tow type, so this checklist cannot determine whether the tow can be disputed.';
 
     final stateInstructions = _content['state_instructions'];
     final selectedStateInstructions = stateInstructions is Map
