@@ -297,13 +297,13 @@ class HomeScreen extends GetView<HomeController> {
             ),
             TowTrackLegendEntry(
               color: Colors.orange,
-              label: 'Yellow · Caution activity',
-              value: '5–9',
+              label: 'Orange · Medium activity',
+              value: '5–14',
             ),
             TowTrackLegendEntry(
               color: Colors.red,
               label: 'Red · High activity',
-              value: '10+',
+              value: '15+',
             ),
           ],
         ),
