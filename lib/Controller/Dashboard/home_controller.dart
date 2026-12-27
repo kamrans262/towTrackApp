@@ -809,7 +809,7 @@ class HomeController extends GetxController {
           strokeColor: Colors.black,
           strokeWidth: 1,
           consumeTapEvents: true,
-          onTap: () => _showObservedPatternDetails(pattern, city),
+          onTap: () => _showObservedPatternDetails(pattern, city!),
         ));
       }
 
