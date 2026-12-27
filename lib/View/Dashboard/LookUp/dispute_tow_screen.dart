@@ -118,7 +118,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
       for (final entry in answers.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))
         '${questions[entry.key]} — ${entry.value}',
     ];
-    await Clipboard.setData(ClipboardData(text: lines.join('\\n')));
+    await Clipboard.setData(ClipboardData(text: lines.join('\n')));
     if (mounted) {
       Get.snackbar('Summary copied', 'You can paste it into a message or note.');
     }
