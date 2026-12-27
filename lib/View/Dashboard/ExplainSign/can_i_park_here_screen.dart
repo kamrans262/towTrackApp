@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
 import 'package:towtrackwhiz/Controller/Auth/auth_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -32,6 +33,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
   final List<XFile> _photos = [];
   int? _stayMinutes = 120;
   bool _loading = false;
+  bool _feedbackLoading = false;
   String? _error;
   Map<String, dynamic>? _result;
   GoogleMapController? _mapController;
@@ -219,7 +221,12 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
       setState(() => _error = 'Enter the city to include local context.');
       return;
     }
-    setState(() { _loading = true; _error = null; _result = null; });
+    setState(() {
+      _loading = true;
+      _error = null;
+      _result = null;
+      _feedback = null;
+    });
     try {
       final response = await _repo.checkParkingSigns(
         fields: {
@@ -232,14 +239,58 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
       );
       if (mounted) {
         setState(() {
-          _result = response?['data'] as Map<String, dynamic>?;
-          if (_result == null) _error = 'Could not confirm the sign rules. Please try again.';
+          final data = response?['data'];
+          _result = data is Map ? Map<String, dynamic>.from(data) : null;
+          final requestId = response?['request_id']?.toString();
+          if (_result != null && requestId != null) {
+            _result!['request_id'] = requestId;
+          }
+          if (_result == null) {
+            _error = 'Could not confirm the sign rules. Please try again.';
+          }
         });
       }
-    } catch (_) {
-      if (mounted) setState(() => _error = 'Could not check these signs right now. Please try again.');
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = e is http.ClientException
+              ? e.message
+              : 'Could not check these signs right now. Please try again.';
+        });
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _submitFeedback(int value) async {
+    final requestId = _result?['request_id']?.toString();
+    if (requestId == null || requestId.isEmpty) {
+      setState(() => _error = 'Feedback could not be attached to this check. Please run it again.');
+      return;
+    }
+
+    setState(() {
+      _feedbackLoading = true;
+      _error = null;
+    });
+    try {
+      await _repo.submitParkingSignFeedback(
+        requestId: requestId,
+        feedback: value,
+        verdict: _result?['verdict']?.toString() ?? 'unclear',
+      );
+      if (mounted) setState(() => _feedback = value);
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = e is http.ClientException
+              ? e.message
+              : 'Could not save feedback. Please try again.';
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _feedbackLoading = false);
     }
   }
 
@@ -631,12 +682,21 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                   const Spacer(),
                   IconButton(
                     tooltip: 'Helpful',
-                    onPressed: () => setState(() => _feedback = 1),
-                    icon: Icon(Icons.thumb_up_alt_outlined, color: _feedback == 1 ? AppColors.primary : AppColors.hintColor),
+                    onPressed: _feedbackLoading ? null : () => _submitFeedback(1),
+                    icon: _feedbackLoading && _feedback == null
+                        ? SizedBox(
+                            width: 18.w,
+                            height: 18.w,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: AppColors.primary,
+                            ),
+                          )
+                        : Icon(Icons.thumb_up_alt_outlined, color: _feedback == 1 ? AppColors.primary : AppColors.hintColor),
                   ),
                   IconButton(
                     tooltip: 'Not helpful',
-                    onPressed: () => setState(() => _feedback = -1),
+                    onPressed: _feedbackLoading ? null : () => _submitFeedback(-1),
                     icon: Icon(Icons.thumb_down_alt_outlined, color: _feedback == -1 ? AppColors.primary : AppColors.hintColor),
                   ),
                 ]),
