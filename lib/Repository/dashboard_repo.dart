@@ -365,6 +365,22 @@ class DashboardRepo extends ApiClient {
     }
   }
 
+  Future<Map<String, dynamic>?> getDisputeTowContent() async {
+    try {
+      final response = await get("dispute-tow/config");
+      final payload = response.data;
+      if (payload is Map && payload['data'] is Map) {
+        return Map<String, dynamic>.from(payload['data'] as Map);
+      }
+      throw http.ClientException(
+        response.message ?? "Dispute a Tow content could not be loaded.",
+      );
+    } catch (e) {
+      Log.e("getDisputeTowContent: DashboardRepo- ", e.toString());
+      rethrow;
+    }
+  }
+
   Future<TowingPatternsModel?> getAllTowingPatterns({String? city}) async {
     try {
       var response = await get("towing-patterns${city == null || city.isEmpty ? "" : "?city=${Uri.encodeQueryComponent(city)}"}");
