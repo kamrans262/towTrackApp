@@ -108,6 +108,22 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
     });
   }
 
+  Future<void> _copyDisputeSummary() async {
+    final lines = <String>[
+      'Tow dispute preparation checklist',
+      'Location: ${stateName ?? 'Not selected'}',
+      'Tow type: ${towType ?? 'Not selected'}',
+      'Result: Unclear',
+      '',
+      for (final entry in answers.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))
+        '${questions[entry.key]} — ${entry.value}',
+    ];
+    await Clipboard.setData(ClipboardData(text: lines.join('\\n')));
+    if (mounted) {
+      Get.snackbar('Summary copied', 'You can paste it into a message or note.');
+    }
+  }
+
   @override
   Widget build(BuildContext context) => BaseScaffold(
         appBar: profileSectionAppBar('Dispute a Tow'),
@@ -770,6 +786,25 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
         SizedBox(height: 8.h),
         _disclaimer(),
         SizedBox(height: 18.h),
+        OutlinedButton.icon(
+          onPressed: _copyDisputeSummary,
+          icon: const Icon(Icons.copy_rounded),
+          label: Text(
+            'Copy answer summary',
+            style: GoogleFonts.poppins(
+              fontSize: AppTypography.supportingSize.sp,
+              fontWeight: AppTypography.semibold,
+            ),
+          ),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: const Color(0xFF087F87),
+            side: const BorderSide(color: Color(0xFFBDEDEF)),
+            backgroundColor: AppColors.white,
+            padding: EdgeInsets.symmetric(vertical: 12.h),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999.r)),
+          ),
+        ),
+        SizedBox(height: 10.h),
         Row(
           children: [
             Expanded(
