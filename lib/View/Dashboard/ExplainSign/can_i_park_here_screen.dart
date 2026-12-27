@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:towtrackwhiz/Controller/Auth/auth_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
@@ -33,8 +35,8 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
   String? _error;
   Map<String, dynamic>? _result;
   GoogleMapController? _mapController;
-  LatLng _mapCenter = const LatLng(52.850596, 7.075753);
-  String _mapCityLabel = 'Ter Apel';
+  LatLng _mapCenter = const LatLng(0, 0);
+  String _mapCityLabel = 'Choose city';
   Timer? _citySearchTimer;
   int _citySearchRevision = 0;
   int _reverseGeocodeRevision = 0;
@@ -47,20 +49,77 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
   }
 
   Future<void> _loadCity() async {
+    String? cityName;
+    LatLng? location;
+
     try {
-      final position = await Geolocator.getCurrentPosition();
-      final places = await placemarkFromCoordinates(position.latitude, position.longitude);
-      final place = places.isNotEmpty ? (places.first.locality ?? places.first.subAdministrativeArea) : null;
-      if (!mounted) return;
-      setState(() {
-        _mapCenter = LatLng(position.latitude, position.longitude);
-        if (place != null && place.trim().isNotEmpty) {
-          _mapCityLabel = place.trim();
-          if (_city.text.isEmpty) _city.text = place.trim();
+      if (await Geolocator.isLocationServiceEnabled()) {
+        var permission = await Geolocator.checkPermission();
+        if (permission == LocationPermission.denied) {
+          permission = await Geolocator.requestPermission();
         }
+        if (permission != LocationPermission.denied &&
+            permission != LocationPermission.deniedForever) {
+          final position = await Geolocator.getCurrentPosition();
+          location = LatLng(position.latitude, position.longitude);
+          final places = await placemarkFromCoordinates(
+            position.latitude,
+            position.longitude,
+          );
+          final place = places.isEmpty
+              ? null
+              : (places.first.locality ?? places.first.subAdministrativeArea);
+          if (place != null && place.trim().isNotEmpty) {
+            cityName = place.trim();
+          }
+        }
+      }
+    } catch (_) {
+      // Try the signed-in user's saved location below.
+    }
+
+    if (location == null && Get.isRegistered<AuthController>()) {
+      final user = Get.find<AuthController>().authInfo?.user;
+      final savedLocation = [
+        user?.location?.toString() ?? '',
+        user?.streetAddress?.toString() ?? '',
+      ].map((value) => value.trim()).firstWhere(
+            (value) => value.isNotEmpty,
+            orElse: () => '',
+          );
+      if (savedLocation.isNotEmpty) {
+        try {
+          final matches = await locationFromAddress(savedLocation);
+          if (matches.isNotEmpty) {
+            location = LatLng(matches.first.latitude, matches.first.longitude);
+            cityName = savedLocation;
+          }
+        } catch (_) {
+          // The user can still enter a city manually.
+        }
+      }
+    }
+
+    if (!mounted) return;
+    if (location == null) {
+      setState(() {
+        _mapCityLabel = 'Choose city';
+        _error = 'Could not detect your location. Enter a city or tap the map.';
       });
-      await _mapController?.animateCamera(CameraUpdate.newLatLng(_mapCenter));
-    } catch (_) {}
+      return;
+    }
+
+    setState(() {
+      _mapCenter = location!;
+      if (cityName != null && cityName!.isNotEmpty) {
+        _mapCityLabel = cityName!;
+        if (_city.text.isEmpty) _city.text = cityName!;
+      }
+      _error = null;
+    });
+    await _mapController?.animateCamera(
+      CameraUpdate.newLatLng(_mapCenter),
+    );
   }
 
   Future<void> _selectMapLocation(LatLng location) async {
