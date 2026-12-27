@@ -1,7 +1,6 @@
 import Flutter
-import UIKit
-import FirebaseCore
 import GoogleMaps
+import UIKit
 
 @main
 @objc class AppDelegate: FlutterAppDelegate {
@@ -9,15 +8,11 @@ import GoogleMaps
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-   if FirebaseApp.app() == nil {
-            FirebaseApp.configure()
-      }
-      
-      // 👇 Initialize Google Maps with API key from Info.plist
-         if let apiKey = Bundle.main.object(forInfoDictionaryKey: "GMSServicesAPIKey") as? String {
-           GMSServices.provideAPIKey(apiKey)
-         }
-      
+    // Google Maps must be initialized before the Flutter plugin creates a map view.
+    if let apiKey = Bundle.main.object(forInfoDictionaryKey: "GMSServicesAPIKey") as? String {
+      GMSServices.provideAPIKey(apiKey)
+    }
+
     GeneratedPluginRegistrant.register(with: self)
     let didLaunch = super.application(
       application,
