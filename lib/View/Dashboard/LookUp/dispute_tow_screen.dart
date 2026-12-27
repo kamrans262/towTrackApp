@@ -40,6 +40,7 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
   List<String> questions = List<String>.from(fallbackQuestions);
   List<String> states = List<String>.from(fallbackStates);
   Map<String, dynamic> _content = {};
+  bool _isContentLoading = true;
 
   late String? stateName = _defaultTowLocation();
   String? towType;
@@ -75,6 +76,8 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
       });
     } catch (_) {
       // Keep the built-in checklist and Unclear result if the API is unavailable.
+    } finally {
+      if (mounted) setState(() => _isContentLoading = false);
     }
   }
 
@@ -208,8 +211,10 @@ class _DisputeTowScreenState extends State<DisputeTowScreen> {
               _disclaimer(),
               SizedBox(height: 12.h),
               AppButton(
-                title: 'Start questions',
-                onPressed: towType == null ? null : () => _goToStep(1),
+                title: _isContentLoading ? 'Loading questions...' : 'Start questions',
+                onPressed: _isContentLoading || towType == null
+                    ? null
+                    : () => _goToStep(1),
                 height: 50.h,
                 cornerRadius: 999.r,
                 fontSize: AppTypography.buttonSize.sp,
