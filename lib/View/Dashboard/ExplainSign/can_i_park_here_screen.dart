@@ -34,6 +34,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
   int? _stayMinutes = 120;
   bool _loading = false;
   bool _feedbackLoading = false;
+  int? _feedbackSubmittingValue;
   String? _error;
   Map<String, dynamic>? _result;
   GoogleMapController? _mapController;
@@ -272,6 +273,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
 
     setState(() {
       _feedbackLoading = true;
+      _feedbackSubmittingValue = value;
       _error = null;
     });
     try {
@@ -290,7 +292,12 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
         });
       }
     } finally {
-      if (mounted) setState(() => _feedbackLoading = false);
+      if (mounted) {
+        setState(() {
+          _feedbackLoading = false;
+          _feedbackSubmittingValue = null;
+        });
+      }
     }
   }
 
@@ -683,7 +690,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                   IconButton(
                     tooltip: 'Helpful',
                     onPressed: _feedbackLoading ? null : () => _submitFeedback(1),
-                    icon: _feedbackLoading && _feedback == null
+                    icon: _feedbackSubmittingValue == 1
                         ? SizedBox(
                             width: 18.w,
                             height: 18.w,
@@ -697,7 +704,16 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                   IconButton(
                     tooltip: 'Not helpful',
                     onPressed: _feedbackLoading ? null : () => _submitFeedback(-1),
-                    icon: Icon(Icons.thumb_down_alt_outlined, color: _feedback == -1 ? AppColors.primary : AppColors.hintColor),
+                    icon: _feedbackSubmittingValue == -1
+                        ? SizedBox(
+                            width: 18.w,
+                            height: 18.w,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: AppColors.primary,
+                            ),
+                          )
+                        : Icon(Icons.thumb_down_alt_outlined, color: _feedback == -1 ? AppColors.primary : AppColors.hintColor),
                   ),
                 ]),
                 SizedBox(height: 8.h),
