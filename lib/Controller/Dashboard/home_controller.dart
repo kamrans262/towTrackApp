@@ -528,8 +528,12 @@ class HomeController extends GetxController {
         vehicleId: selectedVehicle.value?.id,
       );
       final result = await dashboardRepo?.reportTowApi(model: report);
-      if (result == null || result.status != true) {
-        throw ClientException(result?.message ?? 'Unable to save this report. Please try again.');
+      if (result == null ||
+          result.status != true ||
+          result.data?.id == null) {
+        throw ClientException(
+          result?.message ?? 'The server did not confirm that the report was saved.',
+        );
       }
 
       if (Get.isDialogOpen == true) Get.back();
