@@ -1682,7 +1682,7 @@ class HeatZone {
   }
 
   String get colorCategory {
-    if (score >= 10) return 'red';
+    if (score >= 15) return 'red';
     if (score >= 5) return 'yellow';
     return 'green';
   }
