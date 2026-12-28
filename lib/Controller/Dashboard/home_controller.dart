@@ -582,6 +582,7 @@ class HomeController extends GetxController {
   Timer? _refreshTimer;
   StreamSubscription<Position>? _positionSub;
   bool _isStartingLocationWatch = false;
+  bool _hasCenteredOnDeviceLocation = false;
 
   static const refreshInterval = Duration(minutes: 5);
 
@@ -1077,20 +1078,24 @@ class HomeController extends GetxController {
     }
     initialLat.value = point.latitude;
     initialLong.value = point.longitude;
-    currentMarker.value = point;
+    animateMarker(point);
     Log.i(
       'HomeLocation',
       'Device position from $source: ${point.latitude}, ${point.longitude}',
     );
-    unawaited(animateTo(point));
+    if (!_hasCenteredOnDeviceLocation) {
+      unawaited(_centerHomeMapOnDevice(point));
+    }
   }
 
   void onHomeMapCreated(GoogleMapController controller) {
     heatMapController = controller;
     Log.i('HomeLocation', 'Home Google Map controller is ready.');
-    if (hasDeviceLocation) {
-      unawaited(animateTo(LatLng(initialLat.value, initialLong.value)));
-    } else {
+    if (hasDeviceLocation && !_hasCenteredOnDeviceLocation) {
+      unawaited(
+        _centerHomeMapOnDevice(LatLng(initialLat.value, initialLong.value)),
+      );
+    } else if (!hasDeviceLocation) {
       Log.i('HomeLocation', 'Map is ready; waiting for a device GPS fix.');
     }
   }
@@ -1130,7 +1135,8 @@ class HomeController extends GetxController {
     });
   }
 
-  Future<void> animateTo(LatLng pos) async {
+  Future<void> _centerHomeMapOnDevice(LatLng pos) async {
+    if (_hasCenteredOnDeviceLocation) return;
     final controller = heatMapController;
     if (controller == null) {
       Log.i('HomeLocation', 'GPS fix received; map is not ready yet.');
@@ -1140,6 +1146,7 @@ class HomeController extends GetxController {
       await controller.animateCamera(
         CameraUpdate.newCameraPosition(CameraPosition(target: pos, zoom: 13)),
       );
+      _hasCenteredOnDeviceLocation = true;
       Log.i('HomeLocation', 'Home map centered on device GPS.');
     } catch (error, stackTrace) {
       Log.e('HomeLocation', 'Could not center Home map on device GPS: $error');
@@ -1240,7 +1247,11 @@ class HomeController extends GetxController {
   }) async {
     if (hasDeviceLocation) {
       Log.i('HomeLocation', 'Using existing device fix.');
-      unawaited(animateTo(LatLng(initialLat.value, initialLong.value)));
+      if (!_hasCenteredOnDeviceLocation) {
+        unawaited(
+          _centerHomeMapOnDevice(LatLng(initialLat.value, initialLong.value)),
+        );
+      }
       unawaited(_startLocationWatch());
       return;
     }
