@@ -19,15 +19,16 @@ class HeatmapWidget extends GetView<HomeController> {
           () => GoogleMap(
             polygons: controller.polygons,
             initialCameraPosition: CameraPosition(
-              target: LatLng(
-                controller.initialLat.value,
-                controller.initialLong.value,
-              ),
-              zoom: controller.heatMapZoom,
+              // Start zoomed out until the device GPS fix arrives.
+              target: controller.hasDeviceLocation
+                  ? LatLng(
+                      controller.initialLat.value,
+                      controller.initialLong.value,
+                    )
+                  : const LatLng(0, 0),
+              zoom: controller.hasDeviceLocation ? controller.heatMapZoom : 2,
             ),
-            onMapCreated: (mapController) {
-              controller.heatMapController = mapController;
-            },
+            onMapCreated: controller.onHomeMapCreated,
             onCameraMove: (position) {
               controller.heatMapZoom = position.zoom;
             },
