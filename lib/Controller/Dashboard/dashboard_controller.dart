@@ -31,10 +31,24 @@ class DashboardController extends GetxController {
 
   Future<void> firstApiCall() async {
     isDashboardLoading.value = true;
-    await PermissionManager.requestNeedyPermissions();
-    Get.put(SchedulerController());
-    await homeController?.firstApiCall();
-    isDashboardLoading.value = false;
+    try {
+      await PermissionManager.requestNeedyPermissions();
+      if (!Get.isRegistered<SchedulerController>()) {
+        Get.put(SchedulerController());
+      }
+
+      final home = homeController;
+      if (home != null) {
+        await home.firstApiCall().timeout(const Duration(seconds: 20));
+      }
+    } catch (error, stackTrace) {
+      debugPrint('Dashboard startup did not finish: $error');
+      debugPrintStack(stackTrace: stackTrace);
+    } finally {
+      // Keep the dashboard navigation available if location or a startup API
+      // fails, so the user can retry or open another screen.
+      isDashboardLoading.value = false;
+    }
   }
 
   late final List<Widget> pages = [
