@@ -55,6 +55,13 @@ class HomeController extends GetxController {
   RxDouble initialLat = (0.0).obs;
   RxDouble initialLong = (0.0).obs;
 
+  bool get hasDeviceLocation =>
+      !(initialLat.value == 0.0 && initialLong.value == 0.0) &&
+      initialLat.value >= -90 &&
+      initialLat.value <= 90 &&
+      initialLong.value >= -180 &&
+      initialLong.value <= 180;
+
   RxList<VehiclesListModel> vehiclesList = <VehiclesListModel>[].obs;
   RxList<CommunityAlertsModel> allAlertsList = <CommunityAlertsModel>[].obs;
   RxList<Patterns> towingPatternsList = <Patterns>[].obs;
@@ -574,6 +581,7 @@ class HomeController extends GetxController {
 
   Timer? _refreshTimer;
   StreamSubscription<Position>? _positionSub;
+  bool _isStartingLocationWatch = false;
 
   static const refreshInterval = Duration(minutes: 5);
 
@@ -1030,49 +1038,61 @@ class HomeController extends GetxController {
 
   /// ---------------- LOCATION WATCH ----------------
   Future<void> _startLocationWatch() async {
-    // ensure we don't register duplicate streams
-    _positionSub?.cancel();
-
-    final posStream = await Helper.getCurrentLocationStream();
-    if (posStream == null) {
-      // fallback: get single shot location
-      final loc = await Helper.getCurrentLocation();
-      if (loc != null) {
-        initialLat.value = loc.latitude!;
-        initialLong.value = loc.longitude!;
-        final newPoint = LatLng(initialLat.value, initialLong.value);
-        currentMarker.value = newPoint;
-        // animate map if ready
-        // animateTo(newPoint);
+    if (_positionSub != null || _isStartingLocationWatch) return;
+    _isStartingLocationWatch = true;
+    try {
+      final posStream = await Helper.getCurrentLocationStream();
+      if (posStream == null) {
+        Log.e('HomeLocation', 'Could not create the device location stream.');
+        return;
       }
+
+      _positionSub = posStream.listen(
+        (pos) {
+          final point = LatLng(pos.latitude, pos.longitude);
+          _applyDeviceLocation(point, source: 'location stream');
+          if (hasDeviceLocation && smartAlertsEnabled) {
+            _onLocationUpdate(point);
+          }
+        },
+        onError: (Object error, StackTrace stackTrace) {
+          Log.e('HomeLocation', 'Location stream error: $error');
+          Log.e('HomeLocation', stackTrace.toString());
+        },
+        cancelOnError: false,
+      );
+      Log.i('HomeLocation', 'Device location stream subscribed.');
+    } catch (error, stackTrace) {
+      Log.e('HomeLocation', 'Could not start location stream: $error');
+      Log.e('HomeLocation', stackTrace.toString());
+    } finally {
+      _isStartingLocationWatch = false;
+    }
+  }
+
+  void _applyDeviceLocation(LatLng point, {required String source}) {
+    if (point.latitude == 0.0 && point.longitude == 0.0) {
+      Log.w('HomeLocation', 'Ignoring invalid 0,0 position from $source.');
       return;
     }
-
-    // slight delay to avoid subscribe storms
-    await 2.seconds.delay();
-
-    _positionSub = posStream.listen(
-      (pos) {
-        initialLat.value = pos.latitude;
-        initialLong.value = pos.longitude;
-        Log.i(
-          ":::::Current Location:::::",
-          "${initialLat.value}, ${initialLong.value}",
-        );
-        final newPoint = LatLng(initialLat.value, initialLong.value);
-        animateMarker(newPoint);
-
-        // animate camera once map is ready
-        // animateTo(newPoint);
-
-        if (smartAlertsEnabled) {
-          _onLocationUpdate(newPoint);
-        }
-      },
-      onError: (Object error, StackTrace stackTrace) {
-        Log.d('Current location stream', error.toString());
-      },
+    initialLat.value = point.latitude;
+    initialLong.value = point.longitude;
+    currentMarker.value = point;
+    Log.i(
+      'HomeLocation',
+      'Device position from $source: ${point.latitude}, ${point.longitude}',
     );
+    unawaited(animateTo(point));
+  }
+
+  void onHomeMapCreated(GoogleMapController controller) {
+    heatMapController = controller;
+    Log.i('HomeLocation', 'Home Google Map controller is ready.');
+    if (hasDeviceLocation) {
+      unawaited(animateTo(LatLng(initialLat.value, initialLong.value)));
+    } else {
+      Log.i('HomeLocation', 'Map is ready; waiting for a device GPS fix.');
+    }
   }
 
   LatLng? oldPosition;
@@ -1112,11 +1132,18 @@ class HomeController extends GetxController {
 
   Future<void> animateTo(LatLng pos) async {
     final controller = heatMapController;
-    if (controller == null) return;
+    if (controller == null) {
+      Log.i('HomeLocation', 'GPS fix received; map is not ready yet.');
+      return;
+    }
     try {
-      await controller.animateCamera(CameraUpdate.newLatLng(pos));
-    } catch (e) {
-      Log.d("animateTo", e.toString());
+      await controller.animateCamera(
+        CameraUpdate.newCameraPosition(CameraPosition(target: pos, zoom: 13)),
+      );
+      Log.i('HomeLocation', 'Home map centered on device GPS.');
+    } catch (error, stackTrace) {
+      Log.e('HomeLocation', 'Could not center Home map on device GPS: $error');
+      Log.e('HomeLocation', stackTrace.toString());
     }
   }
 
@@ -1211,59 +1238,51 @@ class HomeController extends GetxController {
   Future<void> _ensureLocationAvailable({
     Duration timeout = const Duration(seconds: 6),
   }) async {
-    if (initialLat.value != 0.0 && initialLong.value != 0.0) return;
-
-    // Try to get a single-shot location first
-    try {
-      final single = await Helper.getCurrentLocation();
-      if (single != null &&
-          single.latitude != null &&
-          single.longitude != null) {
-        initialLat.value = single.latitude!;
-        initialLong.value = single.longitude!;
-        final newPoint = LatLng(initialLat.value, initialLong.value);
-        currentMarker.value = newPoint;
-        // animate map if ready
-        // animateTo(newPoint);
-        // also start watch for continuous updates
-        _startLocationWatch();
-        return;
-      }
-    } catch (_) {
-      // ignore
+    if (hasDeviceLocation) {
+      Log.i('HomeLocation', 'Using existing device fix.');
+      unawaited(animateTo(LatLng(initialLat.value, initialLong.value)));
+      unawaited(_startLocationWatch());
+      return;
     }
 
-    // If not obtained, start watch and wait for first event up to timeout
     try {
-      await _startLocationWatch(); // this registers the stream
-      final completer = Completer<void>();
-      final sub = _positionSub;
-      final timer = Timer(timeout, () {
-        if (!completer.isCompleted) completer.complete();
-      });
-
-      // If subscription already has value via listen, we should return quickly.
-      // Wait until initialLat/Long updated or timeout.
-      void check() {
-        if (initialLat.value != 0.0 && initialLong.value != 0.0) {
-          if (!completer.isCompleted) completer.complete();
-        }
+      final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      Log.i('HomeLocation', 'Location services enabled: $serviceEnabled');
+      if (!serviceEnabled) {
+        Log.e('HomeLocation', 'Device location services are disabled.');
+        return;
       }
 
-      // poll small interval to detect update
-      final poll = Timer.periodic(const Duration(milliseconds: 200), (_) {
-        check();
-        // if (initialLat.value != 0.0 && initialLong.value != 0.0) {
-        //   poll.cancel();
-        // }
-      });
+      var permission = await Geolocator.checkPermission();
+      Log.i('HomeLocation', 'Location permission: $permission');
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+        Log.i('HomeLocation', 'Location permission after request: $permission');
+      }
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.deniedForever) {
+        Log.e(
+          'HomeLocation',
+          'Cannot get device GPS: permission is $permission.',
+        );
+        return;
+      }
 
-      await completer.future;
-      timer.cancel();
-      poll.cancel();
-      sub; // avoid analyzer unused
-    } catch (_) {
-      // ignore - if still not available we'll proceed with zeros but avoid calling API earlier
+      final position = await Geolocator.getCurrentPosition(
+        locationSettings: LocationSettings(
+          accuracy: LocationAccuracy.high,
+          timeLimit: timeout,
+        ),
+      );
+      _applyDeviceLocation(
+        LatLng(position.latitude, position.longitude),
+        source: 'one-time GPS request',
+      );
+      unawaited(_startLocationWatch());
+    } catch (error, stackTrace) {
+      Log.e('HomeLocation', 'Could not get current device GPS: $error');
+      Log.e('HomeLocation', stackTrace.toString());
+      unawaited(_startLocationWatch());
     }
   }
 
