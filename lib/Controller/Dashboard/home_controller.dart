@@ -430,44 +430,28 @@ class HomeController extends GetxController {
 
   Future<void> navigateToPickLoc() async {
     tempLocation.value = null;
-    isGetLocLoading.value = true;
 
-    LocationModel? pos;
+    // Opening the picker must not wait for GPS. iOS may deny or delay a
+    // location request, but the user can still choose a point on the map.
+    final picked = pickedLocation.value;
+    final hasCurrentLocation = initialLat.value != 0 && initialLong.value != 0;
+    final target = picked ??
+        (hasCurrentLocation
+            ? LatLng(initialLat.value, initialLong.value)
+            : null);
 
-    if (pickedLocation.value != null) {
-      pos = LocationModel(
-        latitude: pickedLocation.value!.latitude,
-        longitude: pickedLocation.value!.longitude,
-      );
-      // pre-fill preview marker
-      tempLocation.value = pickedLocation.value;
-    } else if (initialLat.value == 0.0 || initialLong.value == 0.0) {
-      // Try to get a single current location if initial is zero
-      final loc = await Helper.getCurrentLocation();
-      if (loc != null) {
-        pos = loc;
-      } else {
-        // fallback to some sensible default (e.g., center of city) if you want.
-        pos = LocationModel(latitude: 0.0, longitude: 0.0);
-      }
-    } else {
-      pos = LocationModel(
-        latitude: initialLat.value,
-        longitude: initialLong.value,
-      );
+    if (target != null) {
+      tempLocation.value = target;
     }
 
-    Get.to(
-          () =>
-          MapPickerScreen(
-            initialCameraPos: CameraPosition(
-              target: LatLng(pos!.latitude!, pos.longitude!),
-              zoom: 12,
-            ),
-          ),
-    );
-
     isGetLocLoading.value = false;
+    Get.to(
+      () => MapPickerScreen(
+        initialCameraPos: target == null
+            ? null
+            : CameraPosition(target: target, zoom: 12),
+      ),
+    );
   }
 
   Future<List<VehiclesListModel>> getVehicleList() async {
