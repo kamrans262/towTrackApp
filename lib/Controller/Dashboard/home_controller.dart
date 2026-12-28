@@ -1064,23 +1064,28 @@ class HomeController extends GetxController {
     // slight delay to avoid subscribe storms
     await 2.seconds.delay();
 
-    _positionSub = posStream.listen((pos) {
-      initialLat.value = pos.latitude;
-      initialLong.value = pos.longitude;
-      Log.i(
-        ":::::Current Location:::::",
-        "${initialLat.value}, ${initialLong.value}",
-      );
-      final newPoint = LatLng(initialLat.value, initialLong.value);
-      animateMarker(newPoint);
+    _positionSub = posStream.listen(
+      (pos) {
+        initialLat.value = pos.latitude;
+        initialLong.value = pos.longitude;
+        Log.i(
+          ":::::Current Location:::::",
+          "${initialLat.value}, ${initialLong.value}",
+        );
+        final newPoint = LatLng(initialLat.value, initialLong.value);
+        animateMarker(newPoint);
 
-      // animate camera once map is ready
-      // animateTo(newPoint);
+        // animate camera once map is ready
+        // animateTo(newPoint);
 
-      if (smartAlertsEnabled) {
-        _onLocationUpdate(newPoint);
-      }
-    });
+        if (smartAlertsEnabled) {
+          _onLocationUpdate(newPoint);
+        }
+      },
+      onError: (Object error, StackTrace stackTrace) {
+        Log.d('Current location stream', error.toString());
+      },
+    );
   }
 
   LatLng? oldPosition;
