@@ -110,8 +110,11 @@ class HomeController extends GetxController {
 
   /// First-call helper — ensures we have a location before doing heavy work.
   Future<void> firstApiCall() async {
+    Log.i('Dashboard startup', 'Waiting for a location fix');
     await _ensureLocationAvailable(timeout: const Duration(seconds: 8));
+    Log.i('Dashboard startup', 'Refreshing map data');
     await refreshZones();
+    Log.i('Dashboard startup', 'Map data refresh finished');
   }
 
   /// Improved clustering with non-overlapping zones
@@ -1185,9 +1188,13 @@ class HomeController extends GetxController {
       _refreshTimer = Timer.periodic(refreshInterval, (_) => refreshZones());
 
       // Always fetch new alerts from API (make sure location is available)
+      Log.i('Dashboard startup', 'Fetching live alerts');
       await getMapAlertList();
+      Log.i('Dashboard startup', 'Fetching towing patterns');
       await loadObservedZones();
+      Log.i('Dashboard startup', 'Fetching public parking spots');
       await getAllParkingSpots();
+      Log.i('Dashboard startup', 'All startup data requests finished');
 
       // Build clusters & polygons defensively
       zones.assignAll(clusterAlerts(allAlertsList));
