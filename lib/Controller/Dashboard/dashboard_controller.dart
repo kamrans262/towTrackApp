@@ -45,8 +45,8 @@ class DashboardController extends GetxController {
       debugPrint('Dashboard startup did not finish: $error');
       debugPrintStack(stackTrace: stackTrace);
     } finally {
-      // Keep the dashboard navigation available if location or a startup API
-      // fails, so the user can retry or open another screen.
+      // A timed-out map request must not leave the Home tab behind a spinner.
+      homeController?.isHeatMapLoading.value = false;
       isDashboardLoading.value = false;
     }
   }
