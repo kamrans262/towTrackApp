@@ -99,8 +99,7 @@ class AuthController extends GetxController {
         authInfo = AuthResponseModel.fromJson(userData);
         if (authInfo != null) {
           isLoggedIn.value = true;
-          Log.d("AUTH TOKEN: -", authInfo?.toJson().toString());
-        }
+              }
       }
       //  else {
       //   await logout(justToClear: false);
