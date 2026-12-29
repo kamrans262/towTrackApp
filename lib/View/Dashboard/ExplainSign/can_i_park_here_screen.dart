@@ -215,7 +215,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
     }
   }
 
-  Future<void> _check() async {
+  Future<void> _check({bool isFollowUp = false}) async {
     FocusScope.of(context).unfocus();
     if (_photos.isEmpty) {
       setState(() => _error = 'Add at least one clear photo of the parking signs.');
@@ -228,8 +228,10 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
     setState(() {
       _loading = true;
       _error = null;
-      _result = null;
-      _feedback = null;
+      if (!isFollowUp) {
+        _result = null;
+        _feedback = null;
+      }
     });
     try {
       final response = await _repo.checkParkingSigns(
@@ -796,14 +798,18 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                   textInputAction: TextInputAction.send,
                   onChanged: (_) => setState(() {}),
                   onSubmitted: (_) {
-                    if (_followUp.text.trim().isNotEmpty) _check();
+                    if (_followUp.text.trim().isNotEmpty) {
+                      _check(isFollowUp: true);
+                    }
                   },
                   decoration: InputDecoration(
                     hintText: 'Ask a follow-up question',
                     filled: true,
                     fillColor: AppColors.lightPrimary,
                     suffixIcon: IconButton(
-                      onPressed: _loading || _followUp.text.trim().isEmpty ? null : _check,
+                      onPressed: _loading || _followUp.text.trim().isEmpty
+                          ? null
+                          : () => _check(isFollowUp: true),
                       icon: Icon(Icons.send_rounded, color: AppColors.primary),
                     ),
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(14.r), borderSide: BorderSide.none),
