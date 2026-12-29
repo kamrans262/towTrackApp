@@ -10,6 +10,7 @@ import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../Controller/Dashboard/dashboard_controller.dart';
+import '../../View/Dashboard/ExplainSign/can_i_park_here_screen.dart';
 
 
 class TowTrackNotification {
@@ -248,6 +249,11 @@ class NotificationService {
   /// Handle notification click
   Future<void> _onSelectNotification(NotificationResponse response) async {
     debugPrint("👉 Notification Clicked: ${response.payload}");
+
+    if (response.payload == 'parking_stay_reminder') {
+      Get.to(() => const CanIParkHereScreen());
+      return;
+    }
 
     if (response.payload != null && response.payload!.isNotEmpty) {
       try {
