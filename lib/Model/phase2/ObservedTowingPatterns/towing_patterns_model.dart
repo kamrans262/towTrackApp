@@ -55,25 +55,49 @@ Patterns patternsFromJson(String str) => Patterns.fromJson(json.decode(str));
 String patternsToJson(Patterns data) => json.encode(data.toJson());
 class Patterns {
   Patterns({
-      this.zipCode, 
-      this.intensity, 
-      this.boundary,});
+    this.zipCode,
+    this.intensity,
+    this.boundary,
+    this.reportCount,
+    this.communityReportCount,
+    this.publicReportCount,
+    this.peakPeriod,
+    this.windowDays,
+  });
 
   Patterns.fromJson(dynamic json) {
     zipCode = json['zip_code'];
     intensity = json['intensity'];
     boundary = json['boundary'];
+    reportCount = _toInt(json['report_count']);
+    communityReportCount = _toInt(json['community_report_count']);
+    publicReportCount = _toInt(json['public_report_count']);
+    peakPeriod = json['peak_period'];
+    windowDays = _toInt(json['window_days']);
   }
+
   String? zipCode;
   String? intensity;
   dynamic boundary;
+  int? reportCount;
+  int? communityReportCount;
+  int? publicReportCount;
+  String? peakPeriod;
+  int? windowDays;
 
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['zip_code'] = zipCode;
-    map['intensity'] = intensity;
-    map['boundary'] = boundary;
-    return map;
+  Map<String, dynamic> toJson() => {
+        'zip_code': zipCode,
+        'intensity': intensity,
+        'boundary': boundary,
+        'report_count': reportCount,
+        'community_report_count': communityReportCount,
+        'public_report_count': publicReportCount,
+        'peak_period': peakPeriod,
+        'window_days': windowDays,
+      };
+
+  int? _toInt(dynamic value) {
+    if (value is num) return value.toInt();
+    return int.tryParse(value?.toString() ?? '');
   }
-
 }
