@@ -9,6 +9,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../Controller/Auth/auth_controller.dart';
 import '../../Controller/Dashboard/dashboard_controller.dart';
 import '../../View/Dashboard/ExplainSign/can_i_park_here_screen.dart';
 
@@ -157,6 +158,14 @@ class NotificationService {
     // Foreground messages
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       debugPrint("🔥 Foreground FCM: ${message.data}");
+      final notificationPreference =
+          Get.isRegistered<AuthController>()
+              ? Get.find<AuthController>().authInfo?.user?.isNotify
+              : null;
+      if (notificationPreference == false) {
+        debugPrint("🔕 Skipping foreground notification: disabled in app settings");
+        return;
+      }
       _showNotificationFromFcm(message);
     });
 
