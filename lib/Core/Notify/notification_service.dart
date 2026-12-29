@@ -6,6 +6,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:timezone/data/latest.dart' as tzdata;
+import 'package:timezone/timezone.dart' as tz;
 
 import '../../Controller/Dashboard/dashboard_controller.dart';
 
@@ -209,6 +211,38 @@ class NotificationService {
 
     debugPrint("📩 Local Notification Shown: title=$title, body=$body");
     debugPrint("📩 Local Notification Shown: Data::${message.data}");
+  }
+
+  Future<void> scheduleParkingReminder({
+    required int id,
+    required DateTime scheduledAt,
+    required String title,
+    required String body,
+  }) async {
+    tzdata.initializeTimeZones();
+    final scheduledDate = tz.TZDateTime.from(scheduledAt.toUtc(), tz.UTC);
+    if (!scheduledDate.isAfter(tz.TZDateTime.now(tz.UTC))) {
+      throw ArgumentError('Parking reminder time must be in the future.');
+    }
+
+    await _flutterLocalNotificationsPlugin.zonedSchedule(
+      id,
+      title,
+      body,
+      scheduledDate,
+      const NotificationDetails(
+        android: AndroidNotificationDetails(
+          'default_channel',
+          'General Notifications',
+          channelDescription: 'Used for general notifications and reminders',
+          importance: Importance.high,
+          priority: Priority.high,
+        ),
+        iOS: DarwinNotificationDetails(),
+      ),
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      payload: 'parking_stay_reminder',
+    );
   }
 
   /// Handle notification click
