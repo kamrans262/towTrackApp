@@ -462,7 +462,14 @@ class ProfileController extends GetxController {
         toggleValue: value == true ? 1 : 0,
       );
       if (result != null) {
-        isNotificationEnabled.value = value!;
+        final enabled = value!;
+        isNotificationEnabled.value = enabled;
+        currentUser.value.isNotify = enabled;
+        currentUser.refresh();
+        final signedInUser = authController?.authInfo?.user;
+        if (signedInUser != null) {
+          signedInUser.isNotify = enabled;
+        }
         ToastAndDialog.showCustomSnackBar(result);
       }
     } catch (e) {
