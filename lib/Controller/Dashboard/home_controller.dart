@@ -295,63 +295,55 @@ class HomeController extends GetxController {
       );
     }
 
+    // Community reports are shown on the Live Alerts map. The Towing Patterns
+    // map uses ObservedMapWidget and does not call this method.
+    for (var index = 0; index < allAlertsList.length; index++) {
+      final alert = allAlertsList[index];
+      final lat = double.tryParse(alert.latitude ?? '');
+      final lng = double.tryParse(alert.longitude ?? '');
+      if (lat == null ||
+          lng == null ||
+          !lat.isFinite ||
+          !lng.isFinite ||
+          lat < -90 ||
+          lat > 90 ||
+          lng < -180 ||
+          lng > 180 ||
+          (lat == 0 && lng == 0)) {
+        continue;
+      }
+
+      final rawType = alert.alertType?.trim();
+      final alertTitle = rawType == null || rawType.isEmpty
+          ? 'Community alert'
+          : rawType
+              .replaceAll('_', ' ')
+              .replaceAll('-', ' ')
+              .split(' ')
+              .where((word) => word.isNotEmpty)
+              .map((word) => '${word[0].toUpperCase()}${word.substring(1)}')
+              .join(' ');
+      final location = alert.location?.trim();
+      final comment = alert.comments?.trim();
+      final snippet = location != null && location.isNotEmpty
+          ? location
+          : (comment != null && comment.isNotEmpty ? comment : 'Tap for details');
+
+      markers.add(
+        Marker(
+          markerId: MarkerId('community_alert_${alert.id ?? index}'),
+          position: LatLng(lat, lng),
+          icon: BitmapDescriptor.defaultMarkerWithHue(
+            BitmapDescriptor.hueCyan,
+          ),
+          zIndexInt: 2,
+          infoWindow: InfoWindow(title: alertTitle, snippet: snippet),
+        ),
+      );
+    }
+
     return markers;
   }
-
-  // Set<Marker> getMarkers() {
-  //   final Set<Marker> markers = {};
-  //
-  //   // Current location marker
-  //   if (currentMarker.value != null) {
-  //     markers.add(
-  //       Marker(
-  //         markerId: const MarkerId('current_location'),
-  //         position: currentMarker.value!,
-  //         icon: BitmapDescriptor.defaultMarkerWithHue(
-  //           BitmapDescriptor.hueAzure,
-  //         ),
-  //         zIndexInt: 3,
-  //       ),
-  //     );
-  //   }
-  //
-  //   // Individual alert markers
-  //   // int markerCounter = 0;
-  //   // for (final alert in allAlertsList) {
-  //   //   final latStr = alert.latitude;
-  //   //   final lngStr = alert.longitude;
-  //   //
-  //   //   if (latStr == null || lngStr == null) continue;
-  //   //
-  //   //   double? lat;
-  //   //   double? lng;
-  //   //   try {
-  //   //     lat = double.parse(latStr);
-  //   //     lng = double.parse(lngStr);
-  //   //   } catch (_) {
-  //   //     continue;
-  //   //   }
-  //   //
-  //   //   if (lat == 0.0 && lng == 0.0) continue;
-  //   //
-  //   //   markers.add(
-  //   //     Marker(
-  //   //       markerId: MarkerId('alert_${markerCounter++}'),
-  //   //       position: LatLng(lat, lng),
-  //   //       icon: BitmapDescriptor.defaultMarker,
-  //   //       zIndexInt: 1,
-  //   //       infoWindow: InfoWindow(
-  //   //         title:
-  //   //             TowEventExtension.fromValue(alert.alertType!)?.label ?? 'Alert',
-  //   //         snippet: "${alert.latitude}, ${alert.longitude}",
-  //   //       ),
-  //   //       // onTap: () => _onAlertTapped(alert),
-  //   //     ),
-  //   //   );
-  //   // }
-  //
-  //   return markers;
-  // }
 
   /// ---------------- COMMUNITY ALERTS ----------------
   Future<void> getMapAlertList() async {
