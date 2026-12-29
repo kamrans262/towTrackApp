@@ -302,26 +302,47 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             ? 'Likely Restricted'
             : 'Unclear — check signs';
 
-    await Get.dialog<void>(
+    await Get.bottomSheet<void>(
       StatefulBuilder(
         builder: (dialogContext, setDialogState) {
           final signs = result['signs'];
-          return Dialog(
-            insetPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
-            backgroundColor: AppColors.white,
-            surfaceTintColor: Colors.transparent,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(24.r),
+          return Container(
+            margin: EdgeInsets.only(top: 18.h),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(26.r),
+              ),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x260C5157),
+                  blurRadius: 20,
+                  offset: Offset(0, -4),
+                ),
+              ],
             ),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxHeight: Get.height * 0.82),
-              child: SingleChildScrollView(
-                padding: EdgeInsets.all(18.w),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
+            child: SafeArea(
+              top: false,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: Get.height * 0.86),
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.fromLTRB(18.w, 10.h, 18.w, 18.h),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Center(
+                        child: Container(
+                          width: 42.w,
+                          height: 4.h,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFD5DEDF),
+                            borderRadius: BorderRadius.circular(99.r),
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 12.h),
+                      Row(
                       children: [
                         Container(
                           width: 42.w,
@@ -566,14 +587,18 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                         fontSize: AppTypography.buttonSize.sp,
                       ),
                     ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
           );
         },
       ),
-      barrierDismissible: true,
+      isScrollControlled: true,
+      isDismissible: true,
+      enableDrag: true,
+      backgroundColor: Colors.transparent,
     );
   }
 
