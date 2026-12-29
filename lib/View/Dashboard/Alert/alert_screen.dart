@@ -84,7 +84,7 @@ class AlertScreen extends GetView<CommunityAlertController> {
 
   Widget _buildFilters() {
     return Padding(
-      padding: EdgeInsets.fromLTRB(14.w, 12.h, 14.w, 0),
+      padding: EdgeInsets.only(top: 12.h),
       child: Row(
         children: [
           Expanded(
