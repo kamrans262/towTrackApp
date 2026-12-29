@@ -17,6 +17,7 @@ import 'package:towtrackwhiz/Core/Common/Widgets/common_app_bar.dart';
 import 'package:towtrackwhiz/Core/Utils/app_colors.dart';
 import 'package:towtrackwhiz/Repository/dashboard_repo.dart';
 import 'package:towtrackwhiz/Core/Theme/app_typography.dart';
+import 'package:towtrackwhiz/Core/Notify/notification_service.dart';
 
 class CanIParkHereScreen extends StatefulWidget {
   const CanIParkHereScreen({super.key});
@@ -35,6 +36,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
   bool _loading = false;
   bool _feedbackLoading = false;
   int? _feedbackSubmittingValue;
+  DateTime? _parkingReminderAt;
   String? _error;
   Map<String, dynamic>? _result;
   GoogleMapController? _mapController;
@@ -261,6 +263,40 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
       }
     } finally {
       if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _scheduleParkingReminder() async {
+    final durationMinutes = _stayMinutes;
+    if (durationMinutes == null || durationMinutes <= 0) {
+      setState(() => _error = 'Choose a parking duration before setting a reminder.');
+      return;
+    }
+
+    final reminderAt = DateTime.now().add(Duration(minutes: durationMinutes));
+    final reminderId =
+        DateTime.now().millisecondsSinceEpoch.remainder(2147483647);
+    try {
+      await NotificationService().scheduleParkingReminder(
+        id: reminderId == 0 ? 1 : reminderId,
+        scheduledAt: reminderAt,
+        title: 'Parking stay reminder',
+        body: 'Your planned $durationMinutes-minute parking stay is ending. Check the signs and move your vehicle if needed.',
+      );
+      if (mounted) {
+        setState(() => _parkingReminderAt = reminderAt);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Reminder set for ${DateFormat('h:mm a').format(reminderAt)}.',
+            ),
+          ),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _error = 'Could not set the reminder. Please check notification permissions and try again.');
+      }
     }
   }
 
@@ -716,6 +752,40 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
                         : Icon(Icons.thumb_down_alt_outlined, color: _feedback == -1 ? AppColors.primary : AppColors.hintColor),
                   ),
                 ]),
+                SizedBox(height: 6.h),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: _stayMinutes == null ? null : _scheduleParkingReminder,
+                    icon: Icon(
+                      _parkingReminderAt == null
+                          ? Icons.notifications_active_outlined
+                          : Icons.notifications_active_rounded,
+                      color: AppColors.primary,
+                      size: 18.w,
+                    ),
+                    label: Text(
+                      _parkingReminderAt == null
+                          ? 'Remind me when my stay ends'
+                          : 'Reminder set for ${DateFormat('h:mm a').format(_parkingReminderAt!)}',
+                      style: TextStyle(
+                        color: const Color(0xFF102C3E),
+                        fontSize: AppTypography.captionSize.sp,
+                        fontWeight: AppTypography.semibold,
+                      ),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.primary,
+                      side: BorderSide(
+                        color: AppColors.primary.withValues(alpha: 0.42),
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14.r),
+                      ),
+                      padding: EdgeInsets.symmetric(vertical: 10.h),
+                    ),
+                  ),
+                ),
                 SizedBox(height: 8.h),
                 TextField(
                   controller: _followUp,
