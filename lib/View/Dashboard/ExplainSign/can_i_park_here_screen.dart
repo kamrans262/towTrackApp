@@ -246,6 +246,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
       if (mounted) {
         setState(() {
           final data = response?['data'];
+          _feedback = null;
           _result = data is Map ? Map<String, dynamic>.from(data) : null;
           final requestId = response?['request_id']?.toString();
           if (_result != null && requestId != null) {
