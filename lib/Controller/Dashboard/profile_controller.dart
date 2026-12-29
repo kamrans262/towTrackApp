@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:permission_handler/permission_handler.dart' as ph;
 import 'package:towtrackwhiz/Controller/Auth/auth_controller.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/toasts.dart';
 import 'package:towtrackwhiz/Core/Common/Widgets/towtrack_overlay_widgets.dart';
@@ -43,6 +44,9 @@ class ProfileController extends GetxController {
   final payoutFormKey = GlobalKey<FormState>();
   final profileFormKey = GlobalKey<FormState>();
   var isNotificationEnabled = true.obs;
+  final RxBool isDeviceNotificationPermissionGranted = false.obs;
+  final RxBool isNotificationPermissionLoading = false.obs;
+  final RxBool isNotificationPermissionPermanentlyDenied = false.obs;
   final GlobalKey<FormState> addVehicleFormKey = GlobalKey<FormState>();
   final TextEditingController licPlateController = TextEditingController();
   final TextEditingController makeController = TextEditingController();
@@ -413,6 +417,42 @@ class ProfileController extends GetxController {
     colorController.clear();
     registerStateController.clear();
     modelYearController.clear();
+  }
+
+  Future<void> refreshNotificationPermission() async {
+    isNotificationPermissionLoading.value = true;
+    try {
+      final status = await ph.Permission.notification.status;
+      isDeviceNotificationPermissionGranted.value = status.isGranted;
+      isNotificationPermissionPermanentlyDenied.value =
+          status.isPermanentlyDenied;
+    } catch (e) {
+      Log.d('refreshNotificationPermission', e.toString());
+    } finally {
+      isNotificationPermissionLoading.value = false;
+    }
+  }
+
+  Future<void> requestNotificationPermission() async {
+    isNotificationPermissionLoading.value = true;
+    try {
+      final status = await ph.Permission.notification.request();
+      isDeviceNotificationPermissionGranted.value = status.isGranted;
+      isNotificationPermissionPermanentlyDenied.value =
+          status.isPermanentlyDenied;
+    } catch (e) {
+      Log.d('requestNotificationPermission', e.toString());
+    } finally {
+      isNotificationPermissionLoading.value = false;
+    }
+  }
+
+  Future<void> openNotificationAppSettings() async {
+    try {
+      await ph.openAppSettings();
+    } catch (e) {
+      Log.d('openNotificationAppSettings', e.toString());
+    }
   }
 
   Future<void> toggleNotify({bool? value}) async {
