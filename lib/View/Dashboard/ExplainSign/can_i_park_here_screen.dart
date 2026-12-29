@@ -216,6 +216,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
   }
 
   Future<void> _check({bool isFollowUp = false}) async {
+    final previousResult = isFollowUp ? _result : null;
     FocusScope.of(context).unfocus();
     if (_photos.isEmpty) {
       setState(() => _error = 'Add at least one clear photo of the parking signs.');
@@ -244,18 +245,28 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
         filePaths: {for (var i = 0; i < _photos.length; i++) 'images[$i]': _photos[i].path},
       );
       if (mounted) {
+        var receivedResult = false;
         setState(() {
           final data = response?['data'];
-          _feedback = null;
-          _result = data is Map ? Map<String, dynamic>.from(data) : null;
+          if (data is Map) {
+            _feedback = null;
+            _result = Map<String, dynamic>.from(data);
+            receivedResult = true;
+          } else if (!isFollowUp) {
+            _result = null;
+            _feedback = null;
+          }
           final requestId = response?['request_id']?.toString();
-          if (_result != null && requestId != null) {
+          if (_result != null && requestId != null && receivedResult) {
             _result!['request_id'] = requestId;
           }
-          if (_result == null) {
+          if (_result == null || !receivedResult) {
             _error = 'Could not confirm the sign rules. Please try again.';
           }
         });
+        if (receivedResult && _result != null) {
+          await _showResultPopup();
+        }
       }
     } catch (e) {
       if (mounted) {
@@ -266,8 +277,304 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
         });
       }
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (mounted) {
+        setState(() => _loading = false);
+        if (isFollowUp && previousResult != null && _error != null) {
+          await _showResultPopup();
+        }
+      }
     }
+  }
+
+  Future<void> _showResultPopup() async {
+    final result = _result;
+    if (!mounted || result == null) return;
+
+    final verdict = result['verdict']?.toString() ?? 'unclear';
+    final color = verdict == 'likely_ok'
+        ? const Color(0xFF27864A)
+        : verdict == 'likely_restricted'
+            ? AppColors.redColor
+            : AppColors.warningColor;
+    final label = verdict == 'likely_ok'
+        ? 'Likely OK'
+        : verdict == 'likely_restricted'
+            ? 'Likely Restricted'
+            : 'Unclear — check signs';
+
+    await Get.dialog<void>(
+      StatefulBuilder(
+        builder: (dialogContext, setDialogState) {
+          final signs = result['signs'];
+          return Dialog(
+            insetPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
+            backgroundColor: AppColors.white,
+            surfaceTintColor: Colors.transparent,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(24.r),
+            ),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: Get.height * 0.82),
+              child: SingleChildScrollView(
+                padding: EdgeInsets.all(18.w),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 42.w,
+                          height: 42.w,
+                          decoration: BoxDecoration(
+                            color: AppColors.lightPrimary,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.local_parking_rounded,
+                            color: AppColors.primary,
+                            size: 23.sp,
+                          ),
+                        ),
+                        SizedBox(width: 10.w),
+                        Expanded(
+                          child: Text(
+                            'Parking rule result',
+                            style: TextStyle(
+                              color: const Color(0xFF102C3E),
+                              fontSize: AppTypography.cardTitleSize.sp,
+                              fontWeight: AppTypography.bold,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: 'Close',
+                          onPressed: () => Navigator.of(dialogContext).pop(),
+                          icon: Icon(Icons.close_rounded, color: AppColors.black),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 14.h),
+                    Container(
+                      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
+                      decoration: BoxDecoration(
+                        color: color.withValues(alpha: .11),
+                        borderRadius: BorderRadius.circular(20.r),
+                      ),
+                      child: Text(
+                        label,
+                        style: TextStyle(
+                          color: color,
+                          fontWeight: AppTypography.bold,
+                          fontSize: AppTypography.bodySize.sp,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 12.h),
+                    Text(
+                      result['right_now']?.toString() ?? '',
+                      style: TextStyle(
+                        color: AppColors.black,
+                        fontSize: AppTypography.cardTitleSize.sp,
+                        height: 1.45,
+                      ),
+                    ),
+                    if (result['valid_until'] != null)
+                      Padding(
+                        padding: EdgeInsets.only(top: 7.h),
+                        child: Text(
+                          'Status changes: ${result['valid_until']}',
+                          style: TextStyle(
+                            color: AppColors.hintColor,
+                            fontSize: AppTypography.supportingSize.sp,
+                          ),
+                        ),
+                      ),
+                    if (signs is List)
+                      for (final sign in signs)
+                        if (sign is Map)
+                          Container(
+                            width: double.infinity,
+                            margin: EdgeInsets.only(top: 10.h),
+                            padding: EdgeInsets.all(11.w),
+                            decoration: BoxDecoration(
+                              color: AppColors.lightPrimary,
+                              borderRadius: BorderRadius.circular(12.r),
+                            ),
+                            child: Text(
+                              [sign['text'], sign['meaning'], sign['arrow']]
+                                  .where((value) =>
+                                      value != null && value.toString().isNotEmpty)
+                                  .join('\n'),
+                              style: TextStyle(
+                                color: AppColors.black,
+                                fontSize: AppTypography.supportingSize.sp,
+                                height: 1.4,
+                              ),
+                            ),
+                          ),
+                    SizedBox(height: 12.h),
+                    Text(
+                      result['disclaimer']?.toString() ??
+                          'TowTrackWhiz helps explain parking signs. It is not a legal guarantee. Always check all nearby signs, curb markings, and posted notices.',
+                      style: TextStyle(
+                        color: AppColors.hintColor,
+                        fontSize: AppTypography.captionSize.sp,
+                        height: 1.35,
+                      ),
+                    ),
+                    SizedBox(height: 12.h),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _feedback == null
+                                ? 'Was this helpful?'
+                                : 'Thanks for your feedback',
+                            style: TextStyle(
+                              color: AppColors.black,
+                              fontSize: AppTypography.supportingSize.sp,
+                              fontWeight: AppTypography.bold,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: 'Helpful',
+                          onPressed: _feedbackLoading
+                              ? null
+                              : () async {
+                                  setDialogState(() {
+                                    _feedbackSubmittingValue = 1;
+                                    _feedbackLoading = true;
+                                  });
+                                  await _submitFeedback(1);
+                                  if (dialogContext.mounted) {
+                                    setDialogState(() {});
+                                  }
+                                },
+                          icon: _feedbackSubmittingValue == 1 && _feedbackLoading
+                              ? SizedBox(
+                                  width: 18.w,
+                                  height: 18.w,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: AppColors.primary,
+                                  ),
+                                )
+                              : Icon(
+                                  _feedback == 1
+                                      ? Icons.thumb_up_alt_rounded
+                                      : Icons.thumb_up_alt_outlined,
+                                  color: _feedback == 1
+                                      ? AppColors.primary
+                                      : AppColors.hintColor,
+                                ),
+                        ),
+                        IconButton(
+                          tooltip: 'Not helpful',
+                          onPressed: _feedbackLoading
+                              ? null
+                              : () async {
+                                  setDialogState(() {
+                                    _feedbackSubmittingValue = -1;
+                                    _feedbackLoading = true;
+                                  });
+                                  await _submitFeedback(-1);
+                                  if (dialogContext.mounted) {
+                                    setDialogState(() {});
+                                  }
+                                },
+                          icon: _feedbackSubmittingValue == -1 && _feedbackLoading
+                              ? SizedBox(
+                                  width: 18.w,
+                                  height: 18.w,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: AppColors.primary,
+                                  ),
+                                )
+                              : Icon(
+                                  _feedback == -1
+                                      ? Icons.thumb_down_alt_rounded
+                                      : Icons.thumb_down_alt_outlined,
+                                  color: _feedback == -1
+                                      ? AppColors.primary
+                                      : AppColors.hintColor,
+                                ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 6.h),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: _stayMinutes == null
+                            ? null
+                            : () async {
+                                await _scheduleParkingReminder();
+                                if (dialogContext.mounted) {
+                                  setDialogState(() {});
+                                }
+                              },
+                        icon: Icon(
+                          _parkingReminderAt == null
+                              ? Icons.notifications_active_outlined
+                              : Icons.notifications_active_rounded,
+                          color: AppColors.primary,
+                          size: 18.w,
+                        ),
+                        label: Text(
+                          _parkingReminderAt == null
+                              ? 'Remind me when my stay ends'
+                              : 'Reminder set for ${DateFormat('h:mm a').format(_parkingReminderAt!)}',
+                          style: TextStyle(
+                            color: const Color(0xFF102C3E),
+                            fontSize: AppTypography.captionSize.sp,
+                            fontWeight: AppTypography.semibold,
+                          ),
+                        ),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppColors.primary,
+                          side: BorderSide(
+                            color: AppColors.primary.withValues(alpha: 0.42),
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14.r),
+                          ),
+                          padding: EdgeInsets.symmetric(vertical: 10.h),
+                        ),
+                      ),
+                    ),
+                    if (_error != null) ...[
+                      SizedBox(height: 10.h),
+                      Text(
+                        _error!,
+                        style: TextStyle(
+                          color: AppColors.redColor,
+                          fontSize: AppTypography.captionSize.sp,
+                        ),
+                      ),
+                    ],
+                    SizedBox(height: 12.h),
+                    SizedBox(
+                      width: double.infinity,
+                      child: AppButton(
+                        title: 'Done',
+                        onPressed: () => Navigator.of(dialogContext).pop(),
+                        height: 44.h,
+                        cornerRadius: 999.r,
+                        fontSize: AppTypography.buttonSize.sp,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+      barrierDismissible: true,
+    );
   }
 
   Future<void> _scheduleParkingReminder() async {
@@ -346,14 +653,6 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final verdict = _result?['verdict']?.toString() ?? 'unclear';
-    final color = verdict == 'likely_ok'
-        ? const Color(0xFF27864A)
-        : verdict == 'likely_restricted' ? AppColors.redColor : AppColors.warningColor;
-    final label = verdict == 'likely_ok'
-        ? 'Likely OK'
-        : verdict == 'likely_restricted' ? 'Likely Restricted' : 'Unclear — check signs';
-
     return BaseScaffold(
       appBar: profileSectionAppBar('Can I Park Here?'),
       bodyPadding: EdgeInsets.zero,
@@ -691,132 +990,40 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
             fitText: false,
           ),
           if (_result != null) ...[
-            SizedBox(height: 18.h),
-            Container(
-              padding: EdgeInsets.all(16.w),
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(18.r),
-                border: Border.all(color: color.withValues(alpha: .35)),
-                boxShadow: const [BoxShadow(color: Color(0x10000000), blurRadius: 14, offset: Offset(0, 5))],
+            SizedBox(height: 16.h),
+            Text(
+              'Ask a follow-up question',
+              style: TextStyle(
+                color: const Color(0xFF102C3E),
+                fontSize: AppTypography.supportingSize.sp,
+                fontWeight: AppTypography.bold,
               ),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
-                  decoration: BoxDecoration(color: color.withValues(alpha: .11), borderRadius: BorderRadius.circular(20.r)),
-                  child: Text(label, style: TextStyle(color: color, fontWeight: AppTypography.bold, fontSize: AppTypography.bodySize.sp)),
+            ),
+            SizedBox(height: 6.h),
+            TextField(
+              controller: _followUp,
+              textInputAction: TextInputAction.send,
+              onChanged: (_) => setState(() {}),
+              onSubmitted: (_) {
+                if (_followUp.text.trim().isNotEmpty) {
+                  _check(isFollowUp: true);
+                }
+              },
+              decoration: InputDecoration(
+                hintText: 'Ask about the parking rule',
+                filled: true,
+                fillColor: AppColors.lightPrimary,
+                suffixIcon: IconButton(
+                  onPressed: _loading || _followUp.text.trim().isEmpty
+                      ? null
+                      : () => _check(isFollowUp: true),
+                  icon: Icon(Icons.send_rounded, color: AppColors.primary),
                 ),
-                SizedBox(height: 12.h),
-                Text(_result?['right_now']?.toString() ?? '', style: TextStyle(color: AppColors.black, fontSize: AppTypography.cardTitleSize.sp, height: 1.45, fontWeight: AppTypography.regular)),
-                if (_result?['valid_until'] != null)
-                  Padding(padding: EdgeInsets.only(top: 7.h), child: Text('Status changes: ${_result!['valid_until']}', style: TextStyle(color: AppColors.hintColor, fontSize: AppTypography.supportingSize.sp))),
-                if (_result?['signs'] is List)
-                  for (final sign in _result!['signs'] as List)
-                    if (sign is Map)
-                      Container(
-                        width: double.infinity,
-                        margin: EdgeInsets.only(top: 10.h),
-                        padding: EdgeInsets.all(11.w),
-                        decoration: BoxDecoration(color: AppColors.lightPrimary, borderRadius: BorderRadius.circular(12.r)),
-                        child: Text(
-                          [sign['text'], sign['meaning'], sign['arrow']].where((v) => v != null && v.toString().isNotEmpty).join('\n'),
-                          style: TextStyle(color: AppColors.black, fontSize: AppTypography.supportingSize.sp, height: 1.4),
-                        ),
-                      ),
-                SizedBox(height: 12.h),
-                Text(_result?['disclaimer']?.toString() ?? 'TowTrackWhiz helps explain parking signs. It is not a legal guarantee. Always check all nearby signs, curb markings, and posted notices.',
-                    style: TextStyle(color: AppColors.hintColor, fontSize: AppTypography.captionSize.sp, height: 1.35)),
-                SizedBox(height: 14.h),
-                Row(children: [
-                  Text('Was this helpful?', style: TextStyle(color: AppColors.black, fontSize: AppTypography.supportingSize.sp, fontWeight: AppTypography.bold)),
-                  const Spacer(),
-                  IconButton(
-                    tooltip: 'Helpful',
-                    onPressed: _feedbackLoading ? null : () => _submitFeedback(1),
-                    icon: _feedbackSubmittingValue == 1
-                        ? SizedBox(
-                            width: 18.w,
-                            height: 18.w,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: AppColors.primary,
-                            ),
-                          )
-                        : Icon(Icons.thumb_up_alt_outlined, color: _feedback == 1 ? AppColors.primary : AppColors.hintColor),
-                  ),
-                  IconButton(
-                    tooltip: 'Not helpful',
-                    onPressed: _feedbackLoading ? null : () => _submitFeedback(-1),
-                    icon: _feedbackSubmittingValue == -1
-                        ? SizedBox(
-                            width: 18.w,
-                            height: 18.w,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: AppColors.primary,
-                            ),
-                          )
-                        : Icon(Icons.thumb_down_alt_outlined, color: _feedback == -1 ? AppColors.primary : AppColors.hintColor),
-                  ),
-                ]),
-                SizedBox(height: 6.h),
-                SizedBox(
-                  width: double.infinity,
-                  child: OutlinedButton.icon(
-                    onPressed: _stayMinutes == null ? null : _scheduleParkingReminder,
-                    icon: Icon(
-                      _parkingReminderAt == null
-                          ? Icons.notifications_active_outlined
-                          : Icons.notifications_active_rounded,
-                      color: AppColors.primary,
-                      size: 18.w,
-                    ),
-                    label: Text(
-                      _parkingReminderAt == null
-                          ? 'Remind me when my stay ends'
-                          : 'Reminder set for ${DateFormat('h:mm a').format(_parkingReminderAt!)}',
-                      style: TextStyle(
-                        color: const Color(0xFF102C3E),
-                        fontSize: AppTypography.captionSize.sp,
-                        fontWeight: AppTypography.semibold,
-                      ),
-                    ),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.primary,
-                      side: BorderSide(
-                        color: AppColors.primary.withValues(alpha: 0.42),
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14.r),
-                      ),
-                      padding: EdgeInsets.symmetric(vertical: 10.h),
-                    ),
-                  ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14.r),
+                  borderSide: BorderSide.none,
                 ),
-                SizedBox(height: 8.h),
-                TextField(
-                  controller: _followUp,
-                  textInputAction: TextInputAction.send,
-                  onChanged: (_) => setState(() {}),
-                  onSubmitted: (_) {
-                    if (_followUp.text.trim().isNotEmpty) {
-                      _check(isFollowUp: true);
-                    }
-                  },
-                  decoration: InputDecoration(
-                    hintText: 'Ask a follow-up question',
-                    filled: true,
-                    fillColor: AppColors.lightPrimary,
-                    suffixIcon: IconButton(
-                      onPressed: _loading || _followUp.text.trim().isEmpty
-                          ? null
-                          : () => _check(isFollowUp: true),
-                      icon: Icon(Icons.send_rounded, color: AppColors.primary),
-                    ),
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(14.r), borderSide: BorderSide.none),
-                  ),
-                ),
-              ]),
+              ),
             ),
           ],
                   ],
