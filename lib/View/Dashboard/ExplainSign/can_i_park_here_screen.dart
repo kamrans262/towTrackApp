@@ -37,6 +37,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
   bool _feedbackLoading = false;
   int? _feedbackSubmittingValue;
   DateTime? _parkingReminderAt;
+  int? _parkingReminderNotificationId;
   String? _error;
   Map<String, dynamic>? _result;
   GoogleMapController? _mapController;
@@ -274,7 +275,7 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
     }
 
     final reminderAt = DateTime.now().add(Duration(minutes: durationMinutes));
-    final reminderId =
+    final reminderId = _parkingReminderNotificationId ??
         DateTime.now().millisecondsSinceEpoch.remainder(2147483647);
     try {
       await NotificationService().scheduleParkingReminder(
@@ -284,7 +285,10 @@ class _CanIParkHereScreenState extends State<CanIParkHereScreen> {
         body: 'Your planned $durationMinutes-minute parking stay is ending. Check the signs and move your vehicle if needed.',
       );
       if (mounted) {
-        setState(() => _parkingReminderAt = reminderAt);
+        setState(() {
+          _parkingReminderAt = reminderAt;
+          _parkingReminderNotificationId = reminderId == 0 ? 1 : reminderId;
+        });
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
