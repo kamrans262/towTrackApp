@@ -821,6 +821,8 @@ class HomeController extends GetxController {
 
   void _showObservedPatternDetails(Patterns pattern, String city) {
     final intensity = pattern.intensity?.toLowerCase() ?? 'unknown';
+    final reportCount = pattern.reportCount ?? 0;
+    final windowDays = pattern.windowDays ?? 90;
     final color = switch (intensity) {
       'high' => Colors.red,
       'medium' => Colors.orange,
@@ -909,6 +911,25 @@ class HomeController extends GetxController {
                   fontSize: AppTypography.bodySize.sp,
                 ),
               ),
+              SizedBox(height: 10.h),
+              Text(
+                '$reportCount tow reports in the last $windowDays days',
+                style: TextStyle(
+                  color: const Color(0xFF102C3E),
+                  fontSize: AppTypography.bodySize.sp,
+                  fontWeight: AppTypography.bold,
+                ),
+              ),
+              if (pattern.peakPeriod?.isNotEmpty == true) ...[
+                SizedBox(height: 5.h),
+                Text(
+                  'Most common: ${pattern.peakPeriod}',
+                  style: TextStyle(
+                    color: const Color(0xFF102C3E),
+                    fontSize: AppTypography.bodySize.sp,
+                  ),
+                ),
+              ],
               SizedBox(height: 10.h),
               Text(
                 updatedLabel,
