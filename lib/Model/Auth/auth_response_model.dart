@@ -199,10 +199,17 @@ class UserModel {
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     level = json['level'];
-    isNotify =
-        json['is_notify'] != null
-            ? (json['is_notify'] == "1" ? true : false)
-            : null;
+    final notificationValue = json['is_notify'];
+    if (notificationValue == null) {
+      isNotify = null;
+    } else if (notificationValue is bool) {
+      isNotify = notificationValue;
+    } else {
+      final normalizedNotificationValue =
+          notificationValue.toString().toLowerCase();
+      isNotify = normalizedNotificationValue == '1' ||
+          normalizedNotificationValue == 'true';
+    }
     totalVerifiedCount = json['total_verified_count'];
     verifiedLevel = json['verified_level'];
   }
