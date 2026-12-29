@@ -18,8 +18,37 @@ class CommunityAlertController extends GetxController {
       <CommunityAlertsModel>[].obs;
   var communityAlertsModel = CommunityAlertsModel().obs;
   RxBool isCommunityAlertLoading = false.obs;
+  final RxString selectedAlertType = 'all'.obs;
+  final RxString selectedAlertTime = 'any'.obs;
   var submitVoteModel = SubmitVoteResModel().obs;
   HomeController? homeController;
+
+  List<CommunityAlertsModel> get filteredCommunityAlerts {
+    final now = DateTime.now();
+    return communityAlertsList.where((alert) {
+      if (selectedAlertType.value != 'all' &&
+          alert.alertType != selectedAlertType.value) {
+        return false;
+      }
+
+      final range = selectedAlertTime.value;
+      if (range == 'any') return true;
+      final createdAt = DateTime.tryParse(alert.createdAt ?? '')?.toLocal();
+      if (createdAt == null) return false;
+      final age = now.difference(createdAt);
+      if (age.isNegative) return true;
+      switch (range) {
+        case '24h':
+          return age <= const Duration(hours: 24);
+        case '7d':
+          return age <= const Duration(days: 7);
+        case '30d':
+          return age <= const Duration(days: 30);
+        default:
+          return true;
+      }
+    }).toList();
+  }
 
   @override
   void onInit() {
